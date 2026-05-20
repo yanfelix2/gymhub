@@ -1,0 +1,1871 @@
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>GYM HUB | Instrutor Pro</title>-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syncopate:wght@700&display=swap" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        :root {-->
+<!--          &#45;&#45;flame: #ff4d00;-->
+<!--          &#45;&#45;gold: #ffd000;-->
+<!--          &#45;&#45;steel: #c0c8d8;-->
+<!--          &#45;&#45;void: #04040a;-->
+<!--          &#45;&#45;surface: rgba(255,255,255,0.04);-->
+<!--          &#45;&#45;border: rgba(255,255,255,0.08);-->
+<!--          &#45;&#45;glow: 0 0 40px rgba(255,77,0,0.25);-->
+<!--        }-->
+
+<!--        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }-->
+<!--        html { scroll-behavior: smooth; }-->
+<!--        body { font-family: 'DM Sans', sans-serif; background: var(&#45;&#45;void); color: white; min-height: 100vh; overflow-x: hidden; cursor: none; }-->
+<!--        body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.025; pointer-events: none; z-index: 9998; }-->
+<!--        .bg-grid { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(255,77,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,77,0,0.03) 1px, transparent 1px); background-size: 60px 60px; }-->
+<!--        .bg-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }-->
+<!--        .bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,77,0,0.07), transparent 70%); top: -150px; right: -150px; }-->
+<!--        .bg-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,208,0,0.05), transparent 70%); bottom: -100px; left: -100px; animation-delay: -6s; }-->
+<!--        @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(18px,-22px)} }-->
+
+<!--        .cursor { position: fixed; width: 12px; height: 12px; background: var(&#45;&#45;flame); border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: exclusion; transition: transform 0.1s; }-->
+<!--        .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid rgba(255,77,0,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transition: width 0.3s, height 0.3s; }-->
+
+<!--        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 60px; display: flex; align-items: center; justify-content: space-between; background: rgba(4,4,10,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(&#45;&#45;border); }-->
+<!--        .nav-left { display: flex; align-items: center; gap: 20px; }-->
+<!--        .logo { font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: white; text-decoration: none; }-->
+<!--        .logo span { color: var(&#45;&#45;flame); }-->
+<!--        .nav-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(&#45;&#45;flame); border: 1px solid rgba(255,77,0,0.3); padding: 4px 10px; border-radius: 2px; font-weight: 500; }-->
+<!--        .nav-right { display: flex; align-items: center; gap: 16px; }-->
+<!--        .nav-instructor { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; color: var(&#45;&#45;steel); }-->
+<!--        .nav-notif { position: relative; cursor: pointer; padding: 10px; color: var(&#45;&#45;steel); transition: color 0.3s; }-->
+<!--        .nav-notif:hover { color: var(&#45;&#45;flame); }-->
+<!--        .notif-badge { position: absolute; top: 5px; right: 5px; background: var(&#45;&#45;flame); color: white; font-size: 0.6rem; padding: 2px 5px; border-radius: 50%; font-weight: bold; border: 1px solid var(&#45;&#45;void); display: none; }-->
+<!--        .btn-logout { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(&#45;&#45;steel); padding: 9px 22px; border: 1px solid var(&#45;&#45;border); border-radius: 2px; background: transparent; cursor: pointer; transition: border-color 0.3s, color 0.3s; }-->
+<!--        .btn-logout:hover { border-color: rgba(255,77,0,0.5); color: white; }-->
+
+<!--        main { padding: 120px 60px 80px; position: relative; z-index: 1; }-->
+
+<!--        .instructor-hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; margin-bottom: 70px; }-->
+<!--        .page-tag { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(&#45;&#45;flame); margin-bottom: 12px; font-weight: 500; }-->
+<!--        .page-tag::before { content: ''; width: 20px; height: 1px; background: var(&#45;&#45;flame); }-->
+<!--        .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 6rem); line-height: 0.88; letter-spacing: 0.02em; margin-bottom: 16px; }-->
+<!--        .page-title .outline { -webkit-text-stroke: 1px rgba(255,255,255,0.2); -webkit-text-fill-color: transparent; display: block; }-->
+<!--        .page-title .fire { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }-->
+<!--        .page-sub { font-size: 0.9rem; font-weight: 300; color: var(&#45;&#45;steel); line-height: 1.7; max-width: 480px; }-->
+
+<!--        .hero-ring-wrap { position: relative; width: 200px; height: 200px; flex-shrink: 0; }-->
+<!--        .h-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed; animation: ringRotate linear infinite; }-->
+<!--        .h-ring-1 { border-color: rgba(255,77,0,0.2); animation-duration: 18s; }-->
+<!--        .h-ring-2 { inset: 20px; border-color: rgba(255,208,0,0.15); animation-duration: 26s; animation-direction: reverse; }-->
+<!--        .h-ring-dot { position: absolute; border-radius: 50%; top: -4px; left: 50%; transform: translateX(-50%); }-->
+<!--        .h-ring-1 .h-ring-dot { width: 7px; height: 7px; background: var(&#45;&#45;flame); box-shadow: 0 0 10px var(&#45;&#45;flame); }-->
+<!--        .h-ring-2 .h-ring-dot { width: 5px; height: 5px; background: var(&#45;&#45;gold); }-->
+<!--        @keyframes ringRotate { from{transform:rotate(0)} to{transform:rotate(360deg)} }-->
+<!--        .h-ring-center { position: absolute; inset: 40px; border-radius: 50%; background: rgba(255,77,0,0.05); border: 1px solid rgba(255,77,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }-->
+<!--        .h-ring-val { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+<!--        .h-ring-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(&#45;&#45;steel); }-->
+
+<!--        .hero-actions { display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap; }-->
+<!--        .btn-primary-action { display: inline-flex; align-items: center; gap: 9px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: white; border: none; cursor: pointer; padding: 14px 28px; background: linear-gradient(135deg, var(&#45;&#45;flame), #ff8c00); border-radius: 3px; transition: transform 0.3s, box-shadow 0.3s; }-->
+<!--        .btn-primary-action:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,77,0,0.4); }-->
+<!--        .btn-secondary-action { display: inline-flex; align-items: center; gap: 9px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(&#45;&#45;steel); border: 1px solid var(&#45;&#45;border); cursor: pointer; padding: 14px 28px; background: transparent; border-radius: 3px; transition: border-color 0.3s, color 0.3s, transform 0.3s; }-->
+<!--        .btn-secondary-action:hover { border-color: rgba(255,77,0,0.4); color: white; transform: translateY(-2px); }-->
+
+<!--        .s-divider { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }-->
+<!--        .s-divider-tag { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(&#45;&#45;flame); font-weight: 500; white-space: nowrap; }-->
+<!--        .s-divider-line { flex: 1; height: 1px; background: var(&#45;&#45;border); }-->
+
+<!--        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }-->
+<!--        .feature-card { background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 4px; padding: 40px 36px; position: relative; overflow: hidden; transition: border-color 0.4s, transform 0.4s; cursor: pointer; }-->
+<!--        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.5s; }-->
+<!--        .feature-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 120%, rgba(255,77,0,0.05), transparent 60%); opacity: 0; transition: opacity 0.4s; }-->
+<!--        .feature-card:hover { border-color: rgba(255,77,0,0.25); transform: translateY(-8px); }-->
+<!--        .feature-card:hover::before { transform: scaleX(1); }-->
+<!--        .feature-card:hover::after { opacity: 1; }-->
+<!--        .feature-card:hover .card-icon { background: rgba(255,77,0,0.15); box-shadow: 0 0 30px rgba(255,77,0,0.2); }-->
+<!--        .feature-card:hover .card-arrow { opacity: 1; transform: translateX(0); }-->
+<!--        .card-num { position: absolute; top: 24px; right: 24px; font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; line-height: 1; color: rgba(255,255,255,0.03); transition: color 0.4s; }-->
+<!--        .feature-card:hover .card-num { color: rgba(255,77,0,0.05); }-->
+<!--        .card-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,77,0,0.08); border: 1px solid rgba(255,77,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(&#45;&#45;flame); margin-bottom: 24px; transition: background 0.3s, box-shadow 0.3s; position: relative; z-index: 1; }-->
+<!--        .card-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.05em; margin-bottom: 10px; position: relative; z-index: 1; }-->
+<!--        .card-desc { font-size: 0.82rem; font-weight: 300; color: var(&#45;&#45;steel); line-height: 1.6; position: relative; z-index: 1; }-->
+<!--        .card-arrow { position: absolute; bottom: 24px; right: 24px; font-size: 0.9rem; color: var(&#45;&#45;flame); opacity: 0; transform: translateX(-8px); transition: opacity 0.3s, transform 0.3s; }-->
+
+<!--        /* ======================== MODAIS BASE ======================== */-->
+<!--        .modal-content { background: rgba(4,4,10,0.97) !important; backdrop-filter: blur(30px) !important; border: 1px solid var(&#45;&#45;border) !important; border-radius: 4px !important; color: white; }-->
+<!--        .modal-header-custom { padding: 28px 32px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(&#45;&#45;border); margin-bottom: 28px; }-->
+<!--        .modal-title-custom { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }-->
+<!--        .modal-title-custom i { color: var(&#45;&#45;flame); font-size: 1.3rem; }-->
+<!--        .modal-title-custom .accent { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+<!--        .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(&#45;&#45;border); background: transparent; color: var(&#45;&#45;steel); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: border-color 0.3s, color 0.3s; }-->
+<!--        .modal-close:hover { border-color: var(&#45;&#45;flame); color: white; }-->
+<!--        .modal-body-pad { padding: 0 32px 32px; }-->
+
+<!--        /* FORM */-->
+<!--        .f-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }-->
+<!--        .f-row-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }-->
+<!--        .f-group { margin-bottom: 18px; }-->
+<!--        .f-label { display: block; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(&#45;&#45;steel); margin-bottom: 8px; font-weight: 500; }-->
+<!--        .f-input, .f-select { width: 100%; background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 2px; color: white; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.3s, box-shadow 0.3s; -webkit-appearance: none; }-->
+<!--        .f-input::placeholder { color: rgba(255,255,255,0.2); }-->
+<!--        .f-input:focus, .f-select:focus { border-color: rgba(255,77,0,0.4); box-shadow: 0 0 0 3px rgba(255,77,0,0.06); }-->
+<!--        .f-select option { background: #0b0b18; color: white; }-->
+<!--        .f-input[readonly] { opacity: 0.45; cursor: not-allowed; }-->
+<!--        .readonly-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); border: 1px solid rgba(255,255,255,0.08); padding: 3px 8px; border-radius: 2px; margin-left: 8px; vertical-align: middle; }-->
+
+<!--        /* Seção label no modal perfil */-->
+<!--        .form-section-label { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(&#45;&#45;flame); display: flex; align-items: center; gap: 8px; margin: 20px 0 14px; }-->
+<!--        .form-section-label::before { content: ''; width: 16px; height: 1px; background: var(&#45;&#45;flame); }-->
+
+<!--        .modal-search-box { position: relative; margin-bottom: 20px; }-->
+<!--        .modal-search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(&#45;&#45;steel); font-size: 0.8rem; }-->
+<!--        .modal-search-input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(&#45;&#45;border); border-radius: 4px; color: white; padding: 10px 15px 10px 40px; font-size: 0.85rem; outline: none; }-->
+<!--        .modal-search-input:focus { border-color: var(&#45;&#45;flame); }-->
+
+<!--        .section-subtitle { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(&#45;&#45;flame); margin: 25px 0 15px; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }-->
+<!--        .section-subtitle::after { content: ''; flex: 1; height: 1px; background: var(&#45;&#45;border); }-->
+
+<!--        .notif-list { display: flex; flex-direction: column; gap: 10px; max-height: 500px; overflow-y: auto; padding-right: 5px; }-->
+<!--        .notif-item { background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); padding: 15px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; transition: border-color 0.3s; }-->
+<!--        .notif-item:hover { border-color: rgba(255,77,0,0.15); }-->
+<!--        .notif-aluno-info { display: flex; align-items: center; gap: 15px; }-->
+<!--        .notif-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 1px solid var(&#45;&#45;flame); }-->
+<!--        .notif-meta { display: flex; flex-direction: column; }-->
+<!--        .notif-aluno-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.05em; color: white; }-->
+<!--        .notif-aluno-sub { font-size: 0.7rem; color: var(&#45;&#45;steel); }-->
+<!--        .notif-actions { display: flex; gap: 8px; align-items: center; }-->
+<!--        .btn-acc { background: #22c55e; border: none; color: white; padding: 6px 12px; border-radius: 2px; font-size: 0.7rem; font-weight: bold; cursor: pointer; transition: opacity 0.2s; }-->
+<!--        .btn-rej { background: #ef4444; border: none; color: white; padding: 6px 12px; border-radius: 2px; font-size: 0.7rem; font-weight: bold; cursor: pointer; transition: opacity 0.2s; }-->
+<!--        .btn-cancel-link { background: transparent; border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; padding: 6px 12px; border-radius: 2px; font-size: 0.65rem; text-transform: uppercase; cursor: pointer; transition: 0.3s; }-->
+<!--        .btn-cancel-link:hover { background: rgba(239,68,68,0.1); border-color: #ef4444; color: white; }-->
+<!--        .btn-acc:hover, .btn-rej:hover { opacity: 0.8; }-->
+<!--        .status-badge { font-size: 0.6rem; text-transform: uppercase; padding: 3px 8px; border-radius: 10px; background: rgba(34,197,94,0.1); color: #86efac; border: 1px solid rgba(34,197,94,0.2); }-->
+
+<!--        /* Exercícios */-->
+<!--        .exercicio-row { background: rgba(255,255,255,0.025); border: 1px solid var(&#45;&#45;border); border-radius: 3px; padding: 16px 18px; margin-bottom: 10px; transition: border-color 0.3s; position: relative; }-->
+<!--        .exercicio-row:hover { border-color: rgba(255,77,0,0.15); }-->
+<!--        .ex-fields { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }-->
+<!--        .ex-obs-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }-->
+<!--        .btn-remove-ex { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,80,80,0.2); background: rgba(255,80,80,0.05); color: rgba(255,100,100,0.6); cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, color 0.3s, background 0.3s; }-->
+<!--        .btn-remove-ex:hover { border-color: rgba(255,80,80,0.5); color: #ff6464; background: rgba(255,80,80,0.1); }-->
+<!--        .btn-add-ex { display: inline-flex; align-items: center; gap: 7px; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(&#45;&#45;gold); border: 1px solid rgba(255,208,0,0.25); border-radius: 2px; background: rgba(255,208,0,0.04); cursor: pointer; padding: 9px 18px; transition: border-color 0.3s, background 0.3s; }-->
+<!--        .btn-add-ex:hover { border-color: rgba(255,208,0,0.5); background: rgba(255,208,0,0.08); }-->
+<!--        .btn-submit { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: white; border: none; cursor: pointer; padding: 16px; background: linear-gradient(135deg, var(&#45;&#45;flame), #ff8c00); border-radius: 3px; transition: transform 0.3s, box-shadow 0.3s; margin-top: 12px; }-->
+<!--        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,77,0,0.4); }-->
+<!--        #containerExercicios { max-height: 340px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: rgba(255,77,0,0.3) transparent; }-->
+<!--        #containerExercicios::-webkit-scrollbar { width: 4px; }-->
+<!--        #containerExercicios::-webkit-scrollbar-thumb { background: rgba(255,77,0,0.3); border-radius: 2px; }-->
+
+<!--        /* ======================== IMC MODAL ======================== */-->
+<!--        .imc-modal-body { padding: 0 32px 36px; }-->
+<!--        .imc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }-->
+<!--        .imc-input-group { display: flex; flex-direction: column; gap: 8px; }-->
+<!--        .imc-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(&#45;&#45;steel); font-weight: 500; }-->
+<!--        .imc-input-wrap { position: relative; }-->
+<!--        .imc-input-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; pointer-events: none; }-->
+<!--        .imc-input { width: 100%; background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 2px; color: white; padding: 13px 40px 13px 16px; font-family: 'DM Sans', sans-serif; font-size: 1rem; outline: none; transition: border-color 0.3s, box-shadow 0.3s; -webkit-appearance: none; -moz-appearance: textfield; }-->
+<!--        .imc-input::-webkit-outer-spin-button, .imc-input::-webkit-inner-spin-button { -webkit-appearance: none; }-->
+<!--        .imc-input:focus { border-color: rgba(255,77,0,0.4); box-shadow: 0 0 0 3px rgba(255,77,0,0.06); }-->
+<!--        .imc-btn-calc { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: white; border: none; cursor: pointer; padding: 15px; background: linear-gradient(135deg, var(&#45;&#45;flame), #ff8c00); border-radius: 3px; transition: transform 0.3s, box-shadow 0.3s; margin-bottom: 28px; display: flex; align-items: center; justify-content: center; gap: 9px; }-->
+<!--        .imc-btn-calc:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,77,0,0.4); }-->
+<!--        .imc-result { display: none; }-->
+<!--        .imc-result.show { display: block; }-->
+<!--        .imc-gauge-wrap { position: relative; margin-bottom: 28px; }-->
+<!--        .imc-gauge-header { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin-bottom: 8px; }-->
+<!--        .imc-gauge-value { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; line-height: 1; transition: all 0.6s ease; }-->
+<!--        .imc-gauge-unit { font-size: 1rem; color: var(&#45;&#45;steel); font-weight: 300; margin-bottom: 14px; }-->
+<!--        .imc-gauge-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.08em; text-align: center; margin-bottom: 16px; transition: color 0.4s; }-->
+<!--        .imc-bar-wrap { position: relative; margin-bottom: 10px; }-->
+<!--        .imc-bar-track { height: 8px; border-radius: 4px; position: relative; overflow: visible; background: linear-gradient(90deg, #3b82f6 0%, #22c55e 20%, #ffd000 50%, #fb923c 68%, #ef4444 84%, #991b1b 100%); }-->
+<!--        .imc-bar-needle { position: absolute; top: 50%; width: 3px; height: 20px; background: white; border-radius: 2px; transform: translate(-50%, -50%); box-shadow: 0 0 8px rgba(255,255,255,0.6); transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1); }-->
+<!--        .imc-bar-needle::after { content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; background: white; box-shadow: 0 0 10px rgba(255,255,255,0.8); }-->
+<!--        .imc-bar-labels { display: flex; justify-content: space-between; margin-top: 8px; }-->
+<!--        .imc-bar-label { font-size: 0.58rem; color: rgba(255,255,255,0.3); letter-spacing: 0.06em; text-align: center; }-->
+<!--        .imc-faixas { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }-->
+<!--        .imc-faixa { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 3px; border: 1px solid transparent; transition: background 0.3s, border-color 0.3s; }-->
+<!--        .imc-faixa.active { border-color: rgba(255,255,255,0.15) !important; background: rgba(255,255,255,0.05) !important; }-->
+<!--        .imc-faixa-left { display: flex; align-items: center; gap: 10px; }-->
+<!--        .imc-faixa-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }-->
+<!--        .imc-faixa-name { font-size: 0.8rem; font-weight: 400; }-->
+<!--        .imc-faixa-range { font-size: 0.72rem; color: var(&#45;&#45;steel); }-->
+<!--        .imc-tip { background: rgba(255,77,0,0.06); border: 1px solid rgba(255,77,0,0.15); border-left: 3px solid var(&#45;&#45;flame); border-radius: 3px; padding: 16px 18px; font-size: 0.85rem; font-weight: 300; color: var(&#45;&#45;steel); line-height: 1.65; }-->
+<!--        .imc-tip strong { color: white; }-->
+<!--        .imc-no-data { text-align: center; padding: 40px 20px; }-->
+<!--        .imc-no-data i { font-size: 2.5rem; color: rgba(255,77,0,0.2); display: block; margin-bottom: 14px; }-->
+<!--        .imc-no-data p { font-size: 0.88rem; font-weight: 300; color: var(&#45;&#45;steel); line-height: 1.6; }-->
+<!--        .imc-no-data a { color: var(&#45;&#45;flame); text-decoration: none; }-->
+<!--        .imc-no-data a:hover { text-decoration: underline; }-->
+
+<!--        /* REVEAL */-->
+<!--        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }-->
+<!--        .reveal.visible { opacity: 1; transform: translateY(0); }-->
+<!--        .reveal-d1 { transition-delay: 0.1s; }-->
+<!--        .reveal-d2 { transition-delay: 0.2s; }-->
+<!--        .reveal-d3 { transition-delay: 0.3s; }-->
+
+<!--        /* ======================== TUTORIAL ======================== */-->
+<!--        .tour-overlay { position: fixed; inset: 0; background: rgba(4,4,10,0.82); backdrop-filter: blur(2px); z-index: 50000; pointer-events: none; opacity: 0; transition: opacity 0.4s; }-->
+<!--        .tour-overlay.active { opacity: 1; pointer-events: all; }-->
+<!--        .tour-spotlight { position: fixed; border-radius: 8px; box-shadow: 0 0 0 9999px rgba(4,4,10,0.82), 0 0 0 3px rgba(255,77,0,0.6), 0 0 40px rgba(255,77,0,0.2); z-index: 50001; pointer-events: none; transition: all 0.5s cubic-bezier(0.4,0,0.2,1); opacity: 0; }-->
+<!--        .tour-spotlight.active { opacity: 1; }-->
+<!--        .tour-tooltip { position: fixed; z-index: 50002; width: 340px; background: rgba(4,4,10,0.97); border: 1px solid rgba(255,77,0,0.25); border-radius: 6px; padding: 28px 28px 24px; opacity: 0; transform: translateY(12px) scale(0.97); transition: all 0.4s cubic-bezier(0.4,0,0.2,1); pointer-events: none; }-->
+<!--        .tour-tooltip.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }-->
+<!--        .tour-tooltip::before { content: ''; position: absolute; width: 10px; height: 10px; background: rgba(4,4,10,0.97); }-->
+<!--        .tour-tooltip.arrow-top::before { top: -6px; left: 28px; transform: rotate(45deg); border-left: 1px solid rgba(255,77,0,0.25); border-top: 1px solid rgba(255,77,0,0.25); }-->
+<!--        .tour-tooltip.arrow-bottom::before { bottom: -6px; left: 28px; transform: rotate(225deg); border-left: 1px solid rgba(255,77,0,0.25); border-top: 1px solid rgba(255,77,0,0.25); }-->
+<!--        .tour-tooltip.arrow-left::before { top: 28px; left: -6px; transform: rotate(-45deg); border-left: 1px solid rgba(255,77,0,0.25); border-top: 1px solid rgba(255,77,0,0.25); }-->
+<!--        .tour-tooltip.arrow-right::before { top: 28px; right: -6px; transform: rotate(135deg); border-left: 1px solid rgba(255,77,0,0.25); border-top: 1px solid rgba(255,77,0,0.25); }-->
+<!--        .tour-progress-bar { position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 6px 6px 0 0; overflow: hidden; background: rgba(255,255,255,0.05); }-->
+<!--        .tour-progress-fill { height: 100%; background: linear-gradient(90deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); transition: width 0.4s ease; }-->
+<!--        .tour-step-tag { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(&#45;&#45;flame); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; font-weight: 500; }-->
+<!--        .tour-step-tag::before { content: ''; width: 14px; height: 1px; background: var(&#45;&#45;flame); }-->
+<!--        .tour-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,77,0,0.1); border: 1px solid rgba(255,77,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(&#45;&#45;flame); margin-bottom: 14px; }-->
+<!--        .tour-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em; margin-bottom: 10px; line-height: 1; }-->
+<!--        .tour-title .t-accent { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+<!--        .tour-desc { font-size: 0.84rem; font-weight: 300; color: var(&#45;&#45;steel); line-height: 1.65; margin-bottom: 22px; }-->
+<!--        .tour-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }-->
+<!--        .tour-btn-skip { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); background: none; border: none; cursor: pointer; padding: 4px 0; transition: color 0.2s; font-family: 'DM Sans', sans-serif; }-->
+<!--        .tour-btn-skip:hover { color: rgba(255,255,255,0.5); }-->
+<!--        .tour-btn-next { display: inline-flex; align-items: center; gap: 7px; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: white; border: none; cursor: pointer; padding: 10px 22px; background: linear-gradient(135deg, var(&#45;&#45;flame), #ff8c00); border-radius: 3px; transition: transform 0.2s, box-shadow 0.2s; }-->
+<!--        .tour-btn-next:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255,77,0,0.35); }-->
+<!--        .tour-btn-prev { display: inline-flex; align-items: center; gap: 7px; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(&#45;&#45;steel); border: 1px solid var(&#45;&#45;border); cursor: pointer; padding: 10px 16px; background: transparent; border-radius: 3px; transition: border-color 0.2s, color 0.2s; }-->
+<!--        .tour-btn-prev:hover { border-color: rgba(255,77,0,0.3); color: white; }-->
+<!--        .tour-dots { display: flex; gap: 5px; align-items: center; }-->
+<!--        .tour-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.15); transition: background 0.3s, width 0.3s; }-->
+<!--        .tour-dot.active { background: var(&#45;&#45;flame); width: 16px; border-radius: 3px; }-->
+<!--        .tour-welcome { position: fixed; inset: 0; z-index: 50010; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity 0.5s; background: rgba(4,4,10,0.75); backdrop-filter: blur(4px); }-->
+<!--        .tour-welcome.active { opacity: 1; pointer-events: all; }-->
+<!--        .tour-welcome-box { background: rgba(4,4,10,0.97); border: 1px solid rgba(255,77,0,0.2); border-radius: 6px; padding: 60px 56px; max-width: 520px; width: 90%; text-align: center; position: relative; overflow: hidden; transform: translateY(20px) scale(0.97); transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }-->
+<!--        .tour-welcome.active .tour-welcome-box { transform: translateY(0) scale(1); }-->
+<!--        .wbox-ring { position: absolute; border-radius: 50%; border: 1px dashed; animation: ringRotate linear infinite; pointer-events: none; }-->
+<!--        .wbox-r1 { width: 220px; height: 220px; top: -70px; right: -70px; border-color: rgba(255,77,0,0.1); animation-duration: 22s; }-->
+<!--        .wbox-r2 { width: 160px; height: 160px; bottom: -50px; left: -50px; border-color: rgba(255,208,0,0.08); animation-duration: 32s; animation-direction: reverse; }-->
+<!--        .tour-welcome-icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,77,0,0.1); border: 1px solid rgba(255,77,0,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(&#45;&#45;flame); margin: 0 auto 24px; position: relative; z-index: 1; box-shadow: 0 0 40px rgba(255,77,0,0.15); }-->
+<!--        .tour-welcome-tag { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(&#45;&#45;flame); margin-bottom: 12px; font-weight: 500; position: relative; z-index: 1; }-->
+<!--        .tour-welcome-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 0.95; margin-bottom: 16px; position: relative; z-index: 1; }-->
+<!--        .tour-welcome-title .tw-accent { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+<!--        .tour-welcome-desc { font-size: 0.9rem; font-weight: 300; color: var(&#45;&#45;steel); line-height: 1.7; margin-bottom: 36px; position: relative; z-index: 1; }-->
+<!--        .tour-welcome-actions { display: flex; gap: 12px; justify-content: center; position: relative; z-index: 1; }-->
+<!--        .tour-btn-start { display: inline-flex; align-items: center; gap: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: white; border: none; cursor: pointer; padding: 13px 28px; background: linear-gradient(135deg, var(&#45;&#45;flame), #ff8c00); border-radius: 3px; transition: transform 0.2s, box-shadow 0.2s; }-->
+<!--        .tour-btn-start:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255,77,0,0.4); }-->
+<!--        .tour-btn-skip-welcome { display: inline-flex; align-items: center; gap: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(&#45;&#45;steel); border: 1px solid var(&#45;&#45;border); cursor: pointer; padding: 13px 24px; background: transparent; border-radius: 3px; transition: border-color 0.2s, color 0.2s; }-->
+<!--        .tour-btn-skip-welcome:hover { border-color: rgba(255,255,255,0.2); color: white; }-->
+<!--        .tour-highlight-pulse { animation: tourPulse 1.5s ease-in-out infinite; }-->
+<!--        @keyframes tourPulse { 0%,100%{box-shadow:0 0 0 3px rgba(255,77,0,0.4),0 0 30px rgba(255,77,0,0.1)} 50%{box-shadow:0 0 0 6px rgba(255,77,0,0.2),0 0 50px rgba(255,77,0,0.2)} }-->
+
+<!--        @media (max-width: 1024px) {-->
+<!--          nav { padding: 16px 24px; }-->
+<!--          main { padding: 90px 24px 60px; }-->
+<!--          .instructor-hero { grid-template-columns: 1fr; }-->
+<!--          .hero-ring-wrap { display: none; }-->
+<!--          .cards-grid { grid-template-columns: 1fr; }-->
+<!--          .f-row-2, .ex-fields { grid-template-columns: 1fr; }-->
+<!--          .imc-inputs { grid-template-columns: 1fr; }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="cursor" id="cursor"></div>-->
+<!--<div class="cursor-ring" id="cursorRing"></div>-->
+<!--<div class="bg-grid"></div>-->
+<!--<div class="bg-orb bg-orb-1"></div>-->
+<!--<div class="bg-orb bg-orb-2"></div>-->
+
+<!--&lt;!&ndash; NAV &ndash;&gt;-->
+<!--<nav>-->
+<!--    <div class="nav-left">-->
+<!--        <a href="#" class="logo">GYM <span>HUB</span></a>-->
+<!--        <span class="nav-badge">Personal</span>-->
+<!--    </div>-->
+<!--    <div class="nav-right">-->
+<!--        <div class="nav-notif" id="tour-target-notif" onclick="abrirModalConexoes()">-->
+<!--            <i class="fas fa-bell"></i>-->
+<!--            <span class="notif-badge" id="countConexoes">0</span>-->
+<!--        </div>-->
+<!--        <div id="tour-target-avatar" style="display:flex;align-items:center;gap:12px;margin-right:15px;cursor:pointer" onclick="abrirModalPerfil()">-->
+<!--            <img id="navAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:32px;height:32px;border-radius:50%;border:1px solid var(&#45;&#45;flame);object-fit:cover">-->
+<!--            <span class="nav-instructor" id="navNome">INSTRUTOR</span>-->
+<!--        </div>-->
+<!--        <button class="btn-logout" onclick="logout()">Sair</button>-->
+<!--    </div>-->
+<!--</nav>-->
+
+<!--<main>-->
+<!--    <div class="instructor-hero">-->
+<!--        <div class="hero-left reveal">-->
+<!--            <div class="page-tag">Área Restrita</div>-->
+<!--            <h1 class="page-title">-->
+<!--                <span class="outline">INSTRUTOR</span>-->
+<!--                <span class="fire">ELITE</span>-->
+<!--            </h1>-->
+<!--            <p class="page-sub">Gerencie treinos, monte fichas personalizadas e acompanhe a evolução dos seus alunos em tempo real.</p>-->
+<!--            <div class="hero-actions" id="tour-target-actions">-->
+<!--                <button class="btn-primary-action" onclick="abrirModalNovoTreino()"><i class="fas fa-plus-circle"></i> Criar Novo Treino</button>-->
+<!--                <button class="btn-secondary-action" onclick="window.location.href='/gerenciar-treinos'"><i class="fas fa-list-check"></i> Gerenciar Treinos</button>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="hero-ring-wrap reveal reveal-d1" id="tour-target-ring">-->
+<!--            <div class="h-ring h-ring-1"><div class="h-ring-dot"></div></div>-->
+<!--            <div class="h-ring h-ring-2"><div class="h-ring-dot"></div></div>-->
+<!--            <div class="h-ring-center">-->
+<!--                <div class="h-ring-val" id="ringAlunos">0</div>-->
+<!--                <div class="h-ring-label">Alunos</div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <div class="s-divider reveal"><div class="s-divider-tag">Acesso Rápido</div><div class="s-divider-line"></div></div>-->
+
+<!--    <div class="cards-grid">-->
+<!--        <div class="feature-card reveal reveal-d1" id="tour-target-criar" onclick="abrirModalNovoTreino()">-->
+<!--            <div class="card-num">01</div><div class="card-icon"><i class="fas fa-plus-circle"></i></div>-->
+<!--            <div class="card-title">Criar Treino</div>-->
+<!--            <p class="card-desc">Monte uma ficha completa com exercícios para seus alunos conectados.</p>-->
+<!--            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>-->
+<!--        </div>-->
+<!--        <div class="feature-card reveal reveal-d2" id="tour-target-gerenciar" onclick="window.location.href='/gerenciar-treinos'">-->
+<!--            <div class="card-num">02</div><div class="card-icon"><i class="fas fa-list-check"></i></div>-->
+<!--            <div class="card-title">Gerenciar Treinos</div>-->
+<!--            <p class="card-desc">Visualize e edite as fichas de treinos dos seus alunos.</p>-->
+<!--            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>-->
+<!--        </div>-->
+<!--        <div class="feature-card reveal reveal-d3" id="tour-target-perfil" onclick="abrirModalPerfil()">-->
+<!--            <div class="card-num">03</div><div class="card-icon"><i class="fas fa-user-circle"></i></div>-->
+<!--            <div class="card-title">Meu Perfil</div>-->
+<!--            <p class="card-desc">Gerencie seus dados profissionais, biometria e foto de perfil.</p>-->
+<!--            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>-->
+<!--        </div>-->
+<!--        <div class="feature-card reveal reveal-d3" id="tour-target-alunos" onclick="abrirModalConexoes()">-->
+<!--            <div class="card-num">04</div><div class="card-icon"><i class="fas fa-users"></i></div>-->
+<!--            <div class="card-title">Meus Alunos</div>-->
+<!--            <p class="card-desc">Gerencie suas conexões e veja novos pedidos de alunos.</p>-->
+<!--            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash; CARD IMC — igual ao do aluno, full width &ndash;&gt;-->
+<!--        <div class="feature-card reveal reveal-d1" id="tour-target-imc" onclick="abrirModalIMC()" style="grid-column: 1 / -1;">-->
+<!--            <div class="card-num">05</div>-->
+<!--            <div class="card-icon"><i class="fas fa-weight-scale"></i></div>-->
+<!--            <div class="card-title">Calculadora de IMC</div>-->
+<!--            <p class="card-desc">Calcule seu Índice de Massa Corporal com base no seu peso e altura. Entenda sua faixa de saúde e receba dicas personalizadas.</p>-->
+<!--            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</main>-->
+
+<!--&lt;!&ndash; ======================== MODAL CRIAR TREINO ======================== &ndash;&gt;-->
+<!--<div class="modal fade" id="modalTreino" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom"><i class="fas fa-dumbbell"></i><span id="tituloModal">Novo <span class="accent">Treino</span></span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>-->
+<!--            </div>-->
+<!--            <div class="modal-body-pad">-->
+<!--                <form id="formTreino">-->
+<!--                    <input type="hidden" id="treinoIdHidden">-->
+<!--                    <div class="f-row-3">-->
+<!--                        <div class="f-group"><label class="f-label">Nome do Treino</label><input type="text" id="nomeTreino" class="f-input" placeholder="Ex: Treino A — Peito e Tríceps" required></div>-->
+<!--                        <div class="f-group"><label class="f-label">Dia da Semana</label>-->
+<!--                            <select id="diaSemana" class="f-select" required>-->
+<!--                                <option value="SEGUNDA">Segunda-feira</option><option value="TERÇA">Terça-feira</option>-->
+<!--                                <option value="QUARTA">Quarta-feira</option><option value="QUINTA">Quinta-feira</option>-->
+<!--                                <option value="SEXTA">Sexta-feira</option><option value="SÁBADO">Sábado</option><option value="DOMINGO">Domingo</option>-->
+<!--                            </select>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="f-group"><label class="f-label">Selecionar Aluno (Meus Alunos)</label><select id="alunoId" class="f-select" required><option value="">Carregando meus alunos...</option></select></div>-->
+<!--                    <div class="form-divider"><div class="form-divider-line"></div><div class="form-divider-label">Exercícios</div><div class="form-divider-line"></div></div>-->
+<!--                    <div id="containerExercicios"></div>-->
+<!--                    <button type="button" class="btn-add-ex" onclick="adicionarLinhaExercicio()"><i class="fas fa-plus"></i> Adicionar Exercício</button>-->
+<!--                    <button type="submit" class="btn-submit"><i class="fas fa-bolt" style="margin-right:8px"></i>Salvar e Publicar na Agenda</button>-->
+<!--                </form>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; ======================== MODAL PERFIL ======================== &ndash;&gt;-->
+<!--<div class="modal fade" id="modalPerfil" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom">MEU <span class="accent">PERFIL</span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>-->
+<!--            </div>-->
+<!--            <div class="modal-body-pad">-->
+<!--                <form id="formPerfil">-->
+<!--                    &lt;!&ndash; Foto &ndash;&gt;-->
+<!--                    <div style="text-align:center;margin-bottom:20px">-->
+<!--                        <img id="previewFoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"-->
+<!--                             style="width:100px;height:100px;border-radius:50%;border:2px solid var(&#45;&#45;flame);object-fit:cover;margin-bottom:10px">-->
+<!--                        <br>-->
+<!--                        <label for="inputFoto" style="font-size:0.7rem;color:var(&#45;&#45;flame);cursor:pointer;text-transform:uppercase;letter-spacing:1px">-->
+<!--                            <i class="fas fa-camera"></i> Alterar Foto-->
+<!--                        </label>-->
+<!--                        <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="previewImagem(this)">-->
+<!--                    </div>-->
+
+<!--                    &lt;!&ndash; Dados profissionais &ndash;&gt;-->
+<!--                    <div class="form-section-label">Dados Profissionais</div>-->
+<!--                    <div class="f-group"><label class="f-label">Nome Profissional</label><input type="text" id="pNome" class="f-input" required></div>-->
+<!--                    <div class="f-row-2">-->
+<!--                        <div class="f-group"><label class="f-label">E-mail</label><input type="email" id="pEmail" class="f-input" readonly></div>-->
+<!--                        <div class="f-group"><label class="f-label">CREF</label><input type="text" id="pCref" class="f-input"></div>-->
+<!--                    </div>-->
+<!--                    <div class="f-group"><label class="f-label">Celular / WhatsApp</label><input type="text" id="pCelular" class="f-input" placeholder="(00) 00000-0000"></div>-->
+
+<!--                    &lt;!&ndash; ===== NOVO: Biometria ===== &ndash;&gt;-->
+<!--                    <div class="form-section-label">Biometria</div>-->
+<!--                    <div class="f-row-2">-->
+<!--                        <div class="f-group">-->
+<!--                            <label class="f-label">Peso (kg)</label>-->
+<!--                            <input type="number" id="pPeso" class="f-input" step="0.1" placeholder="Ex: 78.5">-->
+<!--                        </div>-->
+<!--                        <div class="f-group">-->
+<!--                            <label class="f-label">Altura (m)</label>-->
+<!--                            <input type="number" id="pAltura" class="f-input" step="0.01" placeholder="Ex: 1.82">-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    &lt;!&ndash; Data de Nascimento — somente leitura &ndash;&gt;-->
+<!--                    <div class="f-group">-->
+<!--                        <label class="f-label">-->
+<!--                            Data de Nascimento-->
+<!--                            <span class="readonly-badge"><i class="fas fa-lock" style="font-size:0.55rem"></i> Somente leitura</span>-->
+<!--                        </label>-->
+<!--                        <input type="text" id="pDataNascimento" class="f-input" readonly-->
+<!--                               placeholder="Não informado"-->
+<!--                               title="Este campo só pode ser alterado por um administrador.">-->
+<!--                    </div>-->
+
+<!--                    <button type="submit" class="btn-submit">Atualizar Perfil Profissional</button>-->
+<!--                </form>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; ======================== MODAL CONEXÕES ======================== &ndash;&gt;-->
+<!--<div class="modal fade" id="modalConexoes" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom">GESTÃO DE <span class="accent">ALUNOS</span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>-->
+<!--            </div>-->
+<!--            <div class="modal-body-pad">-->
+<!--                <div class="modal-search-box">-->
+<!--                    <i class="fas fa-magnifying-glass"></i>-->
+<!--                    <input type="text" id="modalFiltroAluno" class="modal-search-input" placeholder="Filtrar por nome ou matrícula..." onkeyup="filtrarAlunosModal()">-->
+<!--                </div>-->
+<!--                <div id="sectionPedidos">-->
+<!--                    <div class="section-subtitle"><i class="fas fa-clock"></i> Solicitações Pendentes</div>-->
+<!--                    <div class="notif-list" id="listaConexoesPendentes"></div>-->
+<!--                </div>-->
+<!--                <div id="sectionMeusAlunos">-->
+<!--                    <div class="section-subtitle"><i class="fas fa-user-check"></i> Alunos Conectados</div>-->
+<!--                    <div class="notif-list" id="listaMeusAlunos"></div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; ======================== MODAL IMC ======================== &ndash;&gt;-->
+<!--<div class="modal fade" id="modalIMC" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" style="max-width:500px">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom"><i class="fas fa-weight-scale"></i>CALCULADORA <span class="accent">IMC</span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>-->
+<!--            </div>-->
+<!--            <div class="imc-modal-body">-->
+<!--                <div class="imc-inputs">-->
+<!--                    <div class="imc-input-group">-->
+<!--                        <label class="imc-label">Peso</label>-->
+<!--                        <div class="imc-input-wrap">-->
+<!--                            <input type="number" id="imcPeso" class="imc-input" placeholder="75" step="0.1" min="1" max="500">-->
+<!--                            <span class="imc-input-unit">kg</span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="imc-input-group">-->
+<!--                        <label class="imc-label">Altura</label>-->
+<!--                        <div class="imc-input-wrap">-->
+<!--                            <input type="number" id="imcAltura" class="imc-input" placeholder="1.78" step="0.01" min="0.5" max="3">-->
+<!--                            <span class="imc-input-unit">m</span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <button class="imc-btn-calc" onclick="calcularIMC()"><i class="fas fa-calculator"></i> Calcular IMC</button>-->
+<!--                <div class="imc-result" id="imcResult">-->
+<!--                    <div class="imc-gauge-wrap">-->
+<!--                        <div class="imc-gauge-header">-->
+<!--                            <div class="imc-gauge-value" id="imcValor">—</div>-->
+<!--                            <div class="imc-gauge-unit">kg/m²</div>-->
+<!--                        </div>-->
+<!--                        <div class="imc-gauge-label" id="imcClassLabel">—</div>-->
+<!--                        <div class="imc-bar-wrap">-->
+<!--                            <div class="imc-bar-track"><div class="imc-bar-needle" id="imcNeedle" style="left:0%"></div></div>-->
+<!--                            <div class="imc-bar-labels">-->
+<!--                                <span class="imc-bar-label">Abaixo<br>do Peso</span>-->
+<!--                                <span class="imc-bar-label">Normal</span>-->
+<!--                                <span class="imc-bar-label">Sobre-<br>peso</span>-->
+<!--                                <span class="imc-bar-label">Obesi-<br>dade I</span>-->
+<!--                                <span class="imc-bar-label">Obesi-<br>dade II</span>-->
+<!--                                <span class="imc-bar-label">Obesi-<br>dade III</span>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="imc-faixas" id="imcFaixas">-->
+<!--                        <div class="imc-faixa" data-min="0"    data-max="18.4"  style="background:rgba(59,130,246,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#3b82f6"></div><span class="imc-faixa-name">Abaixo do Peso</span></div><span class="imc-faixa-range">IMC &lt; 18.5</span></div>-->
+<!--                        <div class="imc-faixa" data-min="18.5" data-max="24.9"  style="background:rgba(34,197,94,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#22c55e"></div><span class="imc-faixa-name">Peso Normal</span></div><span class="imc-faixa-range">18.5 – 24.9</span></div>-->
+<!--                        <div class="imc-faixa" data-min="25"   data-max="29.9"  style="background:rgba(255,208,0,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#ffd000"></div><span class="imc-faixa-name">Sobrepeso</span></div><span class="imc-faixa-range">25.0 – 29.9</span></div>-->
+<!--                        <div class="imc-faixa" data-min="30"   data-max="34.9"  style="background:rgba(251,146,60,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#fb923c"></div><span class="imc-faixa-name">Obesidade Grau I</span></div><span class="imc-faixa-range">30.0 – 34.9</span></div>-->
+<!--                        <div class="imc-faixa" data-min="35"   data-max="39.9"  style="background:rgba(239,68,68,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#ef4444"></div><span class="imc-faixa-name">Obesidade Grau II</span></div><span class="imc-faixa-range">35.0 – 39.9</span></div>-->
+<!--                        <div class="imc-faixa" data-min="40"   data-max="999"   style="background:rgba(153,27,27,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#991b1b"></div><span class="imc-faixa-name">Obesidade Grau III</span></div><span class="imc-faixa-range">IMC ≥ 40</span></div>-->
+<!--                    </div>-->
+<!--                    <div class="imc-tip" id="imcTip"></div>-->
+<!--                </div>-->
+<!--                <div class="imc-no-data" id="imcNoData" style="display:none">-->
+<!--                    <i class="fas fa-scale-unbalanced"></i>-->
+<!--                    <p>Seu perfil ainda não possui peso e altura cadastrados.<br><a href="#" onclick="bootstrap.Modal.getInstance(document.getElementById('modalIMC')).hide(); abrirModalPerfil()">Atualize seu perfil</a> para calcular seu IMC automaticamente.</p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; ======================== TUTORIAL ======================== &ndash;&gt;-->
+<!--<div class="tour-welcome" id="tourWelcome">-->
+<!--    <div class="tour-welcome-box">-->
+<!--        <div class="wbox-ring wbox-r1"></div><div class="wbox-ring wbox-r2"></div>-->
+<!--        <div class="tour-welcome-icon"><i class="fas fa-bolt"></i></div>-->
+<!--        <div class="tour-welcome-tag">Primeira vez por aqui?</div>-->
+<!--        <h2 class="tour-welcome-title">BEM-VINDO AO<br><span class="tw-accent">GYM HUB</span></h2>-->
+<!--        <p class="tour-welcome-desc">Preparamos um tour rápido para te mostrar tudo que está disponível no painel do instrutor. Leva menos de 1 minuto!</p>-->
+<!--        <div class="tour-welcome-actions">-->
+<!--            <button class="tour-btn-skip-welcome" onclick="endTour()"><i class="fas fa-forward" style="font-size:0.7rem"></i> Pular</button>-->
+<!--            <button class="tour-btn-start" onclick="startTour()"><i class="fas fa-play" style="font-size:0.7rem"></i> Iniciar Tour</button>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<div class="tour-overlay" id="tourOverlay"></div>-->
+<!--<div class="tour-spotlight" id="tourSpotlight"></div>-->
+<!--<div class="tour-tooltip" id="tourTooltip">-->
+<!--    <div class="tour-progress-bar"><div class="tour-progress-fill" id="tourProgressFill"></div></div>-->
+<!--    <div class="tour-step-tag" id="tourStepTag">Passo 1 de 8</div>-->
+<!--    <div class="tour-icon" id="tourStepIcon"><i class="fas fa-star"></i></div>-->
+<!--    <div class="tour-title" id="tourStepTitle">Título</div>-->
+<!--    <p class="tour-desc" id="tourStepDesc">Descrição</p>-->
+<!--    <div class="tour-actions">-->
+<!--        <button class="tour-btn-skip" onclick="endTour()">Pular tour</button>-->
+<!--        <div style="display:flex;align-items:center;gap:10px">-->
+<!--            <div class="tour-dots" id="tourDots"></div>-->
+<!--            <button class="tour-btn-prev" id="tourBtnPrev" onclick="prevStep()"><i class="fas fa-arrow-left" style="font-size:0.65rem"></i></button>-->
+<!--            <button class="tour-btn-next" id="tourBtnNext" onclick="nextStep()">Próximo <i class="fas fa-arrow-right" style="font-size:0.65rem"></i></button>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--<script>-->
+<!--    const token = localStorage.getItem('token');-->
+<!--    let fotoBase64 = null;-->
+<!--    let alunosOriginais = [];-->
+<!--    let perfilPersonalGlobal = {}; // armazena perfil completo para reenviar dataNascimento no PUT-->
+
+<!--    /* CURSOR */-->
+<!--    const cursor = document.getElementById('cursor');-->
+<!--    const ring   = document.getElementById('cursorRing');-->
+<!--    let mx=0,my=0,rx=0,ry=0;-->
+<!--    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px'; });-->
+<!--    (function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx-20+'px'; ring.style.top=ry-20+'px'; requestAnimationFrame(animRing); })();-->
+<!--    document.querySelectorAll('a,button,input,select').forEach(el=>{-->
+<!--      el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2)'; ring.style.width='60px'; ring.style.height='60px'; });-->
+<!--      el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)'; ring.style.width='40px'; ring.style.height='40px'; });-->
+<!--    });-->
+
+<!--    /* REVEAL */-->
+<!--    const revObs = new IntersectionObserver(entries=>{-->
+<!--      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });-->
+<!--    },{threshold:0.08});-->
+<!--    document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));-->
+
+<!--    /* INIT */-->
+<!--    if (!token) window.location.href = '/login';-->
+<!--    else {-->
+<!--      try { jwt_decode(token); carregarPerfilNav(); carregarNotificacoes(); carregarContagemAlunos(); } catch(e) {}-->
+<!--    }-->
+
+<!--    async function carregarPerfilNav() {-->
+<!--      try {-->
+<!--        const res = await fetch('/api/personal/perfil', { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        const u = await res.json();-->
+<!--        perfilPersonalGlobal = u; // popula global para IMC funcionar sem abrir modal de perfil antes-->
+<!--        if (u.fotoPerfil) document.getElementById('navAvatar').src = u.fotoPerfil;-->
+<!--        if (u.nome) document.getElementById('navNome').textContent = u.nome.split(' ')[0].toUpperCase();-->
+<!--      } catch(e) {}-->
+<!--    }-->
+
+<!--    /* CONEXÕES */-->
+<!--    async function carregarNotificacoes() {-->
+<!--      try {-->
+<!--        const res = await fetch('/api/conexoes/pendentes', { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        const pendentes = await res.json();-->
+<!--        const badge = document.getElementById('countConexoes');-->
+<!--        if (pendentes.length > 0) { badge.textContent = pendentes.length; badge.style.display = 'block'; }-->
+<!--        else badge.style.display = 'none';-->
+<!--      } catch(e) {}-->
+<!--    }-->
+
+<!--    async function carregarContagemAlunos() {-->
+<!--      try {-->
+<!--        const res = await fetch('/api/personal/meus-alunos', { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        const alunos = await res.json();-->
+<!--        document.getElementById('ringAlunos').textContent = alunos.length;-->
+<!--      } catch(e) {}-->
+<!--    }-->
+
+<!--    async function abrirModalConexoes() {-->
+<!--      const cp = document.getElementById('listaConexoesPendentes');-->
+<!--      const ca = document.getElementById('listaMeusAlunos');-->
+<!--      cp.innerHTML = '<div style="font-size:0.8rem;color:var(&#45;&#45;steel);">Buscando solicitações...</div>';-->
+<!--      ca.innerHTML = '<div style="font-size:0.8rem;color:var(&#45;&#45;steel);">Carregando meus alunos...</div>';-->
+<!--      try {-->
+<!--        const resP = await fetch('/api/conexoes/pendentes',    { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        const pendentes = await resP.json();-->
+<!--        const resA = await fetch('/api/personal/meus-alunos', { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        alunosOriginais = await resA.json();-->
+<!--        cp.innerHTML = '';-->
+<!--        if (pendentes.length === 0) cp.innerHTML = '<div style="font-size:0.8rem;color:rgba(255,255,255,0.2);">Nenhum pedido no momento.</div>';-->
+<!--        else pendentes.forEach(c => {-->
+<!--          cp.innerHTML += `<div class="notif-item"><div class="notif-aluno-info"><img src="${c.aluno.fotoPerfil||'https://cdn-icons-png.flaticon.com/512/149/149071.png'}" class="notif-img"><div class="notif-meta"><span class="notif-aluno-name">${c.aluno.nome}</span><span class="notif-aluno-sub">Solicitação: #${c.aluno.id}</span></div></div><div class="notif-actions"><button class="btn-acc" onclick="responderPedido(${c.id},'ACEITO')">Aceitar</button><button class="btn-rej" onclick="responderPedido(${c.id},'REJEITADO')">Recusar</button></div></div>`;-->
+<!--        });-->
+<!--        renderizarListaAlunos(alunosOriginais);-->
+<!--      } catch(e) { cp.innerHTML = '<div style="color:#ef4444;">Erro na conexão.</div>'; }-->
+<!--      new bootstrap.Modal(document.getElementById('modalConexoes')).show();-->
+<!--    }-->
+
+<!--    function renderizarListaAlunos(lista) {-->
+<!--      const c = document.getElementById('listaMeusAlunos'); c.innerHTML = '';-->
+<!--      if (lista.length === 0) { c.innerHTML = '<div style="font-size:0.8rem;color:rgba(255,255,255,0.2);">Nenhum aluno conectado com esses critérios.</div>'; return; }-->
+<!--      lista.forEach(a => {-->
+<!--        c.innerHTML += `<div class="notif-item"><div class="notif-aluno-info"><img src="${a.fotoPerfil||'https://cdn-icons-png.flaticon.com/512/149/149071.png'}" class="notif-img"><div class="notif-meta"><span class="notif-aluno-name">${a.nome}</span><span class="notif-aluno-sub">Matrícula: #${a.id}</span></div></div><div class="notif-actions"><div class="status-badge">Ativo</div><button class="btn-cancel-link" onclick="confirmarEncerramento(${a.id},'${a.nome.replace(/'/g,"\\'")}')"><i class="fas fa-link-slash"></i> Encerrar</button></div></div>`;-->
+<!--      });-->
+<!--    }-->
+
+<!--    function filtrarAlunosModal() {-->
+<!--      const t = document.getElementById('modalFiltroAluno').value.toLowerCase();-->
+<!--      renderizarListaAlunos(alunosOriginais.filter(a => a.nome.toLowerCase().includes(t) || a.id.toString().includes(t)));-->
+<!--    }-->
+
+<!--    async function responderPedido(id, status) {-->
+<!--      try {-->
+<!--        const res = await fetch(`/api/conexoes/responder/${id}`, { method:'PUT', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body:JSON.stringify({status}) });-->
+<!--        if (res.ok) location.reload();-->
+<!--      } catch(e) { alert('Erro ao processar resposta.'); }-->
+<!--    }-->
+
+<!--    async function confirmarEncerramento(alunoId, nome) {-->
+<!--      if (confirm(`Tem certeza que deseja encerrar a conexão com ${nome}?`)) {-->
+<!--        try {-->
+<!--          const res = await fetch(`/api/conexoes/encerrar/${alunoId}`, { method:'DELETE', headers:{'Authorization':'Bearer '+token} });-->
+<!--          if (res.ok) { alert('Conexão encerrada com sucesso.'); location.reload(); }-->
+<!--          else alert('Erro ao encerrar conexão.');-->
+<!--        } catch(e) { alert('Erro ao processar solicitação.'); }-->
+<!--      }-->
+<!--    }-->
+
+<!--    async function carregarMeusAlunosSelect() {-->
+<!--      const s = document.getElementById('alunoId'); s.innerHTML = '<option value="">Carregando...</option>';-->
+<!--      try {-->
+<!--        const res = await fetch('/api/personal/meus-alunos', { headers:{'Authorization':'Bearer '+token} });-->
+<!--        const alunos = await res.json();-->
+<!--        if (alunos.length === 0) s.innerHTML = '<option value="">Nenhum aluno conectado</option>';-->
+<!--        else { s.innerHTML = '<option value="">Selecione o Aluno</option>'; alunos.forEach(a => s.innerHTML += `<option value="${a.id}">${a.nome} (ID: ${a.id})</option>`); }-->
+<!--      } catch(e) { s.innerHTML = '<option value="">Erro ao carregar alunos</option>'; }-->
+<!--    }-->
+
+<!--    /* ======================== PERFIL ======================== */-->
+<!--    function previewImagem(input) {-->
+<!--      if (input.files && input.files[0]) {-->
+<!--        const reader = new FileReader();-->
+<!--        reader.onload = e => { fotoBase64 = e.target.result; document.getElementById('previewFoto').src = fotoBase64; };-->
+<!--        reader.readAsDataURL(input.files[0]);-->
+<!--      }-->
+<!--    }-->
+
+<!--    async function abrirModalPerfil() {-->
+<!--      try {-->
+<!--        const res = await fetch('/api/personal/perfil', { headers:{'Authorization':'Bearer '+token} });-->
+<!--        const u = await res.json();-->
+<!--        perfilPersonalGlobal = u; // guarda para reenviar dataNascimento no PUT-->
+
+<!--        document.getElementById('pNome').value    = u.nome    || '';-->
+<!--        document.getElementById('pEmail').value   = u.email   || '';-->
+<!--        document.getElementById('pCref').value    = u.cref    || '';-->
+<!--        document.getElementById('pCelular').value = u.celular || '';-->
+<!--        // ===== NOVO: peso e altura =====-->
+<!--        document.getElementById('pPeso').value    = u.peso    || '';-->
+<!--        document.getElementById('pAltura').value  = u.altura  || '';-->
+
+<!--        if (u.fotoPerfil) { document.getElementById('previewFoto').src = u.fotoPerfil; fotoBase64 = u.fotoPerfil; }-->
+
+<!--        // Data de nascimento — somente leitura-->
+<!--        if (u.dataNascimento) {-->
+<!--          try {-->
+<!--            const d = new Date(u.dataNascimento + 'T00:00:00');-->
+<!--            document.getElementById('pDataNascimento').value = d.toLocaleDateString('pt-BR');-->
+<!--          } catch(e2) { document.getElementById('pDataNascimento').value = u.dataNascimento; }-->
+<!--        } else {-->
+<!--          document.getElementById('pDataNascimento').value = '';-->
+<!--        }-->
+<!--      } catch(e) {}-->
+<!--      new bootstrap.Modal(document.getElementById('modalPerfil')).show();-->
+<!--    }-->
+
+<!--    document.getElementById('formPerfil').addEventListener('submit', async e => {-->
+<!--      e.preventDefault();-->
+<!--      const dados = {-->
+<!--        nome:           document.getElementById('pNome').value,-->
+<!--        email:          document.getElementById('pEmail').value,-->
+<!--        cref:           document.getElementById('pCref').value,-->
+<!--        celular:        document.getElementById('pCelular').value,-->
+<!--        // ===== NOVO: peso e altura enviados no PUT =====-->
+<!--        peso:           document.getElementById('pPeso').value   || null,-->
+<!--        altura:         document.getElementById('pAltura').value || null,-->
+<!--        fotoPerfil:     fotoBase64,-->
+<!--        tipo:           'PERSONAL',-->
+<!--        // dataNascimento reenviada do backend — campo somente leitura para o personal-->
+<!--        dataNascimento: perfilPersonalGlobal.dataNascimento || null-->
+<!--      };-->
+<!--      const res = await fetch('/api/personal/perfil', {-->
+<!--        method: 'PUT',-->
+<!--        headers: {'Content-Type':'application/json','Authorization':'Bearer '+token},-->
+<!--        body: JSON.stringify(dados)-->
+<!--      });-->
+<!--      if (res.ok) location.reload();-->
+<!--      else alert('Erro ao atualizar perfil.');-->
+<!--    });-->
+
+<!--    /* ======================== TREINOS ======================== */-->
+<!--    function abrirModalNovoTreino() {-->
+<!--      document.getElementById('tituloModal').innerHTML = 'Novo <span class="accent">Treino</span>';-->
+<!--      document.getElementById('formTreino').reset();-->
+<!--      document.getElementById('treinoIdHidden').value = '';-->
+<!--      document.getElementById('containerExercicios').innerHTML = '';-->
+<!--      adicionarLinhaExercicio();-->
+<!--      carregarMeusAlunosSelect();-->
+<!--      new bootstrap.Modal(document.getElementById('modalTreino')).show();-->
+<!--    }-->
+
+<!--    let exCounter = 0;-->
+<!--    function adicionarLinhaExercicio(ex = {}) {-->
+<!--      exCounter++;-->
+<!--      const div = document.createElement('div'); div.className = 'exercicio-row';-->
+<!--      div.innerHTML = `-->
+<!--        <div class="ex-index">EXERCÍCIO ${exCounter}</div>-->
+<!--        <div class="ex-fields">-->
+<!--          <input type="text"   class="f-input nomeEx"   value="${ex.nome||''}"       placeholder="Nome do exercício" required>-->
+<!--          <input type="text"   class="f-input seriesEx" value="${ex.series||''}"     placeholder="Séries">-->
+<!--          <input type="text"   class="f-input repsEx"   value="${ex.repeticoes||''}" placeholder="Reps">-->
+<!--          <input type="number" class="f-input cargaEx"  value="${ex.carga||''}"      placeholder="Carga kg">-->
+<!--        </div>-->
+<!--        <div class="ex-obs-row">-->
+<!--          <input type="text" class="f-input obsEx" value="${ex.observacao||''}" placeholder="Observação técnica (opcional)">-->
+<!--          <button type="button" class="btn-remove-ex" onclick="this.closest('.exercicio-row').remove(); atualizarIndices()"><i class="fas fa-trash"></i></button>-->
+<!--        </div>`;-->
+<!--      document.getElementById('containerExercicios').appendChild(div);-->
+<!--    }-->
+
+<!--    function atualizarIndices() {-->
+<!--      document.querySelectorAll('.exercicio-row').forEach((row,i) => {-->
+<!--        const idx = row.querySelector('.ex-index'); if(idx) idx.textContent = `EXERCÍCIO ${i+1}`;-->
+<!--      });-->
+<!--    }-->
+
+<!--    document.getElementById('formTreino').addEventListener('submit', async e => {-->
+<!--      e.preventDefault();-->
+<!--      const id = document.getElementById('treinoIdHidden').value;-->
+<!--      const exercicios = Array.from(document.querySelectorAll('.exercicio-row')).map(row => ({-->
+<!--        nome: row.querySelector('.nomeEx').value, series: row.querySelector('.seriesEx').value,-->
+<!--        repeticoes: row.querySelector('.repsEx').value, carga: parseFloat(row.querySelector('.cargaEx').value)||0,-->
+<!--        observacao: row.querySelector('.obsEx').value-->
+<!--      }));-->
+<!--      const payload = { nomeTreino: document.getElementById('nomeTreino').value, diaSemana: document.getElementById('diaSemana').value, alunoId: parseInt(document.getElementById('alunoId').value), exercicios };-->
+<!--      const res = await fetch(id ? `/api/personal/treinos/${id}` : '/api/personal/treinos', {-->
+<!--        method: id ? 'PUT' : 'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body: JSON.stringify(payload)-->
+<!--      });-->
+<!--      if (res.ok) location.reload(); else alert('Erro ao salvar.');-->
+<!--    });-->
+
+<!--    /* ======================== CALCULADORA IMC ======================== */-->
+<!--    const imcFaixasData = [-->
+<!--      { min: 0,    max: 18.49, nome: 'Abaixo do Peso',    cor: '#3b82f6', tip: 'Seu IMC indica <strong>abaixo do peso</strong>. Procure um nutricionista para um plano alimentar adequado. Treinos de força podem ajudar no ganho de massa magra de forma saudável.' },-->
+<!--      { min: 18.5, max: 24.99, nome: 'Peso Normal',       cor: '#22c55e', tip: 'Parabéns! Você está na <strong>faixa ideal de peso</strong>. Continue com seus hábitos saudáveis, mantenha os treinos regulares e uma alimentação equilibrada.' },-->
+<!--      { min: 25,   max: 29.99, nome: 'Sobrepeso',         cor: '#ffd000', tip: 'Seu IMC indica <strong>sobrepeso</strong>. Combinar treinos cardiovasculares com musculação e ajustar a alimentação podem trazer bons resultados. Consulte um nutricionista!' },-->
+<!--      { min: 30,   max: 34.99, nome: 'Obesidade Grau I',  cor: '#fb923c', tip: 'IMC indica <strong>Obesidade Grau I</strong>. Recomendamos um acompanhamento médico e nutricional. Atividade física regular e progressiva é fundamental nesse momento.' },-->
+<!--      { min: 35,   max: 39.99, nome: 'Obesidade Grau II', cor: '#ef4444', tip: 'IMC indica <strong>Obesidade Grau II</strong>. É essencial buscar acompanhamento médico especializado. Pequenas mudanças diárias fazem grande diferença ao longo do tempo.' },-->
+<!--      { min: 40,   max: 999,   nome: 'Obesidade Grau III',cor: '#991b1b', tip: 'IMC indica <strong>Obesidade Grau III</strong>. Procure um médico com urgência para acompanhamento especializado. Você não está sozinho — a GymHub está aqui para apoiar sua jornada.' },-->
+<!--    ];-->
+
+<!--    function imcPosicaoNaBarra(imc) {-->
+<!--      if (imc <= 18.5) return Math.max(0, (imc / 18.5) * 16);-->
+<!--      if (imc <= 25)   return 16 + ((imc - 18.5) / 6.5) * 20;-->
+<!--      if (imc <= 30)   return 36 + ((imc - 25)   / 5)   * 16;-->
+<!--      if (imc <= 35)   return 52 + ((imc - 30)   / 5)   * 16;-->
+<!--      if (imc <= 40)   return 68 + ((imc - 35)   / 5)   * 16;-->
+<!--      return Math.min(100, 84 + ((imc - 40) / 10) * 16);-->
+<!--    }-->
+
+<!--    function abrirModalIMC() {-->
+<!--      if (perfilPersonalGlobal.peso && perfilPersonalGlobal.altura) {-->
+<!--        document.getElementById('imcPeso').value   = perfilPersonalGlobal.peso;-->
+<!--        document.getElementById('imcAltura').value = perfilPersonalGlobal.altura;-->
+<!--        setTimeout(calcularIMC, 300);-->
+<!--      } else {-->
+<!--        document.getElementById('imcResult').classList.remove('show');-->
+<!--      }-->
+<!--      new bootstrap.Modal(document.getElementById('modalIMC')).show();-->
+<!--    }-->
+
+<!--    function calcularIMC() {-->
+<!--      const pesoInput   = document.getElementById('imcPeso');-->
+<!--      const alturaInput = document.getElementById('imcAltura');-->
+<!--      const peso   = parseFloat(pesoInput.value);-->
+<!--      const altura = parseFloat(alturaInput.value);-->
+<!--      const resultDiv  = document.getElementById('imcResult');-->
+<!--      const noDataDiv  = document.getElementById('imcNoData');-->
+<!--      if (!peso || !altura || peso <= 0 || altura <= 0 || altura > 3 || peso > 500) {-->
+<!--        pesoInput.style.borderColor   = (!peso   || peso   <= 0 || peso   > 500) ? 'rgba(239,68,68,0.5)' : '';-->
+<!--        alturaInput.style.borderColor = (!altura || altura <= 0 || altura > 3)   ? 'rgba(239,68,68,0.5)' : '';-->
+<!--        return;-->
+<!--      }-->
+<!--      pesoInput.style.borderColor = ''; alturaInput.style.borderColor = '';-->
+<!--      const imc      = peso / (altura * altura);-->
+<!--      const imcRound = Math.round(imc * 10) / 10;-->
+<!--      const faixa    = imcFaixasData.find(f => imc >= f.min && imc < f.max) || imcFaixasData[imcFaixasData.length - 1];-->
+<!--      const valorEl  = document.getElementById('imcValor');-->
+<!--      valorEl.style.color = faixa.cor;-->
+<!--      document.getElementById('imcClassLabel').textContent  = faixa.nome;-->
+<!--      document.getElementById('imcClassLabel').style.color  = faixa.cor;-->
+<!--      document.getElementById('imcNeedle').style.left       = imcPosicaoNaBarra(imc) + '%';-->
+<!--      document.querySelectorAll('.imc-faixa').forEach(el => {-->
+<!--        el.classList.remove('active');-->
+<!--        if (imc >= parseFloat(el.dataset.min) && imc < parseFloat(el.dataset.max) + 0.1) el.classList.add('active');-->
+<!--      });-->
+<!--      document.getElementById('imcTip').innerHTML = faixa.tip;-->
+<!--      const target = imcRound, dur = 900, t0 = performance.now();-->
+<!--      (function animCount(now) {-->
+<!--        const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);-->
+<!--        valorEl.textContent = (e * target).toFixed(1);-->
+<!--        if (p < 1) requestAnimationFrame(animCount);-->
+<!--        else valorEl.textContent = target.toFixed(1);-->
+<!--      })(t0);-->
+<!--      noDataDiv.style.display = 'none';-->
+<!--      resultDiv.classList.add('show');-->
+<!--    }-->
+
+<!--    document.getElementById('imcPeso').addEventListener('input',   () => document.getElementById('imcResult').classList.remove('show'));-->
+<!--    document.getElementById('imcAltura').addEventListener('input', () => document.getElementById('imcResult').classList.remove('show'));-->
+<!--    document.getElementById('imcPeso').addEventListener('keydown',   e => { if(e.key==='Enter') calcularIMC(); });-->
+<!--    document.getElementById('imcAltura').addEventListener('keydown', e => { if(e.key==='Enter') calcularIMC(); });-->
+
+<!--    /* ======================== LOGOUT ======================== */-->
+<!--    function logout() { localStorage.removeItem('token'); window.location.href = '/login'; }-->
+
+<!--    /* ======================== TUTORIAL ======================== */-->
+<!--    const TOUR_KEY = 'gymhub_personal_tour_v1_' + (token ? btoa(token.slice(-20)).replace(/=/g,'') : 'anon');-->
+<!--    const tourSteps = [-->
+<!--      { target:'tour-target-ring',     icon:'fas fa-users',       title:'SEUS <span class="t-accent">ALUNOS</span>',             desc:'Este contador mostra o total de alunos atualmente conectados a você na plataforma.',                                                                    side:'left'   },-->
+<!--      { target:'tour-target-notif',    icon:'fas fa-bell',         title:'NOTIFICAÇÕES <span class="t-accent">& PEDIDOS</span>',   desc:'O sino exibe novos pedidos de conexão de alunos. O número vermelho indica quantos estão aguardando sua resposta.',                                    side:'bottom' },-->
+<!--      { target:'tour-target-actions',  icon:'fas fa-plus-circle',  title:'AÇÕES <span class="t-accent">RÁPIDAS</span>',            desc:'Crie um novo treino diretamente daqui ou acesse o gerenciamento completo de fichas.',                                                                   side:'bottom' },-->
+<!--      { target:'tour-target-criar',    icon:'fas fa-dumbbell',     title:'CRIAR <span class="t-accent">TREINO</span>',             desc:'Monte fichas completas com exercícios, séries, repetições e carga para qualquer aluno conectado.',                                                      side:'bottom' },-->
+<!--      { target:'tour-target-gerenciar',icon:'fas fa-list-check',   title:'GERENCIAR <span class="t-accent">TREINOS</span>',        desc:'Visualize, edite e exclua treinos de cada aluno. Acompanhe o histórico de execução e feedbacks.',                                                       side:'bottom' },-->
+<!--      { target:'tour-target-perfil',   icon:'fas fa-user-circle',  title:'MEU <span class="t-accent">PERFIL</span>',               desc:'Atualize nome, CREF, celular, peso, altura e foto. Sua data de nascimento é somente leitura e gerenciada pelo admin.',                                   side:'bottom' },-->
+<!--      { target:'tour-target-alunos',   icon:'fas fa-link',         title:'MEUS <span class="t-accent">ALUNOS</span>',              desc:'Gerencie conexões, aceite ou recuse pedidos de alunos e encerre vínculos quando necessário.',                                                          side:'bottom' },-->
+<!--      { target:'tour-target-imc',      icon:'fas fa-weight-scale', title:'CALCULADORA <span class="t-accent">IMC</span>',          desc:'Calcule seu IMC com base no seu peso e altura. Pré-preenchido automaticamente com dados do seu perfil.',                                                  side:'bottom' },-->
+<!--    ];-->
+<!--    let currentStep=0, tourActive=false, prevHighlighted=null;-->
+
+<!--    function checkTour() { if (!localStorage.getItem(TOUR_KEY)) setTimeout(()=>document.getElementById('tourWelcome').classList.add('active'),900); }-->
+<!--    function startTour() {-->
+<!--      document.getElementById('tourWelcome').classList.remove('active');-->
+<!--      tourActive=true; currentStep=0;-->
+<!--      ['tourOverlay','tourSpotlight','tourTooltip'].forEach(id=>document.getElementById(id).classList.add('active'));-->
+<!--      showStep(0);-->
+<!--    }-->
+<!--    function endTour() {-->
+<!--      tourActive=false; localStorage.setItem(TOUR_KEY,'1');-->
+<!--      ['tourWelcome','tourOverlay','tourSpotlight','tourTooltip'].forEach(id=>document.getElementById(id).classList.remove('active'));-->
+<!--      if(prevHighlighted){ prevHighlighted.classList.remove('tour-highlight-pulse'); prevHighlighted.style.position=''; prevHighlighted.style.zIndex=''; prevHighlighted=null; }-->
+<!--    }-->
+<!--    function showStep(index) {-->
+<!--      const step=tourSteps[index], total=tourSteps.length, el=document.getElementById(step.target);-->
+<!--      if(!el) return;-->
+<!--      if(prevHighlighted){ prevHighlighted.classList.remove('tour-highlight-pulse'); prevHighlighted.style.position=''; prevHighlighted.style.zIndex=''; }-->
+<!--      el.scrollIntoView({behavior:'smooth',block:'center'});-->
+<!--      setTimeout(()=>{-->
+<!--        const rect=el.getBoundingClientRect(), pad=10;-->
+<!--        const sp=document.getElementById('tourSpotlight');-->
+<!--        sp.style.left=(rect.left-pad)+'px'; sp.style.top=(rect.top-pad)+'px'; sp.style.width=(rect.width+pad*2)+'px'; sp.style.height=(rect.height+pad*2)+'px';-->
+<!--        el.classList.add('tour-highlight-pulse'); el.style.position='relative'; el.style.zIndex='50003'; prevHighlighted=el;-->
+<!--        const tt=document.getElementById('tourTooltip'), tipW=340, tipGap=18;-->
+<!--        tt.classList.remove('arrow-top','arrow-bottom','arrow-left','arrow-right');-->
+<!--        let tipLeft, tipTop;-->
+<!--        if(step.side==='left'){ tipLeft=rect.left-tipW-tipGap; tipTop=rect.top; tt.classList.add('arrow-right'); if(tipLeft<16){tipLeft=rect.right+tipGap; tt.classList.replace('arrow-right','arrow-left');} }-->
+<!--        else { tipLeft=rect.left; tipTop=rect.bottom+tipGap; tt.classList.add('arrow-top'); if(tipTop+280>window.innerHeight){tipTop=rect.top-280-tipGap; tt.classList.replace('arrow-top','arrow-bottom');} }-->
+<!--        if(tipLeft+tipW>window.innerWidth-16) tipLeft=window.innerWidth-tipW-16;-->
+<!--        if(tipLeft<16) tipLeft=16; if(tipTop<80) tipTop=80;-->
+<!--        tt.style.left=tipLeft+'px'; tt.style.top=tipTop+'px';-->
+<!--        document.getElementById('tourStepTag').textContent  = `Passo ${index+1} de ${total}`;-->
+<!--        document.getElementById('tourStepIcon').innerHTML   = `<i class="${step.icon}"></i>`;-->
+<!--        document.getElementById('tourStepTitle').innerHTML  = step.title;-->
+<!--        document.getElementById('tourStepDesc').textContent = step.desc;-->
+<!--        document.getElementById('tourProgressFill').style.width = ((index+1)/total*100)+'%';-->
+<!--        const dotsEl=document.getElementById('tourDots'); dotsEl.innerHTML='';-->
+<!--        for(let i=0;i<total;i++){ const d=document.createElement('div'); d.className='tour-dot'+(i===index?' active':''); dotsEl.appendChild(d); }-->
+<!--        document.getElementById('tourBtnPrev').style.display = index===0?'none':'inline-flex';-->
+<!--        document.getElementById('tourBtnNext').innerHTML = index===total-1?'<i class="fas fa-check" style="font-size:0.65rem"></i> Concluir':'Próximo <i class="fas fa-arrow-right" style="font-size:0.65rem"></i>';-->
+<!--      },350);-->
+<!--    }-->
+<!--    function nextStep(){ currentStep<tourSteps.length-1 ? showStep(++currentStep) : endTour(); }-->
+<!--    function prevStep(){ if(currentStep>0) showStep(&#45;&#45;currentStep); }-->
+<!--    document.addEventListener('keydown',e=>{ if(!tourActive)return; if(e.key==='Escape')endTour(); if(e.key==='ArrowRight')nextStep(); if(e.key==='ArrowLeft')prevStep(); });-->
+<!--    window.addEventListener('load',checkTour);-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM HUB | Instrutor Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+          --flame: #ff4d00; --gold: #ffd000; --steel: #c0c8d8;
+          --void: #04040a; --surface: rgba(255,255,255,0.04);
+          --border: rgba(255,255,255,0.08); --glow: 0 0 40px rgba(255,77,0,0.25);
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'DM Sans',sans-serif; background:var(--void); color:white; min-height:100vh; overflow-x:hidden; cursor:none; }
+        body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity:0.025; pointer-events:none; z-index:9998; }
+        .bg-grid { position:fixed; inset:0; pointer-events:none; z-index:0; background-image:linear-gradient(rgba(255,77,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,77,0,0.03) 1px,transparent 1px); background-size:60px 60px; }
+        .bg-orb { position:fixed; border-radius:50%; filter:blur(100px); pointer-events:none; animation:orbFloat 12s ease-in-out infinite; }
+        .bg-orb-1 { width:600px; height:600px; background:radial-gradient(circle,rgba(255,77,0,0.07),transparent 70%); top:-150px; right:-150px; }
+        .bg-orb-2 { width:400px; height:400px; background:radial-gradient(circle,rgba(255,208,0,0.05),transparent 70%); bottom:-100px; left:-100px; animation-delay:-6s; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(18px,-22px)} }
+
+        .cursor { position:fixed; width:12px; height:12px; background:var(--flame); border-radius:50%; pointer-events:none; z-index:99999; mix-blend-mode:exclusion; transition:transform 0.1s; }
+        .cursor-ring { position:fixed; width:40px; height:40px; border:1.5px solid rgba(255,77,0,0.5); border-radius:50%; pointer-events:none; z-index:99998; transition:width 0.3s,height 0.3s; }
+
+        /* NAV */
+        nav { position:fixed; top:0; left:0; right:0; z-index:1000; padding:20px 60px; display:flex; align-items:center; justify-content:space-between; background:rgba(4,4,10,0.85); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); }
+        .nav-left { display:flex; align-items:center; gap:20px; }
+        .logo { font-family:'Syncopate',sans-serif; font-size:1rem; letter-spacing:0.1em; color:white; text-decoration:none; }
+        .logo span { color:var(--flame); }
+        .nav-badge { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--flame); border:1px solid rgba(255,77,0,0.3); padding:4px 10px; border-radius:2px; font-weight:500; }
+        .nav-right { display:flex; align-items:center; gap:16px; }
+        .nav-instructor { font-size:0.75rem; font-weight:500; letter-spacing:0.05em; color:var(--steel); }
+
+        /* Badge de mensagens na nav */
+        .nav-chat-btn { position:relative; cursor:pointer; padding:10px; color:var(--steel); transition:color 0.3s; text-decoration:none; display:flex; align-items:center; }
+        .nav-chat-btn:hover { color:var(--flame); }
+        .nav-chat-badge { position:absolute; top:4px; right:4px; min-width:16px; height:16px; border-radius:8px; padding:0 4px; background:var(--flame); color:white; font-size:0.55rem; font-weight:700; display:none; align-items:center; justify-content:center; border:1.5px solid var(--void); animation:badgePulse 2s ease-in-out infinite; }
+        .nav-chat-badge.show { display:flex; }
+        @keyframes badgePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+
+        .nav-notif { position:relative; cursor:pointer; padding:10px; color:var(--steel); transition:color 0.3s; }
+        .nav-notif:hover { color:var(--flame); }
+        .notif-badge { position:absolute; top:5px; right:5px; background:var(--flame); color:white; font-size:0.6rem; padding:2px 5px; border-radius:50%; font-weight:bold; border:1px solid var(--void); display:none; }
+        .btn-logout { font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel); padding:9px 22px; border:1px solid var(--border); border-radius:2px; background:transparent; cursor:pointer; transition:border-color 0.3s,color 0.3s; }
+        .btn-logout:hover { border-color:rgba(255,77,0,0.5); color:white; }
+
+        /* MAIN */
+        main { padding:120px 60px 80px; position:relative; z-index:1; }
+        .instructor-hero { display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center; margin-bottom:70px; }
+        .page-tag { display:flex; align-items:center; gap:8px; font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--flame); margin-bottom:12px; font-weight:500; }
+        .page-tag::before { content:''; width:20px; height:1px; background:var(--flame); }
+        .page-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,6vw,6rem); line-height:0.88; margin-bottom:16px; }
+        .page-title .outline { -webkit-text-stroke:1px rgba(255,255,255,0.2); -webkit-text-fill-color:transparent; display:block; }
+        .page-title .fire { background:linear-gradient(135deg,var(--flame),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:block; }
+        .page-sub { font-size:0.9rem; font-weight:300; color:var(--steel); line-height:1.7; max-width:480px; }
+
+        .hero-ring-wrap { position:relative; width:200px; height:200px; flex-shrink:0; }
+        .h-ring { position:absolute; inset:0; border-radius:50%; border:1px dashed; animation:ringRotate linear infinite; }
+        .h-ring-1 { border-color:rgba(255,77,0,0.2); animation-duration:18s; }
+        .h-ring-2 { inset:20px; border-color:rgba(255,208,0,0.15); animation-duration:26s; animation-direction:reverse; }
+        .h-ring-dot { position:absolute; border-radius:50%; top:-4px; left:50%; transform:translateX(-50%); }
+        .h-ring-1 .h-ring-dot { width:7px; height:7px; background:var(--flame); box-shadow:0 0 10px var(--flame); }
+        .h-ring-2 .h-ring-dot { width:5px; height:5px; background:var(--gold); }
+        @keyframes ringRotate { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+        .h-ring-center { position:absolute; inset:40px; border-radius:50%; background:rgba(255,77,0,0.05); border:1px solid rgba(255,77,0,0.15); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+        .h-ring-val { font-family:'Bebas Neue',sans-serif; font-size:2.8rem; line-height:1; background:linear-gradient(135deg,var(--flame),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .h-ring-label { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--steel); }
+
+        .hero-actions { display:flex; gap:16px; margin-top:36px; flex-wrap:wrap; }
+        .btn-primary-action { display:inline-flex; align-items:center; gap:9px; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:white; border:none; cursor:pointer; padding:14px 28px; background:linear-gradient(135deg,var(--flame),#ff8c00); border-radius:3px; transition:transform 0.3s,box-shadow 0.3s; }
+        .btn-primary-action:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(255,77,0,0.4); }
+        .btn-secondary-action { display:inline-flex; align-items:center; gap:9px; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel); border:1px solid var(--border); cursor:pointer; padding:14px 28px; background:transparent; border-radius:3px; transition:border-color 0.3s,color 0.3s,transform 0.3s; }
+        .btn-secondary-action:hover { border-color:rgba(255,77,0,0.4); color:white; transform:translateY(-2px); }
+
+        .s-divider { display:flex; align-items:center; gap:16px; margin-bottom:28px; }
+        .s-divider-tag { font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--flame); font-weight:500; white-space:nowrap; }
+        .s-divider-line { flex:1; height:1px; background:var(--border); }
+
+        /* CARDS */
+        .cards-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+        .feature-card { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:40px 36px; position:relative; overflow:hidden; transition:border-color 0.4s,transform 0.4s; cursor:pointer; }
+        .feature-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--flame),var(--gold)); transform:scaleX(0); transform-origin:left; transition:transform 0.5s; }
+        .feature-card::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 120%,rgba(255,77,0,0.05),transparent 60%); opacity:0; transition:opacity 0.4s; }
+        .feature-card:hover { border-color:rgba(255,77,0,0.25); transform:translateY(-8px); }
+        .feature-card:hover::before { transform:scaleX(1); }
+        .feature-card:hover::after { opacity:1; }
+        .feature-card:hover .card-icon { background:rgba(255,77,0,0.15); box-shadow:0 0 30px rgba(255,77,0,0.2); }
+        .feature-card:hover .card-arrow { opacity:1; transform:translateX(0); }
+        .card-num { position:absolute; top:24px; right:24px; font-family:'Bebas Neue',sans-serif; font-size:3.5rem; line-height:1; color:rgba(255,255,255,0.03); transition:color 0.4s; }
+        .feature-card:hover .card-num { color:rgba(255,77,0,0.05); }
+        .card-icon { width:56px; height:56px; border-radius:50%; background:rgba(255,77,0,0.08); border:1px solid rgba(255,77,0,0.2); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:var(--flame); margin-bottom:24px; transition:background 0.3s,box-shadow 0.3s; position:relative; z-index:1; }
+        .card-title { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.05em; margin-bottom:10px; position:relative; z-index:1; }
+        .card-desc { font-size:0.82rem; font-weight:300; color:var(--steel); line-height:1.6; position:relative; z-index:1; }
+        .card-arrow { position:absolute; bottom:24px; right:24px; font-size:0.9rem; color:var(--flame); opacity:0; transform:translateX(-8px); transition:opacity 0.3s,transform 0.3s; }
+
+        /* Badge de mensagens no card de chat */
+        .card-msg-badge { position:absolute; top:20px; left:20px; z-index:2; min-width:22px; height:22px; border-radius:11px; padding:0 6px; background:var(--flame); color:white; font-size:0.65rem; font-weight:700; display:none; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(255,77,0,0.5); animation:badgePulse 2s ease-in-out infinite; }
+        .card-msg-badge.show { display:flex; }
+
+        /* MODAIS */
+        .modal-content { background:rgba(4,4,10,0.97) !important; backdrop-filter:blur(30px) !important; border:1px solid var(--border) !important; border-radius:4px !important; color:white; }
+        .modal-header-custom { padding:28px 32px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); margin-bottom:28px; }
+        .modal-title-custom { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:0.05em; display:flex; align-items:center; gap:12px; }
+        .modal-title-custom i { color:var(--flame); font-size:1.3rem; }
+        .modal-title-custom .accent { background:linear-gradient(135deg,var(--flame),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .modal-close { width:32px; height:32px; border-radius:50%; border:1px solid var(--border); background:transparent; color:var(--steel); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:0.85rem; transition:border-color 0.3s,color 0.3s; }
+        .modal-close:hover { border-color:var(--flame); color:white; }
+        .modal-body-pad { padding:0 32px 32px; }
+
+        /* FORM */
+        .f-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+        .f-row-3 { display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-bottom:20px; }
+        .f-group { margin-bottom:18px; }
+        .f-label { display:block; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--steel); margin-bottom:8px; font-weight:500; }
+        .f-input,.f-select { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:2px; color:white; padding:12px 16px; font-family:'DM Sans',sans-serif; font-size:0.88rem; outline:none; transition:border-color 0.3s,box-shadow 0.3s; -webkit-appearance:none; }
+        .f-input::placeholder { color:rgba(255,255,255,0.2); }
+        .f-input:focus,.f-select:focus { border-color:rgba(255,77,0,0.4); box-shadow:0 0 0 3px rgba(255,77,0,0.06); }
+        .f-select option { background:#0b0b18; color:white; }
+        .f-input[readonly] { opacity:0.45; cursor:not-allowed; }
+        .readonly-badge { display:inline-flex; align-items:center; gap:4px; font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.3); border:1px solid rgba(255,255,255,0.08); padding:3px 8px; border-radius:2px; margin-left:8px; vertical-align:middle; }
+        .form-section-label { font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--flame); display:flex; align-items:center; gap:8px; margin:20px 0 14px; }
+        .form-section-label::before { content:''; width:16px; height:1px; background:var(--flame); }
+        .modal-search-box { position:relative; margin-bottom:20px; }
+        .modal-search-box i { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:var(--steel); font-size:0.8rem; }
+        .modal-search-input { width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:4px; color:white; padding:10px 15px 10px 40px; font-size:0.85rem; outline:none; }
+        .modal-search-input:focus { border-color:var(--flame); }
+        .section-subtitle { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--flame); margin:25px 0 15px; letter-spacing:1px; display:flex; align-items:center; gap:10px; }
+        .section-subtitle::after { content:''; flex:1; height:1px; background:var(--border); }
+        .notif-list { display:flex; flex-direction:column; gap:10px; max-height:500px; overflow-y:auto; padding-right:5px; }
+        .notif-item { background:var(--surface); border:1px solid var(--border); padding:15px; border-radius:4px; display:flex; align-items:center; justify-content:space-between; transition:border-color 0.3s; }
+        .notif-item:hover { border-color:rgba(255,77,0,0.15); }
+        .notif-aluno-info { display:flex; align-items:center; gap:15px; }
+        .notif-img { width:45px; height:45px; border-radius:50%; object-fit:cover; border:1px solid var(--flame); }
+        .notif-meta { display:flex; flex-direction:column; }
+        .notif-aluno-name { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.05em; color:white; }
+        .notif-aluno-sub { font-size:0.7rem; color:var(--steel); }
+        .notif-actions { display:flex; gap:8px; align-items:center; }
+        .btn-acc { background:#22c55e; border:none; color:white; padding:6px 12px; border-radius:2px; font-size:0.7rem; font-weight:bold; cursor:pointer; }
+        .btn-rej { background:#ef4444; border:none; color:white; padding:6px 12px; border-radius:2px; font-size:0.7rem; font-weight:bold; cursor:pointer; }
+        .btn-cancel-link { background:transparent; border:1px solid rgba(239,68,68,0.3); color:#fca5a5; padding:6px 12px; border-radius:2px; font-size:0.65rem; text-transform:uppercase; cursor:pointer; transition:0.3s; }
+        .btn-cancel-link:hover { background:rgba(239,68,68,0.1); border-color:#ef4444; color:white; }
+        .btn-acc:hover,.btn-rej:hover { opacity:0.8; }
+        .status-badge { font-size:0.6rem; text-transform:uppercase; padding:3px 8px; border-radius:10px; background:rgba(34,197,94,0.1); color:#86efac; border:1px solid rgba(34,197,94,0.2); }
+
+        /* Exercícios */
+        .exercicio-row { background:rgba(255,255,255,0.025); border:1px solid var(--border); border-radius:3px; padding:16px 18px; margin-bottom:10px; transition:border-color 0.3s; }
+        .exercicio-row:hover { border-color:rgba(255,77,0,0.15); }
+        .ex-fields { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:10px; margin-bottom:10px; }
+        .ex-obs-row { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; }
+        .btn-remove-ex { width:32px; height:32px; border-radius:50%; flex-shrink:0; border:1px solid rgba(255,80,80,0.2); background:rgba(255,80,80,0.05); color:rgba(255,100,100,0.6); cursor:pointer; font-size:0.75rem; display:flex; align-items:center; justify-content:center; transition:border-color 0.3s,color 0.3s,background 0.3s; }
+        .btn-remove-ex:hover { border-color:rgba(255,80,80,0.5); color:#ff6464; background:rgba(255,80,80,0.1); }
+        .btn-add-ex { display:inline-flex; align-items:center; gap:7px; font-family:'DM Sans',sans-serif; font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(255,208,0,0.25); border-radius:2px; background:rgba(255,208,0,0.04); cursor:pointer; padding:9px 18px; transition:border-color 0.3s,background 0.3s; }
+        .btn-add-ex:hover { border-color:rgba(255,208,0,0.5); background:rgba(255,208,0,0.08); }
+        .btn-submit { width:100%; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:white; border:none; cursor:pointer; padding:16px; background:linear-gradient(135deg,var(--flame),#ff8c00); border-radius:3px; transition:transform 0.3s,box-shadow 0.3s; margin-top:12px; }
+        .btn-submit:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(255,77,0,0.4); }
+        #containerExercicios { max-height:340px; overflow-y:auto; padding-right:4px; scrollbar-width:thin; scrollbar-color:rgba(255,77,0,0.3) transparent; }
+        #containerExercicios::-webkit-scrollbar { width:4px; }
+        #containerExercicios::-webkit-scrollbar-thumb { background:rgba(255,77,0,0.3); border-radius:2px; }
+
+        /* IMC */
+        .imc-modal-body { padding:0 32px 36px; }
+        .imc-inputs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+        .imc-input-group { display:flex; flex-direction:column; gap:8px; }
+        .imc-label { font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--steel); font-weight:500; }
+        .imc-input-wrap { position:relative; }
+        .imc-input-unit { position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:0.72rem; color:rgba(255,255,255,0.3); pointer-events:none; }
+        .imc-input { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:2px; color:white; padding:13px 40px 13px 16px; font-family:'DM Sans',sans-serif; font-size:1rem; outline:none; transition:border-color 0.3s,box-shadow 0.3s; -webkit-appearance:none; -moz-appearance:textfield; }
+        .imc-input::-webkit-outer-spin-button,.imc-input::-webkit-inner-spin-button { -webkit-appearance:none; }
+        .imc-input:focus { border-color:rgba(255,77,0,0.4); box-shadow:0 0 0 3px rgba(255,77,0,0.06); }
+        .imc-btn-calc { width:100%; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:white; border:none; cursor:pointer; padding:15px; background:linear-gradient(135deg,var(--flame),#ff8c00); border-radius:3px; transition:transform 0.3s,box-shadow 0.3s; margin-bottom:28px; display:flex; align-items:center; justify-content:center; gap:9px; }
+        .imc-btn-calc:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(255,77,0,0.4); }
+        .imc-result { display:none; }
+        .imc-result.show { display:block; }
+        .imc-gauge-wrap { position:relative; margin-bottom:28px; }
+        .imc-gauge-header { display:flex; align-items:flex-end; justify-content:center; gap:10px; margin-bottom:8px; }
+        .imc-gauge-value { font-family:'Bebas Neue',sans-serif; font-size:5rem; line-height:1; transition:all 0.6s ease; }
+        .imc-gauge-unit { font-size:1rem; color:var(--steel); font-weight:300; margin-bottom:14px; }
+        .imc-gauge-label { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.08em; text-align:center; margin-bottom:16px; transition:color 0.4s; }
+        .imc-bar-wrap { position:relative; margin-bottom:10px; }
+        .imc-bar-track { height:8px; border-radius:4px; overflow:visible; background:linear-gradient(90deg,#3b82f6 0%,#22c55e 20%,#ffd000 50%,#fb923c 68%,#ef4444 84%,#991b1b 100%); }
+        .imc-bar-needle { position:absolute; top:50%; width:3px; height:20px; background:white; border-radius:2px; transform:translate(-50%,-50%); box-shadow:0 0 8px rgba(255,255,255,0.6); transition:left 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .imc-bar-needle::after { content:''; position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:10px; height:10px; border-radius:50%; background:white; box-shadow:0 0 10px rgba(255,255,255,0.8); }
+        .imc-bar-labels { display:flex; justify-content:space-between; margin-top:8px; }
+        .imc-bar-label { font-size:0.58rem; color:rgba(255,255,255,0.3); text-align:center; }
+        .imc-faixas { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+        .imc-faixa { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-radius:3px; border:1px solid transparent; transition:background 0.3s,border-color 0.3s; }
+        .imc-faixa.active { border-color:rgba(255,255,255,0.15) !important; background:rgba(255,255,255,0.05) !important; }
+        .imc-faixa-left { display:flex; align-items:center; gap:10px; }
+        .imc-faixa-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+        .imc-faixa-name { font-size:0.8rem; }
+        .imc-faixa-range { font-size:0.72rem; color:var(--steel); }
+        .imc-tip { background:rgba(255,77,0,0.06); border:1px solid rgba(255,77,0,0.15); border-left:3px solid var(--flame); border-radius:3px; padding:16px 18px; font-size:0.85rem; font-weight:300; color:var(--steel); line-height:1.65; }
+        .imc-tip strong { color:white; }
+        .imc-no-data { text-align:center; padding:40px 20px; }
+        .imc-no-data i { font-size:2.5rem; color:rgba(255,77,0,0.2); display:block; margin-bottom:14px; }
+        .imc-no-data p { font-size:0.88rem; font-weight:300; color:var(--steel); line-height:1.6; }
+        .imc-no-data a { color:var(--flame); text-decoration:none; }
+        .imc-no-data a:hover { text-decoration:underline; }
+
+        /* REVEAL */
+        .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease,transform 0.7s ease; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-d1 { transition-delay:0.1s; }
+        .reveal-d2 { transition-delay:0.2s; }
+        .reveal-d3 { transition-delay:0.3s; }
+
+        /* TUTORIAL */
+        .tour-overlay { position:fixed; inset:0; background:rgba(4,4,10,0.82); backdrop-filter:blur(2px); z-index:50000; pointer-events:none; opacity:0; transition:opacity 0.4s; }
+        .tour-overlay.active { opacity:1; pointer-events:all; }
+        .tour-spotlight { position:fixed; border-radius:8px; box-shadow:0 0 0 9999px rgba(4,4,10,0.82),0 0 0 3px rgba(255,77,0,0.6),0 0 40px rgba(255,77,0,0.2); z-index:50001; pointer-events:none; transition:all 0.5s cubic-bezier(0.4,0,0.2,1); opacity:0; }
+        .tour-spotlight.active { opacity:1; }
+        .tour-tooltip { position:fixed; z-index:50002; width:340px; background:rgba(4,4,10,0.97); border:1px solid rgba(255,77,0,0.25); border-radius:6px; padding:28px 28px 24px; opacity:0; transform:translateY(12px) scale(0.97); transition:all 0.4s cubic-bezier(0.4,0,0.2,1); pointer-events:none; }
+        .tour-tooltip.active { opacity:1; transform:translateY(0) scale(1); pointer-events:all; }
+        .tour-tooltip::before { content:''; position:absolute; width:10px; height:10px; background:rgba(4,4,10,0.97); }
+        .tour-tooltip.arrow-top::before { top:-6px; left:28px; transform:rotate(45deg); border-left:1px solid rgba(255,77,0,0.25); border-top:1px solid rgba(255,77,0,0.25); }
+        .tour-tooltip.arrow-bottom::before { bottom:-6px; left:28px; transform:rotate(225deg); border-left:1px solid rgba(255,77,0,0.25); border-top:1px solid rgba(255,77,0,0.25); }
+        .tour-tooltip.arrow-left::before { top:28px; left:-6px; transform:rotate(-45deg); border-left:1px solid rgba(255,77,0,0.25); border-top:1px solid rgba(255,77,0,0.25); }
+        .tour-tooltip.arrow-right::before { top:28px; right:-6px; transform:rotate(135deg); border-left:1px solid rgba(255,77,0,0.25); border-top:1px solid rgba(255,77,0,0.25); }
+        .tour-progress-bar { position:absolute; top:0; left:0; right:0; height:2px; border-radius:6px 6px 0 0; overflow:hidden; background:rgba(255,255,255,0.05); }
+        .tour-progress-fill { height:100%; background:linear-gradient(90deg,var(--flame),var(--gold)); transition:width 0.4s ease; }
+        .tour-step-tag { font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--flame); margin-bottom:10px; display:flex; align-items:center; gap:6px; font-weight:500; }
+        .tour-step-tag::before { content:''; width:14px; height:1px; background:var(--flame); }
+        .tour-icon { width:44px; height:44px; border-radius:50%; background:rgba(255,77,0,0.1); border:1px solid rgba(255,77,0,0.2); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:var(--flame); margin-bottom:14px; }
+        .tour-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.04em; margin-bottom:10px; line-height:1; }
+        .tour-title .t-accent { background:linear-gradient(135deg,var(--flame),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .tour-desc { font-size:0.84rem; font-weight:300; color:var(--steel); line-height:1.65; margin-bottom:22px; }
+        .tour-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        .tour-btn-skip { font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.25); background:none; border:none; cursor:pointer; padding:4px 0; transition:color 0.2s; font-family:'DM Sans',sans-serif; }
+        .tour-btn-skip:hover { color:rgba(255,255,255,0.5); }
+        .tour-btn-next { display:inline-flex; align-items:center; gap:7px; font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:white; border:none; cursor:pointer; padding:10px 22px; background:linear-gradient(135deg,var(--flame),#ff8c00); border-radius:3px; transition:transform 0.2s,box-shadow 0.2s; }
+        .tour-btn-next:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(255,77,0,0.35); }
+        .tour-btn-prev { display:inline-flex; align-items:center; gap:7px; font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel); border:1px solid var(--border); cursor:pointer; padding:10px 16px; background:transparent; border-radius:3px; transition:border-color 0.2s,color 0.2s; }
+        .tour-btn-prev:hover { border-color:rgba(255,77,0,0.3); color:white; }
+        .tour-dots { display:flex; gap:5px; align-items:center; }
+        .tour-dot { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,0.15); transition:background 0.3s,width 0.3s; }
+        .tour-dot.active { background:var(--flame); width:16px; border-radius:3px; }
+        .tour-welcome { position:fixed; inset:0; z-index:50010; display:flex; align-items:center; justify-content:center; pointer-events:none; opacity:0; transition:opacity 0.5s; background:rgba(4,4,10,0.75); backdrop-filter:blur(4px); }
+        .tour-welcome.active { opacity:1; pointer-events:all; }
+        .tour-welcome-box { background:rgba(4,4,10,0.97); border:1px solid rgba(255,77,0,0.2); border-radius:6px; padding:60px 56px; max-width:520px; width:90%; text-align:center; position:relative; overflow:hidden; transform:translateY(20px) scale(0.97); transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+        .tour-welcome.active .tour-welcome-box { transform:translateY(0) scale(1); }
+        .wbox-ring { position:absolute; border-radius:50%; border:1px dashed; animation:ringRotate linear infinite; pointer-events:none; }
+        .wbox-r1 { width:220px; height:220px; top:-70px; right:-70px; border-color:rgba(255,77,0,0.1); animation-duration:22s; }
+        .wbox-r2 { width:160px; height:160px; bottom:-50px; left:-50px; border-color:rgba(255,208,0,0.08); animation-duration:32s; animation-direction:reverse; }
+        .tour-welcome-icon { width:72px; height:72px; border-radius:50%; background:rgba(255,77,0,0.1); border:1px solid rgba(255,77,0,0.25); display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:var(--flame); margin:0 auto 24px; position:relative; z-index:1; box-shadow:0 0 40px rgba(255,77,0,0.15); }
+        .tour-welcome-tag { font-size:0.62rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--flame); margin-bottom:12px; font-weight:500; position:relative; z-index:1; }
+        .tour-welcome-title { font-family:'Bebas Neue',sans-serif; font-size:2.8rem; line-height:0.95; margin-bottom:16px; position:relative; z-index:1; }
+        .tour-welcome-title .tw-accent { background:linear-gradient(135deg,var(--flame),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .tour-welcome-desc { font-size:0.9rem; font-weight:300; color:var(--steel); line-height:1.7; margin-bottom:36px; position:relative; z-index:1; }
+        .tour-welcome-actions { display:flex; gap:12px; justify-content:center; position:relative; z-index:1; }
+        .tour-btn-start { display:inline-flex; align-items:center; gap:8px; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:white; border:none; cursor:pointer; padding:13px 28px; background:linear-gradient(135deg,var(--flame),#ff8c00); border-radius:3px; transition:transform 0.2s,box-shadow 0.2s; }
+        .tour-btn-start:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(255,77,0,0.4); }
+        .tour-btn-skip-welcome { display:inline-flex; align-items:center; gap:8px; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel); border:1px solid var(--border); cursor:pointer; padding:13px 24px; background:transparent; border-radius:3px; transition:border-color 0.2s,color 0.2s; }
+        .tour-btn-skip-welcome:hover { border-color:rgba(255,255,255,0.2); color:white; }
+        .tour-highlight-pulse { animation:tourPulse 1.5s ease-in-out infinite; }
+        @keyframes tourPulse { 0%,100%{box-shadow:0 0 0 3px rgba(255,77,0,0.4),0 0 30px rgba(255,77,0,0.1)} 50%{box-shadow:0 0 0 6px rgba(255,77,0,0.2),0 0 50px rgba(255,77,0,0.2)} }
+
+        @media (max-width:1024px) {
+          nav { padding:16px 24px; }
+          main { padding:90px 24px 60px; }
+          .instructor-hero { grid-template-columns:1fr; }
+          .hero-ring-wrap { display:none; }
+          .cards-grid { grid-template-columns:1fr; }
+          .f-row-2,.ex-fields { grid-template-columns:1fr; }
+          .imc-inputs { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-left">
+        <a href="#" class="logo">GYM <span>HUB</span></a>
+        <span class="nav-badge">Personal</span>
+    </div>
+    <div class="nav-right">
+        <!-- ✅ Ícone de chat com badge na nav -->
+        <a href="/chat" class="nav-chat-btn" id="navChatBtn" title="Mensagens dos alunos">
+            <i class="fas fa-comments"></i>
+            <span class="nav-chat-badge" id="navChatBadge"></span>
+        </a>
+        <div class="nav-notif" id="tour-target-notif" onclick="abrirModalConexoes()">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge" id="countConexoes">0</span>
+        </div>
+        <div id="tour-target-avatar" style="display:flex;align-items:center;gap:12px;margin-right:15px;cursor:pointer" onclick="abrirModalPerfil()">
+            <img id="navAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--flame);object-fit:cover">
+            <span class="nav-instructor" id="navNome">INSTRUTOR</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+</nav>
+
+<main>
+    <div class="instructor-hero">
+        <div class="hero-left reveal">
+            <div class="page-tag">Área Restrita</div>
+            <h1 class="page-title">
+                <span class="outline">INSTRUTOR</span>
+                <span class="fire">ELITE</span>
+            </h1>
+            <p class="page-sub">Gerencie treinos, monte fichas personalizadas e acompanhe a evolução dos seus alunos em tempo real.</p>
+            <div class="hero-actions" id="tour-target-actions">
+                <button class="btn-primary-action" onclick="abrirModalNovoTreino()"><i class="fas fa-plus-circle"></i> Criar Novo Treino</button>
+                <button class="btn-secondary-action" onclick="window.location.href='/gerenciar-treinos'"><i class="fas fa-list-check"></i> Gerenciar Treinos</button>
+            </div>
+        </div>
+        <div class="hero-ring-wrap reveal reveal-d1" id="tour-target-ring">
+            <div class="h-ring h-ring-1"><div class="h-ring-dot"></div></div>
+            <div class="h-ring h-ring-2"><div class="h-ring-dot"></div></div>
+            <div class="h-ring-center">
+                <div class="h-ring-val" id="ringAlunos">0</div>
+                <div class="h-ring-label">Alunos</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="s-divider reveal"><div class="s-divider-tag">Acesso Rápido</div><div class="s-divider-line"></div></div>
+
+    <div class="cards-grid">
+        <div class="feature-card reveal reveal-d1" id="tour-target-criar" onclick="abrirModalNovoTreino()">
+            <div class="card-num">01</div><div class="card-icon"><i class="fas fa-plus-circle"></i></div>
+            <div class="card-title">Criar Treino</div>
+            <p class="card-desc">Monte uma ficha completa com exercícios para seus alunos conectados.</p>
+            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="feature-card reveal reveal-d2" id="tour-target-gerenciar" onclick="window.location.href='/gerenciar-treinos'">
+            <div class="card-num">02</div><div class="card-icon"><i class="fas fa-list-check"></i></div>
+            <div class="card-title">Gerenciar Treinos</div>
+            <p class="card-desc">Visualize e edite as fichas de treinos dos seus alunos.</p>
+            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="feature-card reveal reveal-d3" id="tour-target-perfil" onclick="abrirModalPerfil()">
+            <div class="card-num">03</div><div class="card-icon"><i class="fas fa-user-circle"></i></div>
+            <div class="card-title">Meu Perfil</div>
+            <p class="card-desc">Gerencie seus dados profissionais, biometria e foto de perfil.</p>
+            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="feature-card reveal reveal-d3" id="tour-target-alunos" onclick="abrirModalConexoes()">
+            <div class="card-num">04</div><div class="card-icon"><i class="fas fa-users"></i></div>
+            <div class="card-title">Meus Alunos</div>
+            <p class="card-desc">Gerencie suas conexões e veja novos pedidos de alunos.</p>
+            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <!-- ✅ CARD DE CHAT COM BADGE DE MENSAGENS NÃO LIDAS -->
+        <div class="feature-card reveal reveal-d1" id="tour-target-chat" onclick="window.location.href='/chat'">
+            <div class="card-num">05</div>
+            <span class="card-msg-badge" id="cardChatBadge"></span>
+            <div class="card-icon"><i class="fas fa-comments"></i></div>
+            <div class="card-title">Chat com Alunos</div>
+            <p class="card-desc">Converse em tempo real com seus alunos conectados. Oriente, tire dúvidas e mantenha o acompanhamento próximo.</p>
+            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <div class="feature-card reveal reveal-d1" id="tour-target-imc" onclick="abrirModalIMC()">
+            <div class="card-num">06</div>
+            <div class="card-icon"><i class="fas fa-weight-scale"></i></div>
+            <div class="card-title">Calculadora de IMC</div>
+            <p class="card-desc">Calcule seu Índice de Massa Corporal com base no seu peso e altura. Entenda sua faixa de saúde e receba dicas personalizadas.</p>
+            <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+    </div>
+</main>
+
+<!-- ======================== MODAL CRIAR TREINO ======================== -->
+<div class="modal fade" id="modalTreino" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom"><i class="fas fa-dumbbell"></i><span id="tituloModal">Novo <span class="accent">Treino</span></span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body-pad">
+                <form id="formTreino">
+                    <input type="hidden" id="treinoIdHidden">
+                    <div class="f-row-3">
+                        <div class="f-group"><label class="f-label">Nome do Treino</label><input type="text" id="nomeTreino" class="f-input" placeholder="Ex: Treino A — Peito e Tríceps" required></div>
+                        <div class="f-group"><label class="f-label">Dia da Semana</label>
+                            <select id="diaSemana" class="f-select" required>
+                                <option value="SEGUNDA">Segunda-feira</option><option value="TERÇA">Terça-feira</option>
+                                <option value="QUARTA">Quarta-feira</option><option value="QUINTA">Quinta-feira</option>
+                                <option value="SEXTA">Sexta-feira</option><option value="SÁBADO">Sábado</option><option value="DOMINGO">Domingo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="f-group"><label class="f-label">Selecionar Aluno (Meus Alunos)</label><select id="alunoId" class="f-select" required><option value="">Carregando meus alunos...</option></select></div>
+                    <div id="containerExercicios"></div>
+                    <button type="button" class="btn-add-ex" onclick="adicionarLinhaExercicio()"><i class="fas fa-plus"></i> Adicionar Exercício</button>
+                    <button type="submit" class="btn-submit"><i class="fas fa-bolt" style="margin-right:8px"></i>Salvar e Publicar na Agenda</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== MODAL PERFIL ======================== -->
+<div class="modal fade" id="modalPerfil" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom">MEU <span class="accent">PERFIL</span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body-pad">
+                <form id="formPerfil">
+                    <div style="text-align:center;margin-bottom:20px">
+                        <img id="previewFoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:100px;height:100px;border-radius:50%;border:2px solid var(--flame);object-fit:cover;margin-bottom:10px"><br>
+                        <label for="inputFoto" style="font-size:0.7rem;color:var(--flame);cursor:pointer;text-transform:uppercase;letter-spacing:1px"><i class="fas fa-camera"></i> Alterar Foto</label>
+                        <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="previewImagem(this)">
+                    </div>
+                    <div class="form-section-label">Dados Profissionais</div>
+                    <div class="f-group"><label class="f-label">Nome Profissional</label><input type="text" id="pNome" class="f-input" required></div>
+                    <div class="f-row-2">
+                        <div class="f-group"><label class="f-label">E-mail</label><input type="email" id="pEmail" class="f-input" readonly></div>
+                        <div class="f-group"><label class="f-label">CREF</label><input type="text" id="pCref" class="f-input"></div>
+                    </div>
+                    <div class="f-group"><label class="f-label">Celular / WhatsApp</label><input type="text" id="pCelular" class="f-input" placeholder="(00) 00000-0000"></div>
+                    <div class="form-section-label">Biometria</div>
+                    <div class="f-row-2">
+                        <div class="f-group"><label class="f-label">Peso (kg)</label><input type="number" id="pPeso" class="f-input" step="0.1" placeholder="Ex: 78.5"></div>
+                        <div class="f-group"><label class="f-label">Altura (m)</label><input type="number" id="pAltura" class="f-input" step="0.01" placeholder="Ex: 1.82"></div>
+                    </div>
+                    <div class="f-group">
+                        <label class="f-label">Data de Nascimento <span class="readonly-badge"><i class="fas fa-lock" style="font-size:0.55rem"></i> Somente leitura</span></label>
+                        <input type="text" id="pDataNascimento" class="f-input" readonly placeholder="Não informado">
+                    </div>
+                    <button type="submit" class="btn-submit">Atualizar Perfil Profissional</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== MODAL CONEXÕES ======================== -->
+<div class="modal fade" id="modalConexoes" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom">GESTÃO DE <span class="accent">ALUNOS</span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body-pad">
+                <div class="modal-search-box">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input type="text" id="modalFiltroAluno" class="modal-search-input" placeholder="Filtrar por nome ou matrícula..." onkeyup="filtrarAlunosModal()">
+                </div>
+                <div id="sectionPedidos">
+                    <div class="section-subtitle"><i class="fas fa-clock"></i> Solicitações Pendentes</div>
+                    <div class="notif-list" id="listaConexoesPendentes"></div>
+                </div>
+                <div id="sectionMeusAlunos">
+                    <div class="section-subtitle"><i class="fas fa-user-check"></i> Alunos Conectados</div>
+                    <div class="notif-list" id="listaMeusAlunos"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== MODAL IMC ======================== -->
+<div class="modal fade" id="modalIMC" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" style="max-width:500px">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom"><i class="fas fa-weight-scale"></i>CALCULADORA <span class="accent">IMC</span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="imc-modal-body">
+                <div class="imc-inputs">
+                    <div class="imc-input-group"><label class="imc-label">Peso</label><div class="imc-input-wrap"><input type="number" id="imcPeso" class="imc-input" placeholder="75" step="0.1" min="1" max="500"><span class="imc-input-unit">kg</span></div></div>
+                    <div class="imc-input-group"><label class="imc-label">Altura</label><div class="imc-input-wrap"><input type="number" id="imcAltura" class="imc-input" placeholder="1.78" step="0.01" min="0.5" max="3"><span class="imc-input-unit">m</span></div></div>
+                </div>
+                <button class="imc-btn-calc" onclick="calcularIMC()"><i class="fas fa-calculator"></i> Calcular IMC</button>
+                <div class="imc-result" id="imcResult">
+                    <div class="imc-gauge-wrap">
+                        <div class="imc-gauge-header"><div class="imc-gauge-value" id="imcValor">—</div><div class="imc-gauge-unit">kg/m²</div></div>
+                        <div class="imc-gauge-label" id="imcClassLabel">—</div>
+                        <div class="imc-bar-wrap"><div class="imc-bar-track"><div class="imc-bar-needle" id="imcNeedle" style="left:0%"></div></div>
+                            <div class="imc-bar-labels"><span class="imc-bar-label">Abaixo<br>do Peso</span><span class="imc-bar-label">Normal</span><span class="imc-bar-label">Sobre-<br>peso</span><span class="imc-bar-label">Obesi-<br>dade I</span><span class="imc-bar-label">Obesi-<br>dade II</span><span class="imc-bar-label">Obesi-<br>dade III</span></div></div>
+                    </div>
+                    <div class="imc-faixas" id="imcFaixas">
+                        <div class="imc-faixa" data-min="0"    data-max="18.4"  style="background:rgba(59,130,246,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#3b82f6"></div><span class="imc-faixa-name">Abaixo do Peso</span></div><span class="imc-faixa-range">IMC &lt; 18.5</span></div>
+                        <div class="imc-faixa" data-min="18.5" data-max="24.9"  style="background:rgba(34,197,94,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#22c55e"></div><span class="imc-faixa-name">Peso Normal</span></div><span class="imc-faixa-range">18.5 – 24.9</span></div>
+                        <div class="imc-faixa" data-min="25"   data-max="29.9"  style="background:rgba(255,208,0,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#ffd000"></div><span class="imc-faixa-name">Sobrepeso</span></div><span class="imc-faixa-range">25.0 – 29.9</span></div>
+                        <div class="imc-faixa" data-min="30"   data-max="34.9"  style="background:rgba(251,146,60,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#fb923c"></div><span class="imc-faixa-name">Obesidade Grau I</span></div><span class="imc-faixa-range">30.0 – 34.9</span></div>
+                        <div class="imc-faixa" data-min="35"   data-max="39.9"  style="background:rgba(239,68,68,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#ef4444"></div><span class="imc-faixa-name">Obesidade Grau II</span></div><span class="imc-faixa-range">35.0 – 39.9</span></div>
+                        <div class="imc-faixa" data-min="40"   data-max="999"   style="background:rgba(153,27,27,0.05)"><div class="imc-faixa-left"><div class="imc-faixa-dot" style="background:#991b1b"></div><span class="imc-faixa-name">Obesidade Grau III</span></div><span class="imc-faixa-range">IMC ≥ 40</span></div>
+                    </div>
+                    <div class="imc-tip" id="imcTip"></div>
+                </div>
+                <div class="imc-no-data" id="imcNoData" style="display:none">
+                    <i class="fas fa-scale-unbalanced"></i>
+                    <p>Seu perfil ainda não possui peso e altura cadastrados.<br><a href="#" onclick="bootstrap.Modal.getInstance(document.getElementById('modalIMC')).hide(); abrirModalPerfil()">Atualize seu perfil</a> para calcular seu IMC automaticamente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TUTORIAL -->
+<div class="tour-welcome" id="tourWelcome">
+    <div class="tour-welcome-box">
+        <div class="wbox-ring wbox-r1"></div><div class="wbox-ring wbox-r2"></div>
+        <div class="tour-welcome-icon"><i class="fas fa-bolt"></i></div>
+        <div class="tour-welcome-tag">Primeira vez por aqui?</div>
+        <h2 class="tour-welcome-title">BEM-VINDO AO<br><span class="tw-accent">GYM HUB</span></h2>
+        <p class="tour-welcome-desc">Preparamos um tour rápido para te mostrar tudo que está disponível no painel do instrutor. Leva menos de 1 minuto!</p>
+        <div class="tour-welcome-actions">
+            <button class="tour-btn-skip-welcome" onclick="endTour()"><i class="fas fa-forward" style="font-size:0.7rem"></i> Pular</button>
+            <button class="tour-btn-start" onclick="startTour()"><i class="fas fa-play" style="font-size:0.7rem"></i> Iniciar Tour</button>
+        </div>
+    </div>
+</div>
+<div class="tour-overlay" id="tourOverlay"></div>
+<div class="tour-spotlight" id="tourSpotlight"></div>
+<div class="tour-tooltip" id="tourTooltip">
+    <div class="tour-progress-bar"><div class="tour-progress-fill" id="tourProgressFill"></div></div>
+    <div class="tour-step-tag" id="tourStepTag">Passo 1 de 9</div>
+    <div class="tour-icon" id="tourStepIcon"><i class="fas fa-star"></i></div>
+    <div class="tour-title" id="tourStepTitle">Título</div>
+    <p class="tour-desc" id="tourStepDesc">Descrição</p>
+    <div class="tour-actions">
+        <button class="tour-btn-skip" onclick="endTour()">Pular tour</button>
+        <div style="display:flex;align-items:center;gap:10px">
+            <div class="tour-dots" id="tourDots"></div>
+            <button class="tour-btn-prev" id="tourBtnPrev" onclick="prevStep()"><i class="fas fa-arrow-left" style="font-size:0.65rem"></i></button>
+            <button class="tour-btn-next" id="tourBtnNext" onclick="nextStep()">Próximo <i class="fas fa-arrow-right" style="font-size:0.65rem"></i></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const token = localStorage.getItem('token');
+    let fotoBase64 = null;
+    let alunosOriginais = [];
+    let perfilPersonalGlobal = {};
+
+    /* ================================================================
+       CURSOR
+    ================================================================ */
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px'; });
+    (function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx-20+'px'; ring.style.top=ry-20+'px'; requestAnimationFrame(animRing); })();
+    document.querySelectorAll('a,button,input,select').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2)'; ring.style.width='60px'; ring.style.height='60px'; });
+      el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)'; ring.style.width='40px'; ring.style.height='40px'; });
+    });
+
+    /* ================================================================
+       REVEAL
+    ================================================================ */
+    const revObs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));
+
+    /* ================================================================
+       INIT
+    ================================================================ */
+    if (!token) window.location.href = '/login';
+    else {
+      try { jwt_decode(token); } catch(e) { window.location.href = '/login'; }
+      carregarPerfilNav();
+      carregarNotificacoes();
+      carregarContagemAlunos();
+      // ✅ Verifica mensagens não lidas ao carregar
+      verificarMensagensNaoLidas();
+      // ✅ Polling a cada 30s
+      setInterval(verificarMensagensNaoLidas, 30000);
+    }
+
+    async function carregarPerfilNav() {
+      try {
+        const res = await fetch('/api/personal/perfil', { headers: { 'Authorization': 'Bearer ' + token } });
+        const u = await res.json();
+        perfilPersonalGlobal = u;
+        if (u.fotoPerfil) document.getElementById('navAvatar').src = u.fotoPerfil;
+        if (u.nome) document.getElementById('navNome').textContent = u.nome.split(' ')[0].toUpperCase();
+      } catch(e) {}
+    }
+
+    /* ================================================================
+       BADGE DE MENSAGENS NÃO LIDAS
+    ================================================================ */
+    async function verificarMensagensNaoLidas() {
+      try {
+        const res = await fetch('/api/chat/nao-lidas', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        const total = data.total || 0;
+
+        // Badge na nav
+        const navBadge = document.getElementById('navChatBadge');
+        if (total > 0) { navBadge.textContent = total > 9 ? '9+' : total; navBadge.classList.add('show'); }
+        else             navBadge.classList.remove('show');
+
+        // Badge no card
+        const cardBadge = document.getElementById('cardChatBadge');
+        if (total > 0) { cardBadge.textContent = total > 9 ? '9+' : total; cardBadge.classList.add('show'); }
+        else             cardBadge.classList.remove('show');
+      } catch(e) {}
+    }
+
+    /* ================================================================
+       CONEXÕES
+    ================================================================ */
+    async function carregarNotificacoes() {
+      try {
+        const res = await fetch('/api/conexoes/pendentes', { headers: { 'Authorization': 'Bearer ' + token } });
+        const pendentes = await res.json();
+        const badge = document.getElementById('countConexoes');
+        if (pendentes.length > 0) { badge.textContent = pendentes.length; badge.style.display = 'block'; }
+        else badge.style.display = 'none';
+      } catch(e) {}
+    }
+
+    async function carregarContagemAlunos() {
+      try {
+        const res = await fetch('/api/personal/meus-alunos', { headers: { 'Authorization': 'Bearer ' + token } });
+        const alunos = await res.json();
+        document.getElementById('ringAlunos').textContent = alunos.length;
+      } catch(e) {}
+    }
+
+    async function abrirModalConexoes() {
+      const cp = document.getElementById('listaConexoesPendentes');
+      const ca = document.getElementById('listaMeusAlunos');
+      cp.innerHTML = '<div style="font-size:0.8rem;color:var(--steel);">Buscando solicitações...</div>';
+      ca.innerHTML = '<div style="font-size:0.8rem;color:var(--steel);">Carregando meus alunos...</div>';
+      try {
+        const resP = await fetch('/api/conexoes/pendentes',    { headers: { 'Authorization': 'Bearer ' + token } });
+        const pendentes = await resP.json();
+        const resA = await fetch('/api/personal/meus-alunos', { headers: { 'Authorization': 'Bearer ' + token } });
+        alunosOriginais = await resA.json();
+        cp.innerHTML = '';
+        if (pendentes.length === 0) cp.innerHTML = '<div style="font-size:0.8rem;color:rgba(255,255,255,0.2);">Nenhum pedido no momento.</div>';
+        else pendentes.forEach(c => {
+          cp.innerHTML += `<div class="notif-item"><div class="notif-aluno-info"><img src="${c.aluno.fotoPerfil||'https://cdn-icons-png.flaticon.com/512/149/149071.png'}" class="notif-img"><div class="notif-meta"><span class="notif-aluno-name">${c.aluno.nome}</span><span class="notif-aluno-sub">Solicitação: #${c.aluno.id}</span></div></div><div class="notif-actions"><button class="btn-acc" onclick="responderPedido(${c.id},'ACEITO')">Aceitar</button><button class="btn-rej" onclick="responderPedido(${c.id},'REJEITADO')">Recusar</button></div></div>`;
+        });
+        renderizarListaAlunos(alunosOriginais);
+      } catch(e) { cp.innerHTML = '<div style="color:#ef4444;">Erro na conexão.</div>'; }
+      new bootstrap.Modal(document.getElementById('modalConexoes')).show();
+    }
+
+    function renderizarListaAlunos(lista) {
+      const c = document.getElementById('listaMeusAlunos'); c.innerHTML = '';
+      if (lista.length === 0) { c.innerHTML = '<div style="font-size:0.8rem;color:rgba(255,255,255,0.2);">Nenhum aluno conectado com esses critérios.</div>'; return; }
+      lista.forEach(a => {
+        c.innerHTML += `<div class="notif-item"><div class="notif-aluno-info"><img src="${a.fotoPerfil||'https://cdn-icons-png.flaticon.com/512/149/149071.png'}" class="notif-img"><div class="notif-meta"><span class="notif-aluno-name">${a.nome}</span><span class="notif-aluno-sub">Matrícula: #${a.id}</span></div></div><div class="notif-actions"><div class="status-badge">Ativo</div><button class="btn-cancel-link" onclick="confirmarEncerramento(${a.id},'${a.nome.replace(/'/g,"\\'")}')"><i class="fas fa-link-slash"></i> Encerrar</button></div></div>`;
+      });
+    }
+
+    function filtrarAlunosModal() {
+      const t = document.getElementById('modalFiltroAluno').value.toLowerCase();
+      renderizarListaAlunos(alunosOriginais.filter(a => a.nome.toLowerCase().includes(t) || a.id.toString().includes(t)));
+    }
+
+    async function responderPedido(id, status) {
+      try {
+        const res = await fetch(`/api/conexoes/responder/${id}`, { method:'PUT', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body:JSON.stringify({status}) });
+        if (res.ok) location.reload();
+      } catch(e) { alert('Erro ao processar resposta.'); }
+    }
+
+    async function confirmarEncerramento(alunoId, nome) {
+      if (confirm(`Tem certeza que deseja encerrar a conexão com ${nome}?`)) {
+        try {
+          const res = await fetch(`/api/conexoes/encerrar/${alunoId}`, { method:'DELETE', headers:{'Authorization':'Bearer '+token} });
+          if (res.ok) { alert('Conexão encerrada com sucesso.'); location.reload(); }
+          else alert('Erro ao encerrar conexão.');
+        } catch(e) { alert('Erro ao processar solicitação.'); }
+      }
+    }
+
+    async function carregarMeusAlunosSelect() {
+      const s = document.getElementById('alunoId'); s.innerHTML = '<option value="">Carregando...</option>';
+      try {
+        const res = await fetch('/api/personal/meus-alunos', { headers:{'Authorization':'Bearer '+token} });
+        const alunos = await res.json();
+        if (alunos.length === 0) s.innerHTML = '<option value="">Nenhum aluno conectado</option>';
+        else { s.innerHTML = '<option value="">Selecione o Aluno</option>'; alunos.forEach(a => s.innerHTML += `<option value="${a.id}">${a.nome} (ID: ${a.id})</option>`); }
+      } catch(e) { s.innerHTML = '<option value="">Erro ao carregar alunos</option>'; }
+    }
+
+    /* ================================================================
+       PERFIL
+    ================================================================ */
+    function previewImagem(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => { fotoBase64 = e.target.result; document.getElementById('previewFoto').src = fotoBase64; };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    async function abrirModalPerfil() {
+      try {
+        const res = await fetch('/api/personal/perfil', { headers:{'Authorization':'Bearer '+token} });
+        const u = await res.json();
+        perfilPersonalGlobal = u;
+        document.getElementById('pNome').value    = u.nome    || '';
+        document.getElementById('pEmail').value   = u.email   || '';
+        document.getElementById('pCref').value    = u.cref    || '';
+        document.getElementById('pCelular').value = u.celular || '';
+        document.getElementById('pPeso').value    = u.peso    || '';
+        document.getElementById('pAltura').value  = u.altura  || '';
+        if (u.fotoPerfil) { document.getElementById('previewFoto').src = u.fotoPerfil; fotoBase64 = u.fotoPerfil; }
+        if (u.dataNascimento) {
+          try { const d = new Date(u.dataNascimento+'T00:00:00'); document.getElementById('pDataNascimento').value = d.toLocaleDateString('pt-BR'); }
+          catch(e2) { document.getElementById('pDataNascimento').value = u.dataNascimento; }
+        } else { document.getElementById('pDataNascimento').value = ''; }
+      } catch(e) {}
+      new bootstrap.Modal(document.getElementById('modalPerfil')).show();
+    }
+
+    document.getElementById('formPerfil').addEventListener('submit', async e => {
+      e.preventDefault();
+      const dados = {
+        nome: document.getElementById('pNome').value, email: document.getElementById('pEmail').value,
+        cref: document.getElementById('pCref').value, celular: document.getElementById('pCelular').value,
+        peso: document.getElementById('pPeso').value || null, altura: document.getElementById('pAltura').value || null,
+        fotoPerfil: fotoBase64, tipo: 'PERSONAL', dataNascimento: perfilPersonalGlobal.dataNascimento || null
+      };
+      const res = await fetch('/api/personal/perfil', { method:'PUT', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body:JSON.stringify(dados) });
+      if (res.ok) location.reload(); else alert('Erro ao atualizar perfil.');
+    });
+
+    /* ================================================================
+       TREINOS
+    ================================================================ */
+    function abrirModalNovoTreino() {
+      document.getElementById('tituloModal').innerHTML = 'Novo <span class="accent">Treino</span>';
+      document.getElementById('formTreino').reset();
+      document.getElementById('treinoIdHidden').value = '';
+      document.getElementById('containerExercicios').innerHTML = '';
+      adicionarLinhaExercicio();
+      carregarMeusAlunosSelect();
+      new bootstrap.Modal(document.getElementById('modalTreino')).show();
+    }
+
+    let exCounter = 0;
+    function adicionarLinhaExercicio(ex = {}) {
+      exCounter++;
+      const div = document.createElement('div'); div.className = 'exercicio-row';
+      div.innerHTML = `
+        <div class="ex-index" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--flame);margin-bottom:10px;">EXERCÍCIO ${exCounter}</div>
+        <div class="ex-fields">
+          <input type="text"   class="f-input nomeEx"   value="${ex.nome||''}"       placeholder="Nome do exercício" required>
+          <input type="text"   class="f-input seriesEx" value="${ex.series||''}"     placeholder="Séries">
+          <input type="text"   class="f-input repsEx"   value="${ex.repeticoes||''}" placeholder="Reps">
+          <input type="number" class="f-input cargaEx"  value="${ex.carga||''}"      placeholder="Carga kg">
+        </div>
+        <div class="ex-obs-row">
+          <input type="text" class="f-input obsEx" value="${ex.observacao||''}" placeholder="Observação técnica (opcional)">
+          <button type="button" class="btn-remove-ex" onclick="this.closest('.exercicio-row').remove(); atualizarIndices()"><i class="fas fa-trash"></i></button>
+        </div>`;
+      document.getElementById('containerExercicios').appendChild(div);
+    }
+
+    function atualizarIndices() {
+      document.querySelectorAll('.exercicio-row').forEach((row,i) => {
+        const idx = row.querySelector('.ex-index'); if(idx) idx.textContent = `EXERCÍCIO ${i+1}`;
+      });
+    }
+
+    document.getElementById('formTreino').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('treinoIdHidden').value;
+      const exercicios = Array.from(document.querySelectorAll('.exercicio-row')).map(row => ({
+        nome: row.querySelector('.nomeEx').value, series: row.querySelector('.seriesEx').value,
+        repeticoes: row.querySelector('.repsEx').value, carga: parseFloat(row.querySelector('.cargaEx').value)||0,
+        observacao: row.querySelector('.obsEx').value
+      }));
+      const payload = { nomeTreino: document.getElementById('nomeTreino').value, diaSemana: document.getElementById('diaSemana').value, alunoId: parseInt(document.getElementById('alunoId').value), exercicios };
+      const res = await fetch(id ? `/api/personal/treinos/${id}` : '/api/personal/treinos', {
+        method: id ? 'PUT' : 'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body:JSON.stringify(payload)
+      });
+      if (res.ok) location.reload(); else alert('Erro ao salvar.');
+    });
+
+    /* ================================================================
+       IMC
+    ================================================================ */
+    const imcFaixasData = [
+      { min:0,    max:18.49, nome:'Abaixo do Peso',    cor:'#3b82f6', tip:'Seu IMC indica <strong>abaixo do peso</strong>. Procure um nutricionista para um plano alimentar adequado.' },
+      { min:18.5, max:24.99, nome:'Peso Normal',       cor:'#22c55e', tip:'Parabéns! Você está na <strong>faixa ideal de peso</strong>. Continue com seus hábitos saudáveis!' },
+      { min:25,   max:29.99, nome:'Sobrepeso',         cor:'#ffd000', tip:'Seu IMC indica <strong>sobrepeso</strong>. Combine treinos e ajuste a alimentação.' },
+      { min:30,   max:34.99, nome:'Obesidade Grau I',  cor:'#fb923c', tip:'IMC indica <strong>Obesidade Grau I</strong>. Recomendamos acompanhamento médico e nutricional.' },
+      { min:35,   max:39.99, nome:'Obesidade Grau II', cor:'#ef4444', tip:'IMC indica <strong>Obesidade Grau II</strong>. Busque acompanhamento médico especializado.' },
+      { min:40,   max:999,   nome:'Obesidade Grau III',cor:'#991b1b', tip:'IMC indica <strong>Obesidade Grau III</strong>. Procure um médico com urgência.' },
+    ];
+    function imcPosicaoNaBarra(imc) {
+      if (imc<=18.5) return Math.max(0,(imc/18.5)*16);
+      if (imc<=25)   return 16+((imc-18.5)/6.5)*20;
+      if (imc<=30)   return 36+((imc-25)/5)*16;
+      if (imc<=35)   return 52+((imc-30)/5)*16;
+      if (imc<=40)   return 68+((imc-35)/5)*16;
+      return Math.min(100,84+((imc-40)/10)*16);
+    }
+    function abrirModalIMC() {
+      if (perfilPersonalGlobal.peso && perfilPersonalGlobal.altura) {
+        document.getElementById('imcPeso').value   = perfilPersonalGlobal.peso;
+        document.getElementById('imcAltura').value = perfilPersonalGlobal.altura;
+        setTimeout(calcularIMC, 300);
+      } else { document.getElementById('imcResult').classList.remove('show'); }
+      new bootstrap.Modal(document.getElementById('modalIMC')).show();
+    }
+    function calcularIMC() {
+      const pesoInput=document.getElementById('imcPeso'), alturaInput=document.getElementById('imcAltura');
+      const peso=parseFloat(pesoInput.value), altura=parseFloat(alturaInput.value);
+      if (!peso||!altura||peso<=0||altura<=0||altura>3||peso>500) {
+        pesoInput.style.borderColor   = (!peso  ||peso  <=0||peso  >500)?'rgba(239,68,68,0.5)':'';
+        alturaInput.style.borderColor = (!altura||altura<=0||altura>3)  ?'rgba(239,68,68,0.5)':'';
+        return;
+      }
+      pesoInput.style.borderColor=''; alturaInput.style.borderColor='';
+      const imc=peso/(altura*altura), imcRound=Math.round(imc*10)/10;
+      const faixa=imcFaixasData.find(f=>imc>=f.min&&imc<f.max)||imcFaixasData[imcFaixasData.length-1];
+      const valorEl=document.getElementById('imcValor');
+      valorEl.style.color=faixa.cor;
+      document.getElementById('imcClassLabel').textContent=faixa.nome;
+      document.getElementById('imcClassLabel').style.color=faixa.cor;
+      document.getElementById('imcNeedle').style.left=imcPosicaoNaBarra(imc)+'%';
+      document.querySelectorAll('.imc-faixa').forEach(el=>{
+        el.classList.remove('active');
+        if(imc>=parseFloat(el.dataset.min)&&imc<parseFloat(el.dataset.max)+0.1) el.classList.add('active');
+      });
+      document.getElementById('imcTip').innerHTML=faixa.tip;
+      const target=imcRound,dur=900,t0=performance.now();
+      (function animCount(now){ const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3); valorEl.textContent=(e*target).toFixed(1); if(p<1) requestAnimationFrame(animCount); else valorEl.textContent=target.toFixed(1); })(t0);
+      document.getElementById('imcNoData').style.display='none';
+      document.getElementById('imcResult').classList.add('show');
+    }
+    document.getElementById('imcPeso').addEventListener('input',   ()=>document.getElementById('imcResult').classList.remove('show'));
+    document.getElementById('imcAltura').addEventListener('input', ()=>document.getElementById('imcResult').classList.remove('show'));
+    document.getElementById('imcPeso').addEventListener('keydown',   e=>{if(e.key==='Enter')calcularIMC();});
+    document.getElementById('imcAltura').addEventListener('keydown', e=>{if(e.key==='Enter')calcularIMC();});
+
+    /* ================================================================
+       LOGOUT
+    ================================================================ */
+    function logout() { localStorage.removeItem('token'); window.location.href = '/login'; }
+
+    /* ================================================================
+       TUTORIAL — 9 passos, incluindo Chat com Alunos
+    ================================================================ */
+    const TOUR_KEY = 'gymhub_personal_tour_v2_' + (token ? btoa(token.slice(-20)).replace(/=/g,'') : 'anon');
+    const tourSteps = [
+      { target:'tour-target-ring',     icon:'fas fa-users',       title:'SEUS <span class="t-accent">ALUNOS</span>',              desc:'Este contador mostra o total de alunos atualmente conectados a você na plataforma.',                                             side:'left'   },
+      { target:'tour-target-notif',    icon:'fas fa-bell',         title:'NOTIFICAÇÕES <span class="t-accent">& PEDIDOS</span>',    desc:'O sino exibe novos pedidos de conexão de alunos. O número vermelho indica quantos estão aguardando sua resposta.',             side:'bottom' },
+      { target:'tour-target-actions',  icon:'fas fa-plus-circle',  title:'AÇÕES <span class="t-accent">RÁPIDAS</span>',             desc:'Crie um novo treino diretamente daqui ou acesse o gerenciamento completo de fichas.',                                          side:'bottom' },
+      { target:'tour-target-criar',    icon:'fas fa-dumbbell',     title:'CRIAR <span class="t-accent">TREINO</span>',              desc:'Monte fichas completas com exercícios, séries, repetições e carga para qualquer aluno conectado.',                             side:'bottom' },
+      { target:'tour-target-gerenciar',icon:'fas fa-list-check',   title:'GERENCIAR <span class="t-accent">TREINOS</span>',         desc:'Visualize, edite e exclua treinos de cada aluno. Acompanhe o histórico de execução e feedbacks.',                              side:'bottom' },
+      { target:'tour-target-perfil',   icon:'fas fa-user-circle',  title:'MEU <span class="t-accent">PERFIL</span>',                desc:'Atualize nome, CREF, celular, peso, altura e foto. Sua data de nascimento é somente leitura e gerenciada pelo admin.',          side:'bottom' },
+      { target:'tour-target-alunos',   icon:'fas fa-link',         title:'MEUS <span class="t-accent">ALUNOS</span>',               desc:'Gerencie conexões, aceite ou recuse pedidos de alunos e encerre vínculos quando necessário.',                                  side:'bottom' },
+      { target:'tour-target-chat',     icon:'fas fa-comments',     title:'CHAT COM <span class="t-accent">ALUNOS</span>',           desc:'Converse em tempo real com seus alunos. O badge laranja mostra mensagens não lidas — nunca perca um contato importante!',      side:'bottom' },
+      { target:'tour-target-imc',      icon:'fas fa-weight-scale', title:'CALCULADORA <span class="t-accent">IMC</span>',           desc:'Calcule seu IMC com base no seu peso e altura. Pré-preenchido automaticamente com dados do seu perfil.',                       side:'bottom' },
+    ];
+    let currentStep=0, tourActive=false, prevHighlighted=null;
+
+    function checkTour() { if (!localStorage.getItem(TOUR_KEY)) setTimeout(()=>document.getElementById('tourWelcome').classList.add('active'),900); }
+    function startTour() {
+      document.getElementById('tourWelcome').classList.remove('active');
+      tourActive=true; currentStep=0;
+      ['tourOverlay','tourSpotlight','tourTooltip'].forEach(id=>document.getElementById(id).classList.add('active'));
+      showStep(0);
+    }
+    function endTour() {
+      tourActive=false; localStorage.setItem(TOUR_KEY,'1');
+      ['tourWelcome','tourOverlay','tourSpotlight','tourTooltip'].forEach(id=>document.getElementById(id).classList.remove('active'));
+      if(prevHighlighted){ prevHighlighted.classList.remove('tour-highlight-pulse'); prevHighlighted.style.position=''; prevHighlighted.style.zIndex=''; prevHighlighted=null; }
+    }
+    function showStep(index) {
+      const step=tourSteps[index], total=tourSteps.length, el=document.getElementById(step.target);
+      if(!el) return;
+      if(prevHighlighted){ prevHighlighted.classList.remove('tour-highlight-pulse'); prevHighlighted.style.position=''; prevHighlighted.style.zIndex=''; }
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>{
+        const rect=el.getBoundingClientRect(), pad=10;
+        const sp=document.getElementById('tourSpotlight');
+        sp.style.left=(rect.left-pad)+'px'; sp.style.top=(rect.top-pad)+'px'; sp.style.width=(rect.width+pad*2)+'px'; sp.style.height=(rect.height+pad*2)+'px';
+        el.classList.add('tour-highlight-pulse'); el.style.position='relative'; el.style.zIndex='50003'; prevHighlighted=el;
+        const tt=document.getElementById('tourTooltip'), tipW=340, tipGap=18;
+        tt.classList.remove('arrow-top','arrow-bottom','arrow-left','arrow-right');
+        let tipLeft, tipTop;
+        if(step.side==='left'){ tipLeft=rect.left-tipW-tipGap; tipTop=rect.top; tt.classList.add('arrow-right'); if(tipLeft<16){tipLeft=rect.right+tipGap; tt.classList.replace('arrow-right','arrow-left');} }
+        else { tipLeft=rect.left; tipTop=rect.bottom+tipGap; tt.classList.add('arrow-top'); if(tipTop+280>window.innerHeight){tipTop=rect.top-280-tipGap; tt.classList.replace('arrow-top','arrow-bottom');} }
+        if(tipLeft+tipW>window.innerWidth-16) tipLeft=window.innerWidth-tipW-16;
+        if(tipLeft<16) tipLeft=16; if(tipTop<80) tipTop=80;
+        tt.style.left=tipLeft+'px'; tt.style.top=tipTop+'px';
+        document.getElementById('tourStepTag').textContent  = `Passo ${index+1} de ${total}`;
+        document.getElementById('tourStepIcon').innerHTML   = `<i class="${step.icon}"></i>`;
+        document.getElementById('tourStepTitle').innerHTML  = step.title;
+        document.getElementById('tourStepDesc').textContent = step.desc;
+        document.getElementById('tourProgressFill').style.width = ((index+1)/total*100)+'%';
+        const dotsEl=document.getElementById('tourDots'); dotsEl.innerHTML='';
+        for(let i=0;i<total;i++){ const d=document.createElement('div'); d.className='tour-dot'+(i===index?' active':''); dotsEl.appendChild(d); }
+        document.getElementById('tourBtnPrev').style.display = index===0?'none':'inline-flex';
+        document.getElementById('tourBtnNext').innerHTML = index===total-1?'<i class="fas fa-check" style="font-size:0.65rem"></i> Concluir':'Próximo <i class="fas fa-arrow-right" style="font-size:0.65rem"></i>';
+      },350);
+    }
+    function nextStep(){ currentStep<tourSteps.length-1 ? showStep(++currentStep) : endTour(); }
+    function prevStep(){ if(currentStep>0) showStep(--currentStep); }
+    document.addEventListener('keydown',e=>{ if(!tourActive)return; if(e.key==='Escape')endTour(); if(e.key==='ArrowRight')nextStep(); if(e.key==='ArrowLeft')prevStep(); });
+    window.addEventListener('load',checkTour);
+</script>
+</body>
+</html>

@@ -1,0 +1,1337 @@
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>GYM HUB | Gerenciar Aluno</title>-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syncopate:wght@700&display=swap" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        :root {-->
+<!--          &#45;&#45;flame: #ff4d00;-->
+<!--          &#45;&#45;gold: #ffd000;-->
+<!--          &#45;&#45;steel: #c0c8d8;-->
+<!--          &#45;&#45;void: #04040a;-->
+<!--          &#45;&#45;surface: rgba(255,255,255,0.04);-->
+<!--          &#45;&#45;border: rgba(255,255,255,0.08);-->
+<!--          &#45;&#45;success: #22c55e;-->
+<!--        }-->
+
+<!--        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }-->
+<!--        html { scroll-behavior: smooth; }-->
+
+<!--        body {-->
+<!--          font-family: 'DM Sans', sans-serif;-->
+<!--          background: var(&#45;&#45;void);-->
+<!--          color: white;-->
+<!--          min-height: 100vh;-->
+<!--          overflow-x: hidden;-->
+<!--          cursor: none;-->
+<!--        }-->
+
+<!--        body::before {-->
+<!--          content: '';-->
+<!--          position: fixed; inset: 0;-->
+<!--          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");-->
+<!--          opacity: 0.025; pointer-events: none; z-index: 9998;-->
+<!--        }-->
+
+<!--        .bg-grid {-->
+<!--          position: fixed; inset: 0; pointer-events: none; z-index: 0;-->
+<!--          background-image:-->
+<!--            linear-gradient(rgba(255,77,0,0.03) 1px, transparent 1px),-->
+<!--            linear-gradient(90deg, rgba(255,77,0,0.03) 1px, transparent 1px);-->
+<!--          background-size: 60px 60px;-->
+<!--        }-->
+
+<!--        .bg-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }-->
+<!--        .bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,77,0,0.07), transparent 70%); top: -150px; right: -150px; }-->
+<!--        .bg-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,208,0,0.04), transparent 70%); bottom: -100px; left: -100px; animation-delay: -6s; }-->
+<!--        @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(18px,-22px)} }-->
+
+<!--        .cursor { position: fixed; width: 12px; height: 12px; background: var(&#45;&#45;flame); border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: exclusion; transition: transform 0.1s; }-->
+<!--        .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid rgba(255,77,0,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transition: width 0.3s, height 0.3s; }-->
+
+<!--        nav {-->
+<!--          position: fixed; top: 0; left: 0; right: 0; z-index: 1000;-->
+<!--          padding: 20px 60px;-->
+<!--          display: flex; align-items: center; justify-content: space-between;-->
+<!--          background: rgba(4,4,10,0.88); backdrop-filter: blur(20px);-->
+<!--          border-bottom: 1px solid var(&#45;&#45;border);-->
+<!--        }-->
+<!--        .nav-left { display: flex; align-items: center; gap: 16px; }-->
+<!--        .logo { font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: white; text-decoration: none; }-->
+<!--        .logo span { color: var(&#45;&#45;flame); }-->
+<!--        .nav-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(&#45;&#45;flame); border: 1px solid rgba(255,77,0,0.3); padding: 4px 10px; border-radius: 2px; font-weight: 500; }-->
+<!--        .btn-back {-->
+<!--          display: inline-flex; align-items: center; gap: 8px;-->
+<!--          font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;-->
+<!--          color: var(&#45;&#45;steel); text-decoration: none; padding: 9px 22px;-->
+<!--          border: 1px solid var(&#45;&#45;border); border-radius: 2px; background: transparent;-->
+<!--          transition: border-color 0.3s, color 0.3s;-->
+<!--        }-->
+<!--        .btn-back i { font-size: 0.7rem; transition: transform 0.3s; }-->
+<!--        .btn-back:hover { border-color: var(&#45;&#45;flame); color: white; }-->
+<!--        .btn-back:hover i { transform: translateX(-4px); }-->
+
+<!--        main { padding: 110px 60px 80px; position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }-->
+
+<!--        .page-header { margin-bottom: 48px; text-align: center; }-->
+<!--        .page-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(&#45;&#45;flame); margin-bottom: 10px; font-weight: 500; }-->
+<!--        .page-tag::before { content: ''; width: 20px; height: 1px; background: var(&#45;&#45;flame); }-->
+<!--        .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 5rem); line-height: 0.88; letter-spacing: 0.02em; }-->
+<!--        .page-title span { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+
+<!--        .search-wrap { max-width: 560px; margin: 0 auto 50px; }-->
+<!--        .search-box {-->
+<!--          display: flex; align-items: center; gap: 0;-->
+<!--          background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 3px; overflow: hidden;-->
+<!--          transition: border-color 0.3s;-->
+<!--        }-->
+<!--        .search-box:focus-within { border-color: rgba(255,77,0,0.4); }-->
+<!--        .search-icon { padding: 0 16px; color: rgba(255,255,255,0.2); font-size: 0.85rem; flex-shrink: 0; }-->
+
+<!--        .search-input {-->
+<!--          flex: 1; background: transparent; border: none; outline: none;-->
+<!--          color: white; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;-->
+<!--          padding: 14px 0; appearance: none;-->
+<!--        }-->
+<!--        .search-input option { background: var(&#45;&#45;void); color: white; }-->
+
+<!--        .search-error {-->
+<!--          display: none; align-items: center; gap: 10px;-->
+<!--          background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.2);-->
+<!--          border-radius: 3px; padding: 12px 16px; margin-top: 12px;-->
+<!--          font-size: 0.82rem; color: #fca5a5;-->
+<!--        }-->
+<!--        .search-error.show { display: flex; }-->
+
+<!--        #resultadosContainer { display: none; }-->
+<!--        #resultadosContainer.show { display: block; }-->
+
+<!--        .aluno-card {-->
+<!--          background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 4px;-->
+<!--          padding: 28px 32px; margin-bottom: 36px;-->
+<!--          display: flex; align-items: center; gap: 28px;-->
+<!--          position: relative; overflow: hidden;-->
+<!--        }-->
+<!--        .aluno-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); }-->
+
+<!--        .aluno-360 { position: relative; width: 90px; height: 90px; flex-shrink: 0; }-->
+<!--        .a360-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed; animation: ringRotate linear infinite; }-->
+<!--        .a360-r1 { border-color: rgba(255,77,0,0.2); animation-duration: 14s; }-->
+<!--        .a360-r2 { inset: 10px; border-color: rgba(255,208,0,0.15); animation-duration: 20s; animation-direction: reverse; }-->
+<!--        .a360-dot { position: absolute; border-radius: 50%; top: -3px; left: 50%; transform: translateX(-50%); }-->
+<!--        .a360-r1 .a360-dot { width: 6px; height: 6px; background: var(&#45;&#45;flame); box-shadow: 0 0 8px var(&#45;&#45;flame); }-->
+<!--        .a360-r2 .a360-dot { width: 4px; height: 4px; background: var(&#45;&#45;gold); }-->
+<!--        @keyframes ringRotate { from{transform:rotate(0)} to{transform:rotate(360deg)} }-->
+<!--        .a360-inner { position: absolute; inset: 18px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,77,0,0.3); }-->
+<!--        .a360-inner img { width: 100%; height: 100%; object-fit: cover; }-->
+
+<!--        .aluno-info { flex: 1; }-->
+<!--        .aluno-name { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.04em; line-height: 1; margin-bottom: 6px; }-->
+<!--        .aluno-matricula {-->
+<!--          display: inline-flex; align-items: center; gap: 6px;-->
+<!--          font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;-->
+<!--          color: var(&#45;&#45;flame); border: 1px solid rgba(255,77,0,0.2);-->
+<!--          background: rgba(255,77,0,0.06); padding: 4px 12px; border-radius: 2px;-->
+<!--        }-->
+
+<!--        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }-->
+
+<!--        .col-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }-->
+<!--        .col-title-wrap { display: flex; align-items: center; gap: 10px; }-->
+<!--        .col-dot { width: 8px; height: 8px; border-radius: 50%; }-->
+<!--        .col-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; }-->
+
+<!--        /* NOVO: Estilo Filtro Data Histórico */-->
+<!--        .hist-date-filter { background: rgba(255,255,255,0.05); border: 1px solid var(&#45;&#45;border); color: white; font-size: 0.75rem; padding: 5px 10px; border-radius: 3px; outline: none; transition: border-color 0.3s; }-->
+<!--        .hist-date-filter:focus { border-color: var(&#45;&#45;success); }-->
+
+<!--        .workout-item {-->
+<!--          background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 3px;-->
+<!--          padding: 16px 20px; margin-bottom: 10px;-->
+<!--          display: flex; align-items: center; justify-content: space-between; gap: 12px;-->
+<!--          transition: border-color 0.3s, transform 0.3s;-->
+<!--        }-->
+<!--        .workout-item:hover { border-color: rgba(255,77,0,0.2); transform: translateX(3px); }-->
+
+<!--        .workout-left { display: flex; align-items: center; gap: 12px; min-width: 0; }-->
+<!--        .dia-badge { font-family: 'Bebas Neue', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); color: #000; padding: 4px 10px; border-radius: 2px; flex-shrink: 0; }-->
+<!--        .workout-name { font-size: 0.88rem; font-weight: 500; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }-->
+
+<!--        .workout-actions { display: flex; gap: 7px; flex-shrink: 0; }-->
+<!--        .btn-edit-w, .btn-del-w {-->
+<!--          width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(&#45;&#45;border);-->
+<!--          background: transparent; color: var(&#45;&#45;steel); cursor: pointer; font-size: 0.7rem;-->
+<!--          display: flex; align-items: center; justify-content: center; transition: 0.3s;-->
+<!--        }-->
+<!--        .btn-edit-w:hover { border-color: var(&#45;&#45;gold); color: var(&#45;&#45;gold); background: rgba(255,208,0,0.06); }-->
+<!--        .btn-del-w:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.06); }-->
+
+<!--        .log-item {-->
+<!--          background: rgba(34,197,94,0.04); border: 1px solid rgba(34,197,94,0.1);-->
+<!--          border-left: 3px solid rgba(34,197,94,0.4);-->
+<!--          border-radius: 3px; padding: 16px 20px; margin-bottom: 10px;-->
+<!--        }-->
+<!--        .log-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }-->
+<!--        .log-name { font-size: 0.88rem; font-weight: 500; color: white; display: flex; align-items: center; gap: 8px; }-->
+<!--        .log-name i { color: var(&#45;&#45;success); font-size: 0.78rem; }-->
+<!--        .log-done-badge { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(&#45;&#45;success); border: 1px solid rgba(34,197,94,0.25); padding: 3px 8px; border-radius: 2px; }-->
+
+<!--        /* NOVO: Estilo Botão Ver Feedback */-->
+<!--        .btn-ver-feedback { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: var(&#45;&#45;steel); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 2px; cursor: pointer; transition: 0.3s; margin-top: 5px; }-->
+<!--        .btn-ver-feedback:hover { border-color: var(&#45;&#45;flame); color: white; background: rgba(255,77,0,0.05); }-->
+
+<!--        .empty-state { text-align: center; padding: 40px 20px; border: 1px dashed rgba(255,255,255,0.06); border-radius: 3px; }-->
+<!--        .empty-state i { font-size: 2rem; color: rgba(255,255,255,0.1); display: block; margin-bottom: 10px; }-->
+
+<!--        /* MODAIS */-->
+<!--        .modal-content { background: rgba(4,4,10,0.97) !important; backdrop-filter: blur(30px) !important; border: 1px solid var(&#45;&#45;border) !important; color: white; }-->
+<!--        .modal-header-custom { padding: 28px 32px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(&#45;&#45;border); margin-bottom: 28px; }-->
+<!--        .modal-title-custom { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }-->
+<!--        .modal-title-custom i { color: var(&#45;&#45;flame); }-->
+<!--        .accent { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+<!--        .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(&#45;&#45;border); background: transparent; color: var(&#45;&#45;steel); cursor: pointer; }-->
+
+<!--        .modal-body-pad { padding: 0 32px 32px; }-->
+<!--        .f-input { width: 100%; background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 2px; color: white; padding: 12px 16px; font-size: 0.88rem; outline: none; }-->
+
+<!--        .feedback-view-box { background: rgba(255,255,255,0.03); border: 1px solid var(&#45;&#45;border); padding: 20px; border-radius: 4px; }-->
+<!--        .feedback-label { font-size: 0.65rem; text-transform: uppercase; color: var(&#45;&#45;flame); letter-spacing: 1px; margin-bottom: 5px; display: block; }-->
+<!--        .feedback-text { font-size: 0.9rem; font-weight: 300; line-height: 1.6; color: var(&#45;&#45;steel); }-->
+
+<!--        @media (max-width: 900px) { .results-grid { grid-template-columns: 1fr; } }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="cursor" id="cursor"></div>-->
+<!--<div class="cursor-ring" id="cursorRing"></div>-->
+<!--<div class="bg-grid"></div>-->
+<!--<div class="bg-orb bg-orb-1"></div>-->
+<!--<div class="bg-orb bg-orb-2"></div>-->
+
+<!--<nav>-->
+<!--    <div class="nav-left">-->
+<!--        <a href="/dashboard-personal" class="logo">GYM <span>HUB</span></a>-->
+<!--        <span class="nav-badge">Personal</span>-->
+<!--    </div>-->
+<!--    <a href="/dashboard-personal" class="btn-back"><i class="fas fa-arrow-left"></i> Voltar</a>-->
+<!--</nav>-->
+
+<!--<main>-->
+<!--    <div class="page-header reveal">-->
+<!--        <div class="page-tag">Área do Personal</div>-->
+<!--        <h1 class="page-title">GERENCIAR <span>ALUNO</span></h1>-->
+<!--    </div>-->
+
+<!--    <div class="search-wrap reveal reveal-d1">-->
+<!--        <div class="search-box">-->
+<!--            <span class="search-icon"><i class="fas fa-users"></i></span>-->
+<!--            <select id="meusAlunosSelect" class="search-input" onchange="buscarDadosAlunoSelecionado()">-->
+<!--                <option value="">Carregando meus alunos...</option>-->
+<!--            </select>-->
+<!--        </div>-->
+<!--        <div class="search-error" id="searchError">-->
+<!--            <i class="fas fa-circle-exclamation"></i>-->
+<!--            <span id="searchErrorText">Usuário não encontrado.</span>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <div id="resultadosContainer">-->
+<!--        <div class="aluno-card reveal">-->
+<!--            <div class="aluno-360">-->
+<!--                <div class="a360-ring a360-r1"><div class="a360-dot"></div></div>-->
+<!--                <div class="a360-ring a360-r2"><div class="a360-dot"></div></div>-->
+<!--                <div class="a360-inner"><img id="alunoFoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"></div>-->
+<!--            </div>-->
+<!--            <div class="aluno-info">-->
+<!--                <div class="aluno-name" id="alunoNome">Nome do Aluno</div>-->
+<!--                <div class="aluno-matricula"><i class="fas fa-id-badge"></i> <span id="alunoMatricula">Matrícula: #&#45;&#45;</span></div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <div class="results-grid">-->
+<!--            <div class="reveal reveal-d1">-->
+<!--                <div class="col-header">-->
+<!--                    <div class="col-title-wrap">-->
+<!--                        <div class="col-dot" style="background:var(&#45;&#45;flame);box-shadow:0 0 8px var(&#45;&#45;flame)"></div>-->
+<!--                        <div class="col-title">Treinos Prescritos</div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div id="listaTreinos"><div class="empty-state"><i class="fas fa-dumbbell"></i><p>Nenhum treino.</p></div></div>-->
+<!--            </div>-->
+
+<!--            <div class="reveal reveal-d2">-->
+<!--                <div class="col-header">-->
+<!--                    <div class="col-title-wrap">-->
+<!--                        <div class="col-dot" style="background:var(&#45;&#45;success);box-shadow:0 0 8px var(&#45;&#45;success)"></div>-->
+<!--                        <div class="col-title">Histórico de Execução</div>-->
+<!--                    </div>-->
+<!--                    <input type="date" id="filtroDataHistorico" class="hist-date-filter" onchange="buscarDadosAlunoSelecionado()">-->
+<!--                </div>-->
+<!--                <div id="historicoConclusao"><div class="empty-state"><i class="fas fa-history"></i><p>Nenhuma atividade.</p></div></div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</main>-->
+
+<!--<div class="modal fade" id="modalFeedbackView" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-dialog-centered">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom"><i class="fas fa-comment-dots"></i>Feedback do <span class="accent">Treino</span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal">×</button>-->
+<!--            </div>-->
+<!--            <div class="modal-body-pad">-->
+<!--                <div class="feedback-view-box">-->
+<!--                    <div class="row mb-3">-->
+<!--                        <div class="col-6">-->
+<!--                            <span class="feedback-label">Carga Média</span>-->
+<!--                            <div id="viewPeso" class="fw-bold">&#45;&#45; kg</div>-->
+<!--                        </div>-->
+<!--                        <div class="col-6">-->
+<!--                            <span class="feedback-label">Volume Total</span>-->
+<!--                            <div id="viewReps" class="fw-bold">&#45;&#45; reps</div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <span class="feedback-label">Observações do Aluno</span>-->
+<!--                    <p id="viewFeedbackText" class="feedback-text">O aluno não enviou observações para este treino.</p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<div class="modal fade" id="modalTreinoEdicao" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom"><i class="fas fa-pen"></i>Editar <span class="accent">Treino</span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal">×</button>-->
+<!--            </div>-->
+<!--            <div class="modal-body-pad">-->
+<!--                <form id="formTreinoEdicao">-->
+<!--                    <input type="hidden" id="editTreinoIdHidden"><input type="hidden" id="editAlunoId">-->
+<!--                    <div class="f-row-2">-->
+<!--                        <div class="mb-3"><label class="feedback-label">Nome do Treino</label><input type="text" id="editNomeTreino" class="f-input" required></div>-->
+<!--                        <div class="mb-3"><label class="feedback-label">Dia</label><select id="editDiaSemana" class="f-input"><option value="SEGUNDA">Segunda-feira</option><option value="TERÇA">Terça-feira</option><option value="QUARTA">Quarta-feira</option><option value="QUINTA">Quinta-feira</option><option value="SEXTA">Sexta-feira</option><option value="SÁBADO">Sábado</option><option value="DOMINGO">Domingo</option></select></div>-->
+<!--                    </div>-->
+<!--                    <div id="editContainerExercicios"></div>-->
+<!--                    <button type="button" class="btn-back mt-3" onclick="adicionarLinhaExercicioEdicao()"><i class="fas fa-plus"></i> Add Exercício</button>-->
+<!--                    <button type="submit" class="btn-search w-100 mt-4 py-3" style="background:var(&#45;&#45;flame); color:white; border:none; border-radius:3px">SALVAR ALTERAÇÕES</button>-->
+<!--                </form>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<div class="modal fade" id="modalDeleteTreino" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-dialog-centered" style="max-width:420px"><div class="modal-content"><div class="confirm-wrap p-5 text-center"><i class="fas fa-trash-alt fa-3x mb-3" style="color:#ef4444"></i><h3 class="bebas">EXCLUIR TREINO?</h3><p class="small text-secondary">Essa ação não pode ser desfeita.</p><div class="d-flex gap-2 mt-4"><button class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">CANCELAR</button><button class="btn btn-danger w-100" id="btnConfirmDelTreino">EXCLUIR</button></div></div></div></div>-->
+<!--</div>-->
+
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--<script>-->
+<!--    const token = localStorage.getItem('token');-->
+<!--    let alunoAtualId = null;-->
+<!--    let treinosCache = []; // Para armazenar feedbacks-->
+
+<!--    // CURSOR-->
+<!--    const cursor = document.getElementById('cursor');-->
+<!--    const ring = document.getElementById('cursorRing');-->
+<!--    let mx=0,my=0,rx=0,ry=0;-->
+<!--    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px'; });-->
+<!--    (function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx-20+'px'; ring.style.top=ry-20+'px'; requestAnimationFrame(animRing); })();-->
+
+<!--    // SETUP INICIAL-->
+<!--    window.onload = () => {-->
+<!--        document.getElementById('filtroDataHistorico').valueAsDate = new Date();-->
+<!--        carregarMeusAlunos();-->
+<!--    };-->
+
+<!--    async function carregarMeusAlunos() {-->
+<!--        const select = document.getElementById('meusAlunosSelect');-->
+<!--        try {-->
+<!--            const resp = await fetch('/api/personal/meus-alunos', { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--            const alunos = await resp.json();-->
+<!--            if (alunos.length === 0) select.innerHTML = '<option value="">Nenhum aluno conectado</option>';-->
+<!--            else {-->
+<!--                select.innerHTML = '<option value="">Selecione um aluno...</option>';-->
+<!--                alunos.forEach(a => select.innerHTML += `<option value="${a.id}">${a.nome} (ID: ${a.id})</option>`);-->
+<!--            }-->
+<!--        } catch(e) { document.getElementById('searchError').classList.add('show'); }-->
+<!--    }-->
+
+<!--    async function buscarDadosAlunoSelecionado() {-->
+<!--        const id = document.getElementById('meusAlunosSelect').value;-->
+<!--        const dataFiltro = document.getElementById('filtroDataHistorico').value;-->
+<!--        if (!id) { document.getElementById('resultadosContainer').classList.remove('show'); return; }-->
+
+<!--        try {-->
+<!--            const resp = await fetch(`/usuarios/${id}`, { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--            const usuario = await resp.json();-->
+<!--            alunoAtualId = id;-->
+<!--            document.getElementById('alunoNome').textContent = usuario.nome;-->
+<!--            document.getElementById('alunoMatricula').textContent = `Matrícula: #${usuario.id}`;-->
+<!--            document.getElementById('alunoFoto').src = usuario.fotoPerfil || 'https://cdn-icons-png.flaticon.com/512/149/149071.png';-->
+
+<!--            buscarTreinos(id, dataFiltro);-->
+<!--        } catch(e) { document.getElementById('searchError').classList.add('show'); }-->
+<!--    }-->
+
+<!--    async function buscarTreinos(id, data) {-->
+<!--      try {-->
+<!--        const res = await fetch(`/api/personal/treinos/${id}?data=${data}`, { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        const treinos = await res.json();-->
+<!--        treinosCache = treinos; // Salva no cache para ver feedback depois-->
+
+<!--        document.getElementById('resultadosContainer').classList.add('show');-->
+
+<!--        // Renderiza Treinos Prescritos-->
+<!--        document.getElementById('listaTreinos').innerHTML = treinos.map(t => `-->
+<!--            <div class="workout-item">-->
+<!--              <div class="workout-left"><span class="dia-badge">${t.diaSemana}</span><span class="workout-name">${t.nome}</span></div>-->
+<!--              <div class="workout-actions">-->
+<!--                <button class="btn-edit-w" onclick="abrirEdicao(${t.id})"><i class="fas fa-pen"></i></button>-->
+<!--                <button class="btn-del-w" onclick="confirmarDeleteTreino(${t.id})"><i class="fas fa-trash"></i></button>-->
+<!--              </div>-->
+<!--            </div>`).join('') || '<p class="small text-center opacity-50">Nenhum treino.</p>';-->
+
+<!--        // Renderiza Histórico com Botão de Feedback-->
+<!--        const concluidos = treinos.filter(t => t.concluido);-->
+<!--        document.getElementById('historicoConclusao').innerHTML = concluidos.map(t => `-->
+<!--            <div class="log-item">-->
+<!--              <div class="log-top">-->
+<!--                <div class="log-name"><i class="fas fa-check-circle"></i> ${t.nome}</div>-->
+<!--                <span class="log-done-badge">FEITO</span>-->
+<!--              </div>-->
+<!--              <div class="log-meta"><i class="far fa-calendar-alt me-1"></i>${t.dataConclusao}</div>-->
+<!--              <button class="btn-ver-feedback" onclick="mostrarFeedback(${t.id})">Ver Feedback</button>-->
+<!--            </div>`).join('') || '<div class="empty-state"><i class="fas fa-history"></i><p>Nada concluído nesta data.</p></div>';-->
+
+<!--      } catch(e) { console.error(e); }-->
+<!--    }-->
+
+<!--    function mostrarFeedback(treinoId) {-->
+<!--        const treino = treinosCache.find(t => t.id === treinoId);-->
+<!--        if(!treino) return;-->
+
+<!--        document.getElementById('viewPeso').textContent = `${treino.pesoUtilizado || 0} kg`;-->
+<!--        document.getElementById('viewReps').textContent = `${treino.repeticoesFeitas || 0} reps`;-->
+<!--        document.getElementById('viewFeedbackText').textContent = treino.feedback || "O aluno não enviou observações para este treino.";-->
+
+<!--        new bootstrap.Modal(document.getElementById('modalFeedbackView')).show();-->
+<!--    }-->
+
+<!--    // LÓGICA DE EDIÇÃO E DELETE (MANTIDA)-->
+<!--    async function abrirEdicao(id) {-->
+<!--      const res = await fetch(`/api/personal/treinos/detalhe/${id}`, { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--      const t = await res.json();-->
+<!--      document.getElementById('editTreinoIdHidden').value = t.id;-->
+<!--      document.getElementById('editAlunoId').value = alunoAtualId;-->
+<!--      document.getElementById('editNomeTreino').value = t.nome;-->
+<!--      document.getElementById('editDiaSemana').value = t.diaSemana;-->
+<!--      document.getElementById('editContainerExercicios').innerHTML = '';-->
+<!--      exEditCounter = 0;-->
+<!--      t.exercicios.forEach(ex => adicionarLinhaExercicioEdicao(ex));-->
+<!--      new bootstrap.Modal(document.getElementById('modalTreinoEdicao')).show();-->
+<!--    }-->
+
+<!--    let exEditCounter = 0;-->
+<!--    function adicionarLinhaExercicioEdicao(ex = {}) {-->
+<!--      exEditCounter++;-->
+<!--      const div = document.createElement('div');-->
+<!--      div.className = 'exercicio-row';-->
+<!--      div.innerHTML = `-->
+<!--        <div class="ex-index">EXERCÍCIO ${exEditCounter}</div>-->
+<!--        <div class="ex-grid">-->
+<!--          <input type="text" class="f-input nomeEx" value="${ex.nome || ''}" placeholder="Nome">-->
+<!--          <input type="text" class="f-input seriesEx" value="${ex.series || ''}" placeholder="Séries">-->
+<!--          <input type="text" class="f-input repsEx" value="${ex.repeticoes || ''}" placeholder="Reps">-->
+<!--          <input type="text" class="f-input cargaEx" value="${ex.carga || ''}" placeholder="Carga">-->
+<!--        </div>`;-->
+<!--      document.getElementById('editContainerExercicios').appendChild(div);-->
+<!--    }-->
+
+<!--    document.getElementById('formTreinoEdicao').onsubmit = async (e) => {-->
+<!--      e.preventDefault();-->
+<!--      // ... lógica de salvamento enviando alunoAtualId ...-->
+<!--      alert("Salvando alterações..."); // Implemente o fetch aqui como nas outras telas-->
+<!--      bootstrap.Modal.getInstance(document.getElementById('modalTreinoEdicao')).hide();-->
+<!--    };-->
+
+<!--    let treinoParaDeletar = null;-->
+<!--    function confirmarDeleteTreino(id) { treinoParaDeletar = id; new bootstrap.Modal(document.getElementById('modalDeleteTreino')).show(); }-->
+<!--    document.getElementById('btnConfirmDelTreino').onclick = async () => {-->
+<!--        await fetch(`/api/personal/treinos/${treinoParaDeletar}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        bootstrap.Modal.getInstance(document.getElementById('modalDeleteTreino')).hide();-->
+<!--        buscarDadosAlunoSelecionado();-->
+<!--    };-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM HUB | Gerenciar Aluno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+          --flame: #ff4d00;
+          --gold: #ffd000;
+          --steel: #c0c8d8;
+          --void: #04040a;
+          --surface: rgba(255,255,255,0.04);
+          --border: rgba(255,255,255,0.08);
+          --success: #22c55e;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+          font-family: 'DM Sans', sans-serif;
+          background: var(--void);
+          color: white;
+          min-height: 100vh;
+          overflow-x: hidden;
+          cursor: none;
+        }
+
+        body::before {
+          content: '';
+          position: fixed; inset: 0;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+          opacity: 0.025; pointer-events: none; z-index: 9998;
+        }
+
+        .bg-grid {
+          position: fixed; inset: 0; pointer-events: none; z-index: 0;
+          background-image:
+            linear-gradient(rgba(255,77,0,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,77,0,0.03) 1px, transparent 1px);
+          background-size: 60px 60px;
+        }
+
+        .bg-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }
+        .bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,77,0,0.07), transparent 70%); top: -150px; right: -150px; }
+        .bg-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,208,0,0.04), transparent 70%); bottom: -100px; left: -100px; animation-delay: -6s; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(18px,-22px)} }
+
+        .cursor { position: fixed; width: 12px; height: 12px; background: var(--flame); border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: exclusion; transition: transform 0.1s; }
+        .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid rgba(255,77,0,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transition: width 0.3s, height 0.3s; }
+
+        /* NAV */
+        nav {
+          position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+          padding: 20px 60px;
+          display: flex; align-items: center; justify-content: space-between;
+          background: rgba(4,4,10,0.88); backdrop-filter: blur(20px);
+          border-bottom: 1px solid var(--border);
+        }
+        .nav-left { display: flex; align-items: center; gap: 16px; }
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: white; text-decoration: none; }
+        .logo span { color: var(--flame); }
+        .nav-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--flame); border: 1px solid rgba(255,77,0,0.3); padding: 4px 10px; border-radius: 2px; font-weight: 500; }
+        .btn-back {
+          display: inline-flex; align-items: center; gap: 8px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--steel); text-decoration: none; padding: 9px 22px;
+          border: 1px solid var(--border); border-radius: 2px; background: transparent;
+          transition: border-color 0.3s, color 0.3s;
+        }
+        .btn-back i { font-size: 0.7rem; transition: transform 0.3s; }
+        .btn-back:hover { border-color: var(--flame); color: white; }
+        .btn-back:hover i { transform: translateX(-4px); }
+
+        main { padding: 110px 60px 80px; position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
+
+        .page-header { margin-bottom: 48px; text-align: center; }
+        .page-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--flame); margin-bottom: 10px; font-weight: 500; }
+        .page-tag::before { content: ''; width: 20px; height: 1px; background: var(--flame); }
+        .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 5rem); line-height: 0.88; letter-spacing: 0.02em; }
+        .page-title span { background: linear-gradient(135deg, var(--flame), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* ====== MELHORADO: SELECT ALUNO ====== */
+        .search-wrap { max-width: 620px; margin: 0 auto 50px; }
+
+        .search-label {
+          font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+          color: var(--flame); display: flex; align-items: center; gap: 6px; margin-bottom: 10px;
+        }
+        .search-label::before { content: ''; width: 14px; height: 1px; background: var(--flame); }
+
+        .search-select-wrap {
+          background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+          overflow: hidden; transition: border-color 0.3s;
+          position: relative;
+        }
+        .search-select-wrap:focus-within { border-color: rgba(255,77,0,0.5); box-shadow: 0 0 0 3px rgba(255,77,0,0.06); }
+
+        .search-select-inner {
+          display: flex; align-items: center;
+        }
+        .search-select-icon {
+          padding: 0 18px; color: var(--flame); font-size: 0.9rem; flex-shrink: 0;
+        }
+        .search-divider { width: 1px; height: 24px; background: var(--border); flex-shrink: 0; }
+
+        .search-select {
+          flex: 1; background: transparent; border: none; outline: none;
+          color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 400;
+          padding: 15px 16px; appearance: none; -webkit-appearance: none; cursor: pointer;
+        }
+        .search-select option { background: #0b0b18; color: white; padding: 8px; }
+        .search-select:invalid, .search-select option[value=""] { color: rgba(255,255,255,0.35); }
+
+        .search-chevron {
+          padding: 0 18px; color: rgba(255,255,255,0.25); font-size: 0.75rem; pointer-events: none; flex-shrink: 0;
+          transition: color 0.3s, transform 0.3s;
+        }
+        .search-select-wrap:focus-within .search-chevron { color: var(--flame); transform: rotate(180deg); }
+
+        /* Aluno info badge abaixo do select */
+        .aluno-quick-info {
+          display: none; align-items: center; gap: 12px;
+          margin-top: 10px; padding: 10px 16px;
+          background: rgba(255,77,0,0.05); border: 1px solid rgba(255,77,0,0.1); border-radius: 3px;
+        }
+        .aluno-quick-info.show { display: flex; }
+        .aqi-avatar { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid rgba(255,77,0,0.3); object-fit: cover; }
+        .aqi-name { font-size: 0.82rem; font-weight: 500; color: white; }
+        .aqi-mat { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--flame); margin-top: 2px; }
+
+        .search-error {
+          display: none; align-items: center; gap: 10px;
+          background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.2);
+          border-radius: 3px; padding: 12px 16px; margin-top: 12px; font-size: 0.82rem; color: #fca5a5;
+        }
+        .search-error.show { display: flex; }
+        .search-error i { color: #ef4444; flex-shrink: 0; }
+
+        #resultadosContainer { display: none; }
+        #resultadosContainer.show { display: block; }
+
+        /* ALUNO CARD */
+        .aluno-card {
+          background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+          padding: 28px 32px; margin-bottom: 36px;
+          display: flex; align-items: center; gap: 28px;
+          position: relative; overflow: hidden;
+        }
+        .aluno-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--flame), var(--gold)); }
+
+        .aluno-360 { position: relative; width: 90px; height: 90px; flex-shrink: 0; }
+        .a360-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed; animation: ringRotate linear infinite; }
+        .a360-r1 { border-color: rgba(255,77,0,0.2); animation-duration: 14s; }
+        .a360-r2 { inset: 10px; border-color: rgba(255,208,0,0.15); animation-duration: 20s; animation-direction: reverse; }
+        .a360-dot { position: absolute; border-radius: 50%; top: -3px; left: 50%; transform: translateX(-50%); }
+        .a360-r1 .a360-dot { width: 6px; height: 6px; background: var(--flame); box-shadow: 0 0 8px var(--flame); }
+        .a360-r2 .a360-dot { width: 4px; height: 4px; background: var(--gold); }
+        @keyframes ringRotate { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+        .a360-inner { position: absolute; inset: 18px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,77,0,0.3); }
+        .a360-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+        .aluno-info { flex: 1; }
+        .aluno-name { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.04em; line-height: 1; margin-bottom: 6px; }
+        .aluno-matricula {
+          display: inline-flex; align-items: center; gap: 6px;
+          font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+          color: var(--flame); border: 1px solid rgba(255,77,0,0.2);
+          background: rgba(255,77,0,0.06); padding: 4px 12px; border-radius: 2px;
+        }
+
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+        .col-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .col-title-wrap { display: flex; align-items: center; gap: 10px; }
+        .col-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .col-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; }
+
+        /* ====== MELHORADO: FILTRO DATA HISTÓRICO ====== */
+        .date-filter-wrap {
+          display: flex; align-items: center; gap: 0;
+          background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+          overflow: hidden; transition: border-color 0.3s;
+        }
+        .date-filter-wrap:focus-within { border-color: rgba(34,197,94,0.4); }
+        .date-filter-icon { padding: 0 10px; color: var(--success); font-size: 0.75rem; flex-shrink: 0; }
+        .hist-date-filter {
+          background: transparent; border: none; color: white;
+          font-family: 'DM Sans', sans-serif; font-size: 0.75rem;
+          padding: 7px 10px 7px 0; outline: none; cursor: pointer;
+          color-scheme: dark;
+        }
+        .hist-date-filter::-webkit-calendar-picker-indicator { filter: invert(1) brightness(0.5) sepia(1) saturate(3) hue-rotate(90deg); cursor: pointer; }
+
+        /* WORKOUT CARDS */
+        .workout-item {
+          background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+          padding: 16px 20px; margin-bottom: 10px;
+          display: flex; align-items: center; justify-content: space-between; gap: 12px;
+          transition: border-color 0.3s, transform 0.3s;
+        }
+        .workout-item:hover { border-color: rgba(255,77,0,0.2); transform: translateX(3px); }
+        .workout-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .dia-badge { font-family: 'Bebas Neue', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; background: linear-gradient(135deg, var(--flame), var(--gold)); color: #000; padding: 4px 10px; border-radius: 2px; flex-shrink: 0; }
+        .workout-name { font-size: 0.88rem; font-weight: 500; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .workout-actions { display: flex; gap: 7px; flex-shrink: 0; }
+        .btn-edit-w, .btn-del-w {
+          width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+          background: transparent; color: var(--steel); cursor: pointer; font-size: 0.7rem;
+          display: flex; align-items: center; justify-content: center; transition: 0.3s;
+        }
+        .btn-edit-w:hover { border-color: var(--gold); color: var(--gold); background: rgba(255,208,0,0.06); }
+        .btn-del-w:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.06); }
+
+        /* LOG CARDS */
+        .log-item {
+          background: rgba(34,197,94,0.04); border: 1px solid rgba(34,197,94,0.1);
+          border-left: 3px solid rgba(34,197,94,0.4);
+          border-radius: 3px; padding: 16px 20px; margin-bottom: 10px;
+          transition: border-color 0.3s;
+        }
+        .log-item:hover { border-color: rgba(34,197,94,0.25); }
+        .log-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+        .log-name { font-size: 0.88rem; font-weight: 500; color: white; display: flex; align-items: center; gap: 8px; }
+        .log-name i { color: var(--success); font-size: 0.78rem; }
+        .log-done-badge { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--success); border: 1px solid rgba(34,197,94,0.25); padding: 3px 8px; border-radius: 2px; background: rgba(34,197,94,0.06); }
+        .log-date { font-size: 0.72rem; color: var(--steel); margin-bottom: 8px; }
+        .log-date i { color: rgba(34,197,94,0.5); margin-right: 4px; }
+
+        /* ====== MELHORADO: BOTÃO VER FEEDBACK ====== */
+        .btn-ver-feedback {
+          display: inline-flex; align-items: center; gap: 6px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.68rem; font-weight: 500;
+          letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--steel); border: 1px solid var(--border);
+          background: transparent; padding: 7px 14px; border-radius: 2px;
+          cursor: pointer; transition: border-color 0.3s, color 0.3s, background 0.3s;
+        }
+        .btn-ver-feedback i { font-size: 0.65rem; color: rgba(34,197,94,0.6); }
+        .btn-ver-feedback:hover { border-color: rgba(34,197,94,0.4); color: var(--success); background: rgba(34,197,94,0.04); }
+
+        .empty-state { text-align: center; padding: 40px 20px; border: 1px dashed rgba(255,255,255,0.06); border-radius: 3px; }
+        .empty-state i { font-size: 2rem; color: rgba(255,255,255,0.1); display: block; margin-bottom: 10px; }
+        .empty-state p { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.3); }
+
+        /* MODAIS */
+        .modal-content { background: rgba(4,4,10,0.97) !important; backdrop-filter: blur(30px) !important; border: 1px solid var(--border) !important; border-radius: 4px !important; color: white; }
+        .modal-header-custom { padding: 28px 32px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+        .modal-title-custom { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }
+        .modal-title-custom i { color: var(--flame); font-size: 1.3rem; }
+        .accent { background: linear-gradient(135deg, var(--flame), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--steel); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: border-color 0.3s, color 0.3s; }
+        .modal-close:hover { border-color: var(--flame); color: white; }
+
+        .modal-body-pad { padding: 0 32px 32px; }
+
+        /* FEEDBACK VIEW */
+        .feedback-view-box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 24px; border-radius: 4px; }
+        .feedback-label { font-size: 0.62rem; text-transform: uppercase; color: var(--flame); letter-spacing: 0.18em; margin-bottom: 6px; display: block; font-weight: 500; }
+        .feedback-val { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1; margin-bottom: 4px; }
+        .feedback-unit { font-size: 0.7rem; color: var(--steel); }
+        .feedback-text { font-size: 0.9rem; font-weight: 300; line-height: 1.7; color: var(--steel); }
+        .feedback-divider { height: 1px; background: var(--border); margin: 20px 0; }
+        .feedback-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .feedback-stat { text-align: center; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; }
+
+        /* ====== MELHORADO: EXERCÍCIO ROW NO MODAL DE EDIÇÃO ====== */
+        .f-row-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .f-group { margin-bottom: 16px; }
+        .f-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 7px; display: block; }
+        .f-input {
+          width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+          color: white; padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+          outline: none; transition: border-color 0.3s; -webkit-appearance: none;
+        }
+        .f-input:focus { border-color: rgba(255,77,0,0.4); box-shadow: 0 0 0 3px rgba(255,77,0,0.05); }
+        .f-select { color: white; }
+        .f-select option { background: #0b0b18; }
+
+        /* FORM DIVIDER */
+        .form-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 18px; }
+        .form-divider-line { flex: 1; height: 1px; background: var(--border); }
+        .form-divider-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--flame); font-weight: 500; white-space: nowrap; }
+
+        /* ====== CORRIGIDO: EXERCÍCIO ROW ====== */
+        .exercicio-row {
+          background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+          border-radius: 3px; padding: 16px 18px; margin-bottom: 10px;
+          transition: border-color 0.3s;
+        }
+        .exercicio-row:hover { border-color: rgba(255,77,0,0.15); }
+        .ex-index { font-family: 'Bebas Neue', sans-serif; font-size: 0.75rem; letter-spacing: 0.12em; color: rgba(255,77,0,0.45); margin-bottom: 10px; }
+        .ex-grid {
+          display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+          gap: 10px; margin-bottom: 10px;
+        }
+        .ex-obs-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+
+        /* Botão remover exercício — CORRIGIDO */
+        .btn-remove-ex {
+          width: 32px; height: 32px; flex-shrink: 0;
+          border-radius: 50%; border: 1px solid rgba(239,68,68,0.25);
+          background: rgba(239,68,68,0.05); color: rgba(239,68,68,0.55);
+          cursor: pointer; font-size: 0.72rem;
+          display: flex; align-items: center; justify-content: center;
+          transition: border-color 0.3s, color 0.3s, background 0.3s;
+        }
+        .btn-remove-ex:hover { border-color: rgba(239,68,68,0.55); color: #ef4444; background: rgba(239,68,68,0.12); }
+
+        /* Botão add exercício */
+        .btn-add-ex {
+          display: inline-flex; align-items: center; gap: 7px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 500;
+          letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--gold); border: 1px solid rgba(255,208,0,0.25);
+          border-radius: 2px; background: rgba(255,208,0,0.04);
+          cursor: pointer; padding: 9px 18px;
+          transition: border-color 0.3s, background 0.3s;
+        }
+        .btn-add-ex:hover { border-color: rgba(255,208,0,0.5); background: rgba(255,208,0,0.08); }
+
+        /* Scroll exercícios */
+        #editContainerExercicios {
+          max-height: 320px; overflow-y: auto; padding-right: 4px;
+          scrollbar-width: thin; scrollbar-color: rgba(255,77,0,0.3) transparent;
+        }
+        #editContainerExercicios::-webkit-scrollbar { width: 4px; }
+        #editContainerExercicios::-webkit-scrollbar-thumb { background: rgba(255,77,0,0.3); border-radius: 2px; }
+
+        /* Botão salvar */
+        .btn-submit {
+          width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500;
+          letter-spacing: 0.12em; text-transform: uppercase; color: white; border: none; cursor: pointer;
+          padding: 15px; background: linear-gradient(135deg, var(--flame), #ff8c00); border-radius: 3px;
+          transition: transform 0.3s, box-shadow 0.3s; margin-top: 12px;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,77,0,0.4); }
+
+        /* MODAL CONFIRM DELETE */
+        .confirm-wrap { padding: 40px 36px 36px; text-align: center; }
+        .confirm-icon { width: 68px; height: 68px; border-radius: 50%; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; color: #ef4444; margin: 0 auto 18px; }
+        .confirm-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 8px; }
+        .confirm-sub { font-size: 0.85rem; font-weight: 300; color: var(--steel); margin-bottom: 26px; line-height: 1.6; }
+        .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-cancel-del { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); border: 1px solid var(--border); border-radius: 2px; background: transparent; cursor: pointer; padding: 13px; transition: border-color 0.3s, color 0.3s; }
+        .btn-cancel-del:hover { border-color: rgba(255,255,255,0.2); color: white; }
+        .btn-confirm-del { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: white; border: none; border-radius: 2px; background: linear-gradient(135deg, #dc2626, #ef4444); cursor: pointer; padding: 13px; transition: transform 0.3s, box-shadow 0.3s; }
+        .btn-confirm-del:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(239,68,68,0.3); }
+
+        /* REVEAL */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+
+        @media (max-width: 900px) {
+          nav { padding: 16px 24px; }
+          main { padding: 90px 20px 60px; }
+          .results-grid { grid-template-columns: 1fr; }
+          .f-row-2 { grid-template-columns: 1fr; }
+          .ex-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-left">
+        <a href="/dashboard-personal" class="logo">GYM <span>HUB</span></a>
+        <span class="nav-badge">Personal</span>
+    </div>
+    <a href="/dashboard-personal" class="btn-back"><i class="fas fa-arrow-left"></i> Voltar</a>
+</nav>
+
+<main>
+    <!-- HEADER -->
+    <div class="page-header reveal">
+        <div class="page-tag">Área do Personal</div>
+        <h1 class="page-title">GERENCIAR <span>ALUNO</span></h1>
+    </div>
+
+    <!-- ====== MELHORADO: SELECT ALUNO ====== -->
+    <div class="search-wrap reveal reveal-d1">
+        <div class="search-label"><i class="fas fa-users"></i> Selecione um aluno conectado</div>
+        <div class="search-select-wrap">
+            <div class="search-select-inner">
+                <span class="search-select-icon"><i class="fas fa-user-check"></i></span>
+                <div class="search-divider"></div>
+                <select id="meusAlunosSelect" class="search-select" onchange="buscarDadosAlunoSelecionado()">
+                    <option value="">Carregando alunos...</option>
+                </select>
+                <span class="search-chevron"><i class="fas fa-chevron-down"></i></span>
+            </div>
+        </div>
+
+        <!-- Quick info do aluno selecionado -->
+        <div class="aluno-quick-info" id="alunoQuickInfo">
+            <img id="aqiAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="aqi-avatar" alt="">
+            <div>
+                <div class="aqi-name" id="aqiName">—</div>
+                <div class="aqi-mat" id="aqiMat">Matrícula #—</div>
+            </div>
+        </div>
+
+        <div class="search-error" id="searchError">
+            <i class="fas fa-circle-exclamation"></i>
+            <span id="searchErrorText">Erro ao carregar alunos.</span>
+        </div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div id="resultadosContainer">
+
+        <!-- ALUNO CARD -->
+        <div class="aluno-card reveal">
+            <div class="aluno-360">
+                <div class="a360-ring a360-r1"><div class="a360-dot"></div></div>
+                <div class="a360-ring a360-r2"><div class="a360-dot"></div></div>
+                <div class="a360-inner"><img id="alunoFoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"></div>
+            </div>
+            <div class="aluno-info">
+                <div class="aluno-name" id="alunoNome">Nome do Aluno</div>
+                <div class="aluno-matricula"><i class="fas fa-id-badge"></i> <span id="alunoMatricula">Matrícula: #--</span></div>
+            </div>
+        </div>
+
+        <!-- GRID RESULTADOS -->
+        <div class="results-grid">
+
+            <!-- TREINOS PRESCRITOS -->
+            <div class="reveal reveal-d1">
+                <div class="col-header">
+                    <div class="col-title-wrap">
+                        <div class="col-dot" style="background:var(--flame);box-shadow:0 0 8px var(--flame)"></div>
+                        <div class="col-title">Treinos Prescritos</div>
+                    </div>
+                </div>
+                <div id="listaTreinos">
+                    <div class="empty-state"><i class="fas fa-dumbbell"></i><p>Nenhum treino prescrito.</p></div>
+                </div>
+            </div>
+
+            <!-- HISTÓRICO -->
+            <div class="reveal reveal-d2">
+                <div class="col-header">
+                    <div class="col-title-wrap">
+                        <div class="col-dot" style="background:var(--success);box-shadow:0 0 8px var(--success)"></div>
+                        <div class="col-title">Histórico</div>
+                    </div>
+                    <!-- ====== MELHORADO: FILTRO DATA ====== -->
+                    <div class="date-filter-wrap">
+                        <span class="date-filter-icon"><i class="fas fa-calendar-check"></i></span>
+                        <input type="date" id="filtroDataHistorico" class="hist-date-filter" onchange="buscarDadosAlunoSelecionado()">
+                    </div>
+                </div>
+                <div id="historicoConclusao">
+                    <div class="empty-state"><i class="fas fa-history"></i><p>Nenhuma atividade.</p></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<!-- ======================== MODAL FEEDBACK VIEW ======================== -->
+<div class="modal fade" id="modalFeedbackView" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:460px">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom"><i class="fas fa-comment-dots"></i>Feedback do <span class="accent">Treino</span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body-pad">
+                <div class="feedback-view-box">
+                    <div class="feedback-stats">
+                        <div class="feedback-stat">
+                            <div class="feedback-label">Carga Média</div>
+                            <div class="feedback-val" id="viewPeso">—</div>
+                            <div class="feedback-unit">kg</div>
+                        </div>
+                        <div class="feedback-stat">
+                            <div class="feedback-label">Volume Total</div>
+                            <div class="feedback-val" id="viewReps">—</div>
+                            <div class="feedback-unit">repetições</div>
+                        </div>
+                    </div>
+                    <div class="feedback-divider"></div>
+                    <div class="feedback-label">Observações do Aluno</div>
+                    <p id="viewFeedbackText" class="feedback-text">O aluno não enviou observações para este treino.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== MODAL EDIÇÃO TREINO ======================== -->
+<div class="modal fade" id="modalTreinoEdicao" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom"><i class="fas fa-pen"></i>Editar <span class="accent">Treino</span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body-pad">
+                <form id="formTreinoEdicao">
+                    <input type="hidden" id="editTreinoIdHidden">
+                    <input type="hidden" id="editAlunoId">
+
+                    <div class="f-row-2">
+                        <div class="f-group">
+                            <label class="f-label">Nome do Treino</label>
+                            <input type="text" id="editNomeTreino" class="f-input" required placeholder="Ex: Treino A — Peito">
+                        </div>
+                        <div class="f-group">
+                            <label class="f-label">Dia da Semana</label>
+                            <select id="editDiaSemana" class="f-input f-select">
+                                <option value="SEGUNDA">Segunda-feira</option>
+                                <option value="TERÇA">Terça-feira</option>
+                                <option value="QUARTA">Quarta-feira</option>
+                                <option value="QUINTA">Quinta-feira</option>
+                                <option value="SEXTA">Sexta-feira</option>
+                                <option value="SÁBADO">Sábado</option>
+                                <option value="DOMINGO">Domingo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-divider">
+                        <div class="form-divider-line"></div>
+                        <div class="form-divider-label"><i class="fas fa-dumbbell" style="margin-right:6px"></i>Exercícios</div>
+                        <div class="form-divider-line"></div>
+                    </div>
+
+                    <!-- Container scroll dos exercícios -->
+                    <div id="editContainerExercicios"></div>
+
+                    <!-- Botão Add -->
+                    <button type="button" class="btn-add-ex" onclick="adicionarLinhaExercicioEdicao()">
+                        <i class="fas fa-plus"></i> Adicionar Exercício
+                    </button>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-check" style="margin-right:8px"></i>Salvar Alterações
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== MODAL CONFIRM DELETE ======================== -->
+<div class="modal fade" id="modalDeleteTreino" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:420px">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom">
+                    <i class="fas fa-trash" style="color:#ef4444"></i>
+                    Confirmar <span style="background:linear-gradient(135deg,#ef4444,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Exclusão</span>
+                </div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="confirm-wrap">
+                <div class="confirm-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="confirm-title">TEM CERTEZA?</div>
+                <p class="confirm-sub">Este treino será removido permanentemente da agenda do aluno. Esta ação não pode ser desfeita.</p>
+                <div class="confirm-actions">
+                    <button class="btn-cancel-del" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="btn-confirm-del" id="btnConfirmDelTreino"><i class="fas fa-trash" style="margin-right:6px"></i>Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const token = localStorage.getItem('token');
+    let alunoAtualId = null;
+    let treinosCache = [];
+    let treinoParaDeletar = null;
+    let exEditCounter = 0;
+
+    /* CURSOR */
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px'; });
+    (function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx-20+'px'; ring.style.top=ry-20+'px'; requestAnimationFrame(animRing); })();
+    document.querySelectorAll('a,button,input,select').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2)'; ring.style.width='60px'; ring.style.height='60px'; });
+      el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)'; ring.style.width='40px'; ring.style.height='40px'; });
+    });
+
+    /* REVEAL */
+    const revObs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.06});
+    document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));
+
+    /* SETUP INICIAL */
+    window.onload = () => {
+      document.getElementById('filtroDataHistorico').valueAsDate = new Date();
+      carregarMeusAlunos();
+    };
+
+    /* ====== CARREGAR ALUNOS NO SELECT ====== */
+    async function carregarMeusAlunos() {
+      const select = document.getElementById('meusAlunosSelect');
+      try {
+        const resp = await fetch('/api/personal/meus-alunos', { headers: { 'Authorization': 'Bearer ' + token } });
+        const alunos = await resp.json();
+        if (alunos.length === 0) {
+          select.innerHTML = '<option value="">Nenhum aluno conectado ainda</option>';
+        } else {
+          select.innerHTML = '<option value="">Selecione um aluno...</option>';
+          alunos.forEach(a => {
+            // Mostra nome + matrícula (sem "ID:")
+            select.innerHTML += `<option value="${a.id}" data-foto="${a.fotoPerfil||''}">${a.nome} — Matrícula #${a.id}</option>`;
+          });
+        }
+      } catch(e) {
+        document.getElementById('searchErrorText').textContent = 'Erro ao carregar lista de alunos.';
+        document.getElementById('searchError').classList.add('show');
+      }
+    }
+
+    /* ====== BUSCAR DADOS DO ALUNO SELECIONADO ====== */
+    async function buscarDadosAlunoSelecionado() {
+      const select = document.getElementById('meusAlunosSelect');
+      const id = select.value;
+      const dataFiltro = document.getElementById('filtroDataHistorico').value;
+      const errBox = document.getElementById('searchError');
+      errBox.classList.remove('show');
+
+      if (!id) {
+        document.getElementById('resultadosContainer').classList.remove('show');
+        document.getElementById('alunoQuickInfo').classList.remove('show');
+        return;
+      }
+
+      try {
+        const resp = await fetch(`/usuarios/${id}`, { headers: { 'Authorization': 'Bearer ' + token } });
+        if (!resp.ok) throw new Error('Não encontrado');
+        const usuario = await resp.json();
+
+        alunoAtualId = id;
+
+        // Atualiza card principal
+        document.getElementById('alunoNome').textContent = usuario.nome;
+        document.getElementById('alunoMatricula').textContent = `Matrícula: #${usuario.id}`;
+        document.getElementById('alunoFoto').src = usuario.fotoPerfil || 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+
+        // Atualiza quick info abaixo do select
+        document.getElementById('aqiAvatar').src = usuario.fotoPerfil || 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+        document.getElementById('aqiName').textContent = usuario.nome;
+        document.getElementById('aqiMat').textContent = `Matrícula #${usuario.id}`;
+        document.getElementById('alunoQuickInfo').classList.add('show');
+
+        buscarTreinos(id, dataFiltro);
+      } catch(e) {
+        document.getElementById('searchErrorText').textContent = 'Erro ao carregar dados do aluno.';
+        errBox.classList.add('show');
+        document.getElementById('resultadosContainer').classList.remove('show');
+      }
+    }
+
+    /* ====== BUSCAR TREINOS ====== */
+    async function buscarTreinos(id, data) {
+      try {
+        const res = await fetch(`/api/personal/treinos/${id}?data=${data}`, { headers: { 'Authorization': 'Bearer ' + token } });
+        const treinos = await res.json();
+        treinosCache = treinos;
+
+        document.getElementById('resultadosContainer').classList.add('show');
+
+        // Treinos prescritos
+        const listaEl = document.getElementById('listaTreinos');
+        if (treinos.length === 0) {
+          listaEl.innerHTML = '<div class="empty-state"><i class="fas fa-dumbbell"></i><p>Nenhum treino prescrito ainda.</p></div>';
+        } else {
+          listaEl.innerHTML = treinos.map(t => `
+            <div class="workout-item">
+              <div class="workout-left">
+                <span class="dia-badge">${t.diaSemana}</span>
+                <span class="workout-name">${t.nome}</span>
+              </div>
+              <div class="workout-actions">
+                <button class="btn-edit-w" onclick="abrirEdicao(${t.id})" title="Editar"><i class="fas fa-pen"></i></button>
+                <button class="btn-del-w" onclick="confirmarDeleteTreino(${t.id})" title="Excluir"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>`).join('');
+        }
+
+        // Histórico com data formatada em pt-BR
+        const histEl = document.getElementById('historicoConclusao');
+        const concluidos = treinos.filter(t => t.concluido);
+        if (concluidos.length === 0) {
+          histEl.innerHTML = '<div class="empty-state"><i class="fas fa-history"></i><p>Nada concluído nesta data.</p></div>';
+        } else {
+          histEl.innerHTML = concluidos.map(t => {
+            // ====== Formata data em pt-BR (DD/MM/AAAA) ======
+            let dataFormatada = '—';
+            if (t.dataConclusao) {
+              try {
+                const d = new Date(t.dataConclusao + 'T00:00:00');
+                dataFormatada = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+              } catch(e) { dataFormatada = t.dataConclusao; }
+            }
+            return `
+            <div class="log-item">
+              <div class="log-top">
+                <div class="log-name"><i class="fas fa-check-circle"></i> ${t.nome}</div>
+                <span class="log-done-badge">FEITO</span>
+              </div>
+              <div class="log-date"><i class="fas fa-calendar-check"></i>${dataFormatada}</div>
+              <button class="btn-ver-feedback" onclick="mostrarFeedback(${t.id})">
+                <i class="fas fa-comment-dots"></i> Ver Feedback
+              </button>
+            </div>`;
+          }).join('');
+        }
+
+      } catch(e) {
+        console.error(e);
+      }
+    }
+
+    /* ====== VER FEEDBACK ====== */
+    function mostrarFeedback(treinoId) {
+      const treino = treinosCache.find(t => t.id === treinoId);
+      if (!treino) return;
+      document.getElementById('viewPeso').textContent = treino.pesoUtilizado || '0';
+      document.getElementById('viewReps').textContent = treino.repeticoesFeitas || '0';
+      document.getElementById('viewFeedbackText').textContent = treino.feedback || 'O aluno não enviou observações para este treino.';
+      new bootstrap.Modal(document.getElementById('modalFeedbackView')).show();
+    }
+
+    /* ====== ABRIR EDIÇÃO ====== */
+    async function abrirEdicao(id) {
+      try {
+        const res = await fetch(`/api/personal/treinos/detalhe/${id}`, { headers: { 'Authorization': 'Bearer ' + token } });
+        const t = await res.json();
+
+        document.getElementById('editTreinoIdHidden').value = t.id;
+        document.getElementById('editAlunoId').value = alunoAtualId;
+        document.getElementById('editNomeTreino').value = t.nome;
+        document.getElementById('editDiaSemana').value = t.diaSemana;
+
+        // Limpa e repopula exercícios
+        document.getElementById('editContainerExercicios').innerHTML = '';
+        exEditCounter = 0;
+        t.exercicios.forEach(ex => adicionarLinhaExercicioEdicao(ex));
+
+        new bootstrap.Modal(document.getElementById('modalTreinoEdicao')).show();
+      } catch(e) {
+        alert('Erro ao carregar detalhes do treino.');
+      }
+    }
+
+    /* ====== ADICIONAR LINHA EXERCÍCIO — CORRIGIDO ====== */
+    function adicionarLinhaExercicioEdicao(ex = {}) {
+      exEditCounter++;
+      const div = document.createElement('div');
+      div.className = 'exercicio-row';
+      div.innerHTML = `
+        <div class="ex-index">EXERCÍCIO ${exEditCounter}</div>
+        <div class="ex-grid">
+          <input type="text" class="f-input nomeEx"   value="${ex.nome || ''}"        placeholder="Nome do exercício">
+          <input type="text" class="f-input seriesEx" value="${ex.series || ''}"      placeholder="Séries">
+          <input type="text" class="f-input repsEx"   value="${ex.repeticoes || ''}"  placeholder="Reps">
+          <input type="text" class="f-input cargaEx"  value="${ex.carga || ''}"       placeholder="Carga">
+        </div>
+        <div class="ex-obs-row">
+          <input type="text" class="f-input obsEx" value="${ex.observacao || ''}" placeholder="Observação técnica (opcional)">
+          <button type="button" class="btn-remove-ex" onclick="removerExercicio(this)" title="Remover">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>`;
+      document.getElementById('editContainerExercicios').appendChild(div);
+    }
+
+    /* ====== REMOVER EXERCÍCIO ====== */
+    function removerExercicio(btn) {
+      btn.closest('.exercicio-row').remove();
+      // Atualiza índices
+      document.querySelectorAll('#editContainerExercicios .exercicio-row').forEach((row, i) => {
+        const idx = row.querySelector('.ex-index');
+        if (idx) idx.textContent = `EXERCÍCIO ${i + 1}`;
+      });
+      exEditCounter = document.querySelectorAll('#editContainerExercicios .exercicio-row').length;
+    }
+
+    /* ====== SALVAR EDIÇÃO ====== */
+    document.getElementById('formTreinoEdicao').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('editTreinoIdHidden').value;
+
+      const exercicios = Array.from(document.querySelectorAll('#editContainerExercicios .exercicio-row')).map(row => ({
+        nome:       row.querySelector('.nomeEx').value,
+        series:     row.querySelector('.seriesEx').value,
+        repeticoes: row.querySelector('.repsEx').value,
+        carga:      row.querySelector('.cargaEx').value,
+        observacao: row.querySelector('.obsEx').value
+      }));
+
+      const payload = {
+        nomeTreino: document.getElementById('editNomeTreino').value,
+        diaSemana:  document.getElementById('editDiaSemana').value,
+        alunoId:    parseInt(document.getElementById('editAlunoId').value),
+        exercicios
+      };
+
+      const res = await fetch(`/api/personal/treinos/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        bootstrap.Modal.getInstance(document.getElementById('modalTreinoEdicao')).hide();
+        buscarDadosAlunoSelecionado();
+      } else {
+        alert('Erro ao salvar. Tente novamente.');
+      }
+    });
+
+    /* ====== CONFIRMAR DELETE ====== */
+    function confirmarDeleteTreino(id) {
+      treinoParaDeletar = id;
+      new bootstrap.Modal(document.getElementById('modalDeleteTreino')).show();
+    }
+
+    document.getElementById('btnConfirmDelTreino').addEventListener('click', async () => {
+      if (!treinoParaDeletar) return;
+      const res = await fetch(`/api/personal/treinos/${treinoParaDeletar}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      treinoParaDeletar = null;
+      bootstrap.Modal.getInstance(document.getElementById('modalDeleteTreino')).hide();
+      if (res.ok) buscarDadosAlunoSelecionado();
+    });
+</script>
+</body>
+</html>

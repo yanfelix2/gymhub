@@ -1,0 +1,1405 @@
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>GYM HUB | Admin</title>-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syncopate:wght@700&display=swap" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<!--    <script>-->
+<!--        const token = localStorage.getItem('token');-->
+<!--        if (!token) {-->
+<!--          window.location.replace('/login');-->
+<!--        } else {-->
+<!--          try {-->
+<!--            const decoded = jwt_decode(token);-->
+<!--            if (decoded.role !== 'ROLE_ADMIN' && decoded.role !== 'ADMIN') {-->
+<!--              alert('Acesso negado!');-->
+<!--              window.location.replace('/login');-->
+<!--            }-->
+<!--          } catch(e) {-->
+<!--            window.location.replace('/login');-->
+<!--          }-->
+<!--        }-->
+<!--    </script>-->
+
+<!--    <style>-->
+<!--        :root {-->
+<!--          &#45;&#45;flame: #ff4d00;-->
+<!--          &#45;&#45;gold: #ffd000;-->
+<!--          &#45;&#45;steel: #c0c8d8;-->
+<!--          &#45;&#45;void: #04040a;-->
+<!--          &#45;&#45;surface: rgba(255,255,255,0.04);-->
+<!--          &#45;&#45;border: rgba(255,255,255,0.08);-->
+<!--          &#45;&#45;success: #22c55e;-->
+<!--          &#45;&#45;danger: #ef4444;-->
+<!--        }-->
+
+<!--        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }-->
+<!--        html { scroll-behavior: smooth; }-->
+
+<!--        body {-->
+<!--          font-family: 'DM Sans', sans-serif;-->
+<!--          background: var(&#45;&#45;void);-->
+<!--          color: white;-->
+<!--          min-height: 100vh;-->
+<!--          overflow-x: hidden;-->
+<!--          cursor: none;-->
+<!--        }-->
+
+<!--        /* NOISE */-->
+<!--        body::before {-->
+<!--          content: '';-->
+<!--          position: fixed; inset: 0;-->
+<!--          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");-->
+<!--          opacity: 0.025; pointer-events: none; z-index: 9998;-->
+<!--        }-->
+
+<!--        .bg-grid {-->
+<!--          position: fixed; inset: 0; pointer-events: none; z-index: 0;-->
+<!--          background-image:-->
+<!--            linear-gradient(rgba(255,77,0,0.03) 1px, transparent 1px),-->
+<!--            linear-gradient(90deg, rgba(255,77,0,0.03) 1px, transparent 1px);-->
+<!--          background-size: 60px 60px;-->
+<!--        }-->
+
+<!--        .bg-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }-->
+<!--        .bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,77,0,0.06), transparent 70%); top: -150px; right: -150px; }-->
+<!--        .bg-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,208,0,0.04), transparent 70%); bottom: -100px; left: -100px; animation-delay: -6s; }-->
+<!--        @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(18px,-22px)} }-->
+
+<!--        /* CURSOR */-->
+<!--        .cursor { position: fixed; width: 12px; height: 12px; background: var(&#45;&#45;flame); border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: exclusion; transition: transform 0.1s; }-->
+<!--        .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid rgba(255,77,0,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transition: width 0.3s, height 0.3s; }-->
+
+<!--        /* NAV */-->
+<!--        nav {-->
+<!--          position: fixed; top: 0; left: 0; right: 0; z-index: 1000;-->
+<!--          padding: 20px 60px;-->
+<!--          display: flex; align-items: center; justify-content: space-between;-->
+<!--          background: rgba(4,4,10,0.9); backdrop-filter: blur(20px);-->
+<!--          border-bottom: 1px solid var(&#45;&#45;border);-->
+<!--        }-->
+<!--        .nav-left { display: flex; align-items: center; gap: 16px; }-->
+<!--        .logo { font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: white; text-decoration: none; }-->
+<!--        .logo span { color: var(&#45;&#45;flame); }-->
+<!--        .nav-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(&#45;&#45;flame); border: 1px solid rgba(255,77,0,0.3); padding: 4px 10px; border-radius: 2px; font-weight: 500; }-->
+<!--        .nav-right { display: flex; align-items: center; gap: 16px; }-->
+<!--        .nav-admin-name { font-size: 0.75rem; font-weight: 500; color: var(&#45;&#45;steel); letter-spacing: 0.05em; }-->
+<!--        .btn-logout { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(&#45;&#45;steel); padding: 9px 22px; border: 1px solid var(&#45;&#45;border); border-radius: 2px; background: transparent; cursor: pointer; transition: border-color 0.3s, color 0.3s; }-->
+<!--        .btn-logout:hover { border-color: rgba(255,77,0,0.5); color: white; }-->
+
+<!--        /* MAIN */-->
+<!--        main { padding: 110px 60px 80px; position: relative; z-index: 1; }-->
+
+<!--        /* PAGE HEADER */-->
+<!--        .page-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 50px; flex-wrap: wrap; gap: 24px; }-->
+<!--        .page-tag { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(&#45;&#45;flame); margin-bottom: 10px; font-weight: 500; }-->
+<!--        .page-tag::before { content: ''; width: 20px; height: 1px; background: var(&#45;&#45;flame); }-->
+<!--        .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.88; letter-spacing: 0.02em; }-->
+<!--        .page-title span { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+
+<!--        .header-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }-->
+<!--        .btn-add-user {-->
+<!--          display: inline-flex; align-items: center; gap: 8px;-->
+<!--          font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;-->
+<!--          color: white; border: none; cursor: pointer; padding: 13px 26px;-->
+<!--          background: linear-gradient(135deg, var(&#45;&#45;flame), #ff8c00); border-radius: 3px;-->
+<!--          text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;-->
+<!--        }-->
+<!--        .btn-add-user:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255,77,0,0.4); color: white; }-->
+<!--        .btn-toggle-users {-->
+<!--          display: inline-flex; align-items: center; gap: 8px;-->
+<!--          font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;-->
+<!--          color: var(&#45;&#45;steel); border: 1px solid var(&#45;&#45;border); cursor: pointer; padding: 13px 26px;-->
+<!--          background: transparent; border-radius: 3px; transition: border-color 0.3s, color 0.3s, transform 0.3s;-->
+<!--        }-->
+<!--        .btn-toggle-users:hover { border-color: rgba(255,77,0,0.4); color: white; transform: translateY(-2px); }-->
+<!--        .btn-toggle-users.active { border-color: rgba(255,77,0,0.5); color: var(&#45;&#45;flame); }-->
+
+<!--        /* STATS ROW */-->
+<!--        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }-->
+<!--        .stat-card {-->
+<!--          background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 4px;-->
+<!--          padding: 28px 24px; position: relative; overflow: hidden; transition: border-color 0.3s;-->
+<!--        }-->
+<!--        .stat-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, var(&#45;&#45;flame), transparent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }-->
+<!--        .stat-card:hover { border-color: rgba(255,77,0,0.2); }-->
+<!--        .stat-card:hover::before { transform: scaleX(1); }-->
+<!--        .stat-icon { font-size: 1rem; color: var(&#45;&#45;flame); margin-bottom: 14px; }-->
+<!--        .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; background: linear-gradient(135deg, white, rgba(255,255,255,0.5)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }-->
+<!--        .stat-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(&#45;&#45;steel); }-->
+
+<!--        /* DIVIDER */-->
+<!--        .s-divider { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }-->
+<!--        .s-divider-tag { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(&#45;&#45;flame); font-weight: 500; white-space: nowrap; }-->
+<!--        .s-divider-line { flex: 1; height: 1px; background: var(&#45;&#45;border); }-->
+
+<!--        /* MANAGEMENT PANEL */-->
+<!--        .mgmt-panel { display: none; }-->
+<!--        .mgmt-panel.open { display: block; }-->
+
+<!--        /* SEARCH BAR */-->
+<!--        .search-bar {-->
+<!--          display: flex; align-items: center; gap: 12px;-->
+<!--          background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 3px;-->
+<!--          padding: 12px 18px; margin-bottom: 24px; max-width: 440px;-->
+<!--        }-->
+<!--        .search-bar i { color: rgba(255,255,255,0.25); font-size: 0.85rem; flex-shrink: 0; }-->
+<!--        .search-bar input { background: transparent; border: none; outline: none; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; flex: 1; }-->
+<!--        .search-bar input::placeholder { color: rgba(255,255,255,0.2); }-->
+
+<!--        /* TABLE */-->
+<!--        .table-wrap {-->
+<!--          background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 4px; overflow: hidden;-->
+<!--        }-->
+<!--        table { width: 100%; border-collapse: collapse; }-->
+<!--        thead tr { border-bottom: 1px solid var(&#45;&#45;border); background: rgba(255,77,0,0.04); }-->
+<!--        thead th { padding: 16px 20px; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(&#45;&#45;steel); font-weight: 500; }-->
+<!--        tbody tr { border-bottom: 1px solid rgba(255,255,255,0.03); transition: background 0.2s; }-->
+<!--        tbody tr:last-child { border-bottom: none; }-->
+<!--        tbody tr:hover { background: rgba(255,77,0,0.03); }-->
+<!--        tbody td { padding: 16px 20px; font-size: 0.85rem; font-weight: 300; color: var(&#45;&#45;steel); vertical-align: middle; }-->
+<!--        .td-id { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; }-->
+<!--        .td-name { font-weight: 500; color: white; }-->
+<!--        .td-email { font-size: 0.8rem; }-->
+
+<!--        /* TIPO BADGE */-->
+<!--        .tipo-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; font-weight: 500; }-->
+<!--        .tipo-ALUNO { color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); background: rgba(96,165,250,0.05); }-->
+<!--        .tipo-PERSONAL { color: var(&#45;&#45;gold); border: 1px solid rgba(255,208,0,0.2); background: rgba(255,208,0,0.05); }-->
+<!--        .tipo-ADMIN { color: var(&#45;&#45;flame); border: 1px solid rgba(255,77,0,0.2); background: rgba(255,77,0,0.05); }-->
+
+<!--        /* AÇÕES */-->
+<!--        .actions-cell { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }-->
+<!--        .btn-edit {-->
+<!--          width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(&#45;&#45;border);-->
+<!--          background: transparent; color: var(&#45;&#45;steel); cursor: pointer; font-size: 0.72rem;-->
+<!--          display: flex; align-items: center; justify-content: center;-->
+<!--          transition: border-color 0.3s, color 0.3s, background 0.3s;-->
+<!--        }-->
+<!--        .btn-edit:hover { border-color: rgba(255,208,0,0.5); color: var(&#45;&#45;gold); background: rgba(255,208,0,0.06); }-->
+<!--        .btn-del {-->
+<!--          width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(&#45;&#45;border);-->
+<!--          background: transparent; color: var(&#45;&#45;steel); cursor: pointer; font-size: 0.72rem;-->
+<!--          display: flex; align-items: center; justify-content: center;-->
+<!--          transition: border-color 0.3s, color 0.3s, background 0.3s;-->
+<!--        }-->
+<!--        .btn-del:hover { border-color: rgba(239,68,68,0.5); color: var(&#45;&#45;danger); background: rgba(239,68,68,0.06); }-->
+
+<!--        /* TABLE EMPTY */-->
+<!--        .table-empty { padding: 60px 30px; text-align: center; }-->
+<!--        .table-empty i { font-size: 2rem; color: rgba(255,255,255,0.1); display: block; margin-bottom: 12px; }-->
+<!--        .table-empty p { font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.3); }-->
+
+<!--        /* PAGINATION */-->
+<!--        .pagination-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-top: 1px solid var(&#45;&#45;border); flex-wrap: wrap; gap: 12px; }-->
+<!--        .pagination-info { font-size: 0.72rem; color: rgba(255,255,255,0.3); }-->
+<!--        .pagination-btns { display: flex; gap: 6px; }-->
+<!--        .page-btn {-->
+<!--          min-width: 32px; height: 32px; border-radius: 2px; border: 1px solid var(&#45;&#45;border);-->
+<!--          background: transparent; color: var(&#45;&#45;steel); cursor: pointer;-->
+<!--          font-family: 'DM Sans', sans-serif; font-size: 0.78rem;-->
+<!--          display: flex; align-items: center; justify-content: center; padding: 0 10px;-->
+<!--          transition: border-color 0.3s, color 0.3s, background 0.3s;-->
+<!--        }-->
+<!--        .page-btn:hover { border-color: rgba(255,77,0,0.4); color: white; }-->
+<!--        .page-btn.active { border-color: var(&#45;&#45;flame); background: rgba(255,77,0,0.1); color: var(&#45;&#45;flame); }-->
+
+<!--        /* ======================== MODAIS */-->
+<!--        .modal-content { background: rgba(4,4,10,0.97) !important; backdrop-filter: blur(30px) !important; border: 1px solid var(&#45;&#45;border) !important; border-radius: 4px !important; color: white; }-->
+<!--        .modal-header-custom { padding: 28px 32px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(&#45;&#45;border); margin-bottom: 28px; }-->
+<!--        .modal-title-custom { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }-->
+<!--        .modal-title-custom i { color: var(&#45;&#45;flame); font-size: 1.3rem; }-->
+<!--        .modal-title-custom .accent { background: linear-gradient(135deg, var(&#45;&#45;flame), var(&#45;&#45;gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }-->
+<!--        .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(&#45;&#45;border); background: transparent; color: var(&#45;&#45;steel); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: border-color 0.3s, color 0.3s; }-->
+<!--        .modal-close:hover { border-color: var(&#45;&#45;flame); color: white; }-->
+
+<!--        .modal-body-pad { padding: 0 32px 32px; }-->
+<!--        .f-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }-->
+<!--        .f-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }-->
+<!--        .f-group { margin-bottom: 18px; }-->
+<!--        .f-label { display: block; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(&#45;&#45;steel); margin-bottom: 8px; font-weight: 500; }-->
+<!--        .f-input { width: 100%; background: var(&#45;&#45;surface); border: 1px solid var(&#45;&#45;border); border-radius: 2px; color: white; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.3s, box-shadow 0.3s; }-->
+<!--        .f-input::placeholder { color: rgba(255,255,255,0.2); }-->
+<!--        .f-input:focus { border-color: rgba(255,77,0,0.4); box-shadow: 0 0 0 3px rgba(255,77,0,0.06); }-->
+<!--        .btn-submit { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: white; border: none; cursor: pointer; padding: 15px; background: linear-gradient(135deg, var(&#45;&#45;flame), #ff8c00); border-radius: 3px; transition: transform 0.3s, box-shadow 0.3s; margin-top: 8px; }-->
+<!--        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,77,0,0.4); }-->
+
+<!--        /* CONFIRM DELETE MODAL */-->
+<!--        .confirm-wrap { padding: 0 32px 32px; text-align: center; }-->
+<!--        .confirm-icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(&#45;&#45;danger); margin: 0 auto 20px; }-->
+<!--        .confirm-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 8px; }-->
+<!--        .confirm-sub { font-size: 0.85rem; font-weight: 300; color: var(&#45;&#45;steel); margin-bottom: 28px; line-height: 1.6; }-->
+<!--        .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }-->
+<!--        .btn-cancel-del { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(&#45;&#45;steel); border: 1px solid var(&#45;&#45;border); border-radius: 2px; background: transparent; cursor: pointer; padding: 14px; transition: border-color 0.3s, color 0.3s; }-->
+<!--        .btn-cancel-del:hover { border-color: rgba(255,255,255,0.2); color: white; }-->
+<!--        .btn-confirm-del { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: white; border: none; border-radius: 2px; background: linear-gradient(135deg, #dc2626, #ef4444); cursor: pointer; padding: 14px; transition: transform 0.3s, box-shadow 0.3s; }-->
+<!--        .btn-confirm-del:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(239,68,68,0.3); }-->
+
+<!--        /* REVEAL */-->
+<!--        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }-->
+<!--        .reveal.visible { opacity: 1; transform: translateY(0); }-->
+<!--        .reveal-d1 { transition-delay: 0.1s; }-->
+<!--        .reveal-d2 { transition-delay: 0.2s; }-->
+<!--        .reveal-d3 { transition-delay: 0.3s; }-->
+<!--        .reveal-d4 { transition-delay: 0.4s; }-->
+
+<!--        .hidden { display: none !important; }-->
+
+<!--        @media (max-width: 1024px) {-->
+<!--          nav { padding: 16px 24px; }-->
+<!--          main { padding: 90px 24px 60px; }-->
+<!--          .stats-row { grid-template-columns: repeat(2, 1fr); }-->
+<!--          .f-row-2, .f-row-3 { grid-template-columns: 1fr; }-->
+<!--          .confirm-actions { grid-template-columns: 1fr; }-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="cursor" id="cursor"></div>-->
+<!--<div class="cursor-ring" id="cursorRing"></div>-->
+<!--<div class="bg-grid"></div>-->
+<!--<div class="bg-orb bg-orb-1"></div>-->
+<!--<div class="bg-orb bg-orb-2"></div>-->
+
+<!--&lt;!&ndash; NAV &ndash;&gt;-->
+<!--<nav>-->
+<!--    <div class="nav-left">-->
+<!--        <a href="#" class="logo">GYM <span>HUB</span></a>-->
+<!--        <span class="nav-badge">Admin</span>-->
+<!--    </div>-->
+<!--    <div class="nav-right">-->
+<!--        <span class="nav-admin-name" id="navAdminNome">ADMIN</span>-->
+<!--        <button class="btn-logout" onclick="logout()">Sair <i class="fas fa-arrow-right-from-bracket" style="font-size:0.7rem;margin-left:4px"></i></button>-->
+<!--    </div>-->
+<!--</nav>-->
+
+<!--<main>-->
+
+<!--    &lt;!&ndash; PAGE HEADER &ndash;&gt;-->
+<!--    <div class="page-header reveal">-->
+<!--        <div>-->
+<!--            <div class="page-tag">Controle Total</div>-->
+<!--            <h1 class="page-title">PAINEL <span>ADMIN</span></h1>-->
+<!--        </div>-->
+<!--        <div class="header-actions">-->
+<!--            <a href="/usuarios/novo" class="btn-add-user">-->
+<!--                <i class="fas fa-user-plus"></i> Adicionar Usuário-->
+<!--            </a>-->
+<!--            <button class="btn-toggle-users" id="btnToggle" onclick="toggleGerenciamento()">-->
+<!--                <i class="fas fa-users"></i> Gerenciar Usuários-->
+<!--            </button>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; STATS &ndash;&gt;-->
+<!--    <div class="stats-row">-->
+<!--        <div class="stat-card reveal reveal-d1">-->
+<!--            <div class="stat-icon"><i class="fas fa-users"></i></div>-->
+<!--            <div class="stat-val" id="statTotal">—</div>-->
+<!--            <div class="stat-label">Total de Usuários</div>-->
+<!--        </div>-->
+<!--        <div class="stat-card reveal reveal-d2">-->
+<!--            <div class="stat-icon"><i class="fas fa-person-running"></i></div>-->
+<!--            <div class="stat-val" id="statAlunos">—</div>-->
+<!--            <div class="stat-label">Alunos</div>-->
+<!--        </div>-->
+<!--        <div class="stat-card reveal reveal-d3">-->
+<!--            <div class="stat-icon"><i class="fas fa-dumbbell"></i></div>-->
+<!--            <div class="stat-val" id="statPersonal">—</div>-->
+<!--            <div class="stat-label">Personais</div>-->
+<!--        </div>-->
+<!--        <div class="stat-card reveal reveal-d4">-->
+<!--            <div class="stat-icon"><i class="fas fa-shield-halved"></i></div>-->
+<!--            <div class="stat-val" id="statAdmins">—</div>-->
+<!--            <div class="stat-label">Admins</div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; GERENCIAMENTO &ndash;&gt;-->
+<!--    <div id="secaoGerenciamento" class="mgmt-panel">-->
+<!--        <div class="s-divider reveal">-->
+<!--            <div class="s-divider-tag">Gestão de Usuários</div>-->
+<!--            <div class="s-divider-line"></div>-->
+<!--        </div>-->
+
+<!--        <div class="search-bar">-->
+<!--            <i class="fas fa-magnifying-glass"></i>-->
+<!--            <input type="text" id="filtroBusca" placeholder="Buscar por nome ou ID..." onkeyup="filtrarEResetar()">-->
+<!--        </div>-->
+
+<!--        <div class="table-wrap">-->
+<!--            <table>-->
+<!--                <thead>-->
+<!--                <tr>-->
+<!--                    <th>ID</th>-->
+<!--                    <th>Nome</th>-->
+<!--                    <th>E-mail</th>-->
+<!--                    <th>Tipo</th>-->
+<!--                    <th style="text-align:right">Ações</th>-->
+<!--                </tr>-->
+<!--                </thead>-->
+<!--                <tbody id="tabelaUsuarios">-->
+<!--                <tr><td colspan="5"><div class="table-empty"><i class="fas fa-hourglass-half"></i><p>Carregando usuários...</p></div></td></tr>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--            <div class="pagination-row" id="paginationRow" style="display:none">-->
+<!--                <div class="pagination-info" id="paginacaoInfo"></div>-->
+<!--                <div class="pagination-btns" id="paginacaoContainer"></div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</main>-->
+
+<!--&lt;!&ndash; MODAL EDIÇÃO &ndash;&gt;-->
+<!--<div class="modal fade" id="modalEdicao" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-lg modal-dialog-centered">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom"><i class="fas fa-pen"></i>Editar <span class="accent">Usuário</span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>-->
+<!--            </div>-->
+<!--            <div class="modal-body-pad">-->
+<!--                <form id="formEdicao">-->
+<!--                    <input type="hidden" id="editId">-->
+<!--                    <input type="hidden" id="editTipo">-->
+
+<!--                    <div class="f-row-2" style="margin-bottom:16px">-->
+<!--                        <div class="f-group">-->
+<!--                            <label class="f-label">Nome Completo</label>-->
+<!--                            <input type="text" id="editNome" class="f-input" placeholder="Nome" required>-->
+<!--                        </div>-->
+<!--                        <div class="f-group">-->
+<!--                            <label class="f-label">E-mail</label>-->
+<!--                            <input type="email" id="editEmail" class="f-input" placeholder="email@exemplo.com" required>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="f-row-3">-->
+<!--                        <div class="f-group">-->
+<!--                            <label class="f-label">Data de Nascimento</label>-->
+<!--                            <input type="date" id="editDataNascimento" class="f-input">-->
+<!--                        </div>-->
+<!--                        <div class="f-group">-->
+<!--                            <label class="f-label">Peso (kg)</label>-->
+<!--                            <input type="number" id="editPeso" class="f-input" placeholder="Ex: 75">-->
+<!--                        </div>-->
+<!--                        <div class="f-group">-->
+<!--                            <label class="f-label">Altura (m)</label>-->
+<!--                            <input type="number" id="editAltura" class="f-input" placeholder="Ex: 1.78">-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <button type="submit" class="btn-submit"><i class="fas fa-check" style="margin-right:8px"></i>Salvar Alterações</button>-->
+<!--                </form>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; MODAL CONFIRMAR DELETE &ndash;&gt;-->
+<!--<div class="modal fade" id="modalDelete" tabindex="-1" aria-hidden="true">-->
+<!--    <div class="modal-dialog modal-dialog-centered" style="max-width:420px">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header-custom">-->
+<!--                <div class="modal-title-custom"><i class="fas fa-trash" style="color:var(&#45;&#45;danger)"></i>Confirmar <span style="background:linear-gradient(135deg,#ef4444,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Exclusão</span></div>-->
+<!--                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>-->
+<!--            </div>-->
+<!--            <div class="confirm-wrap">-->
+<!--                <div class="confirm-icon"><i class="fas fa-triangle-exclamation"></i></div>-->
+<!--                <div class="confirm-title">TEM CERTEZA?</div>-->
+<!--                <p class="confirm-sub">Você está prestes a excluir o usuário <strong id="confirmNome" style="color:white"></strong>. Esta ação não pode ser desfeita.</p>-->
+<!--                <div class="confirm-actions">-->
+<!--                    <button class="btn-cancel-del" data-bs-dismiss="modal">Cancelar</button>-->
+<!--                    <button class="btn-confirm-del" id="btnConfirmDel"><i class="fas fa-trash" style="margin-right:6px"></i>Excluir</button>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--<script>-->
+<!--    // CURSOR-->
+<!--    const cursor = document.getElementById('cursor');-->
+<!--    const ring = document.getElementById('cursorRing');-->
+<!--    let mx=0,my=0,rx=0,ry=0;-->
+<!--    document.addEventListener('mousemove',e=>{-->
+<!--      mx=e.clientX;my=e.clientY;-->
+<!--      cursor.style.left=mx-6+'px';cursor.style.top=my-6+'px';-->
+<!--    });-->
+<!--    (function animRing(){-->
+<!--      rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;-->
+<!--      ring.style.left=rx-20+'px';ring.style.top=ry-20+'px';-->
+<!--      requestAnimationFrame(animRing);-->
+<!--    })();-->
+<!--    document.querySelectorAll('a,button,input').forEach(el=>{-->
+<!--      el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2)';ring.style.width='60px';ring.style.height='60px';});-->
+<!--      el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.width='40px';ring.style.height='40px';});-->
+<!--    });-->
+
+<!--    // REVEAL-->
+<!--    const revObs=new IntersectionObserver(entries=>{-->
+<!--      entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});-->
+<!--    },{threshold:0.06});-->
+<!--    document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));-->
+
+<!--    // AUTH-->
+<!--    try {-->
+<!--      const dec = jwt_decode(token);-->
+<!--      document.getElementById('navAdminNome').textContent = (dec.sub || 'ADMIN').split('@')[0].toUpperCase();-->
+<!--    } catch(e) {}-->
+
+<!--    // STATE-->
+<!--    let usuariosLocal = [];-->
+<!--    let usuariosFiltrados = [];-->
+<!--    let paginaAtual = 1;-->
+<!--    const itensPorPagina = 10;-->
+<!--    let idParaExcluir = null;-->
+
+<!--    const modalEdicao = new bootstrap.Modal(document.getElementById('modalEdicao'));-->
+<!--    const modalDelete = new bootstrap.Modal(document.getElementById('modalDelete'));-->
+
+<!--    // TOGGLE PAINEL-->
+<!--    function toggleGerenciamento() {-->
+<!--      const s = document.getElementById('secaoGerenciamento');-->
+<!--      const btn = document.getElementById('btnToggle');-->
+<!--      const isOpen = s.classList.toggle('open');-->
+<!--      btn.classList.toggle('active', isOpen);-->
+<!--      if (isOpen) carregarUsuarios();-->
+<!--    }-->
+
+<!--    // CARREGAR USUÁRIOS-->
+<!--    async function carregarUsuarios() {-->
+<!--      try {-->
+<!--        const resp = await fetch('/usuarios', { headers: { 'Authorization': 'Bearer ' + token } });-->
+<!--        usuariosLocal = await resp.json();-->
+<!--        usuariosFiltrados = [...usuariosLocal];-->
+<!--        paginaAtual = 1;-->
+<!--        atualizarStats();-->
+<!--        renderizarTabela();-->
+<!--      } catch(e) {-->
+<!--        document.getElementById('tabelaUsuarios').innerHTML = '<tr><td colspan="5"><div class="table-empty"><i class="fas fa-circle-exclamation"></i><p>Erro ao carregar usuários.</p></div></td></tr>';-->
+<!--      }-->
+<!--    }-->
+
+<!--    // STATS-->
+<!--    function atualizarStats() {-->
+<!--      document.getElementById('statTotal').textContent = usuariosLocal.length;-->
+<!--      document.getElementById('statAlunos').textContent = usuariosLocal.filter(u => u.tipo === 'ALUNO').length;-->
+<!--      document.getElementById('statPersonal').textContent = usuariosLocal.filter(u => u.tipo === 'PERSONAL').length;-->
+<!--      document.getElementById('statAdmins').textContent = usuariosLocal.filter(u => u.tipo === 'ADMIN').length;-->
+<!--    }-->
+
+<!--    // RENDERIZAR TABELA-->
+<!--    function renderizarTabela() {-->
+<!--      const tbody = document.getElementById('tabelaUsuarios');-->
+<!--      tbody.innerHTML = '';-->
+
+<!--      const inicio = (paginaAtual - 1) * itensPorPagina;-->
+<!--      const fim = inicio + itensPorPagina;-->
+<!--      const slice = usuariosFiltrados.slice(inicio, fim);-->
+
+<!--      if (slice.length === 0) {-->
+<!--        tbody.innerHTML = '<tr><td colspan="5"><div class="table-empty"><i class="fas fa-users-slash"></i><p>Nenhum usuário encontrado.</p></div></td></tr>';-->
+<!--        document.getElementById('paginationRow').style.display = 'none';-->
+<!--        return;-->
+<!--      }-->
+
+<!--      slice.forEach(u => {-->
+<!--        const tipoClass = `tipo-${u.tipo}`;-->
+<!--        tbody.innerHTML += `-->
+<!--          <tr>-->
+<!--            <td><span class="td-id">#${u.id}</span></td>-->
+<!--            <td><span class="td-name">${u.nome}</span></td>-->
+<!--            <td><span class="td-email">${u.email}</span></td>-->
+<!--            <td><span class="tipo-badge ${tipoClass}">${u.tipo}</span></td>-->
+<!--            <td>-->
+<!--              <div class="actions-cell">-->
+<!--                <button class="btn-edit" onclick="abrirModalEdicao(${u.id})" title="Editar"><i class="fas fa-pen"></i></button>-->
+<!--                <button class="btn-del" onclick="confirmarDelete(${u.id}, '${u.nome}')" title="Excluir"><i class="fas fa-trash"></i></button>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--          </tr>`;-->
+<!--      });-->
+
+<!--      renderizarPaginacao();-->
+<!--      document.getElementById('paginationRow').style.display = 'flex';-->
+<!--    }-->
+
+<!--    // PAGINAÇÃO-->
+<!--    function renderizarPaginacao() {-->
+<!--      const total = Math.ceil(usuariosFiltrados.length / itensPorPagina);-->
+<!--      const container = document.getElementById('paginacaoContainer');-->
+<!--      const info = document.getElementById('paginacaoInfo');-->
+<!--      const inicio = (paginaAtual - 1) * itensPorPagina + 1;-->
+<!--      const fim = Math.min(paginaAtual * itensPorPagina, usuariosFiltrados.length);-->
+<!--      info.textContent = `Mostrando ${inicio}–${fim} de ${usuariosFiltrados.length}`;-->
+<!--      container.innerHTML = '';-->
+
+<!--      // Prev-->
+<!--      container.innerHTML += `<button class="page-btn" onclick="mudarPagina(${paginaAtual - 1})" ${paginaAtual === 1 ? 'disabled style="opacity:0.3;cursor:not-allowed"' : ''}><i class="fas fa-chevron-left" style="font-size:0.65rem"></i></button>`;-->
+
+<!--      for (let i = 1; i <= total; i++) {-->
+<!--        container.innerHTML += `<button class="page-btn ${paginaAtual === i ? 'active' : ''}" onclick="mudarPagina(${i})">${i}</button>`;-->
+<!--      }-->
+
+<!--      // Next-->
+<!--      container.innerHTML += `<button class="page-btn" onclick="mudarPagina(${paginaAtual + 1})" ${paginaAtual === total ? 'disabled style="opacity:0.3;cursor:not-allowed"' : ''}><i class="fas fa-chevron-right" style="font-size:0.65rem"></i></button>`;-->
+<!--    }-->
+
+<!--    function mudarPagina(n) {-->
+<!--      const total = Math.ceil(usuariosFiltrados.length / itensPorPagina);-->
+<!--      if (n < 1 || n > total) return;-->
+<!--      paginaAtual = n;-->
+<!--      renderizarTabela();-->
+<!--    }-->
+
+<!--    // FILTRO-->
+<!--    function filtrarEResetar() {-->
+<!--      const termo = document.getElementById('filtroBusca').value.toLowerCase();-->
+<!--      usuariosFiltrados = usuariosLocal.filter(u =>-->
+<!--        u.nome.toLowerCase().includes(termo) || u.id.toString().includes(termo)-->
+<!--      );-->
+<!--      paginaAtual = 1;-->
+<!--      renderizarTabela();-->
+<!--    }-->
+
+<!--    // MODAL EDIÇÃO-->
+<!--    function abrirModalEdicao(id) {-->
+<!--      const u = usuariosLocal.find(user => user.id === id);-->
+<!--      if (!u) return;-->
+<!--      document.getElementById('editId').value = u.id;-->
+<!--      document.getElementById('editNome').value = u.nome;-->
+<!--      document.getElementById('editEmail').value = u.email;-->
+<!--      document.getElementById('editTipo').value = u.tipo;-->
+<!--      document.getElementById('editDataNascimento').value = u.dataNascimento || '';-->
+<!--      document.getElementById('editPeso').value = u.peso || '';-->
+<!--      document.getElementById('editAltura').value = u.altura || '';-->
+<!--      modalEdicao.show();-->
+<!--    }-->
+
+<!--    document.getElementById('formEdicao').addEventListener('submit', async e => {-->
+<!--      e.preventDefault();-->
+<!--      const id = document.getElementById('editId').value;-->
+<!--      const dados = {-->
+<!--        nome: document.getElementById('editNome').value,-->
+<!--        email: document.getElementById('editEmail').value,-->
+<!--        tipo: document.getElementById('editTipo').value,-->
+<!--        dataNascimento: document.getElementById('editDataNascimento').value || null,-->
+<!--        peso: document.getElementById('editPeso').value || null,-->
+<!--        altura: document.getElementById('editAltura').value || null,-->
+<!--      };-->
+<!--      const res = await fetch(`/usuarios/${id}`, {-->
+<!--        method: 'PUT',-->
+<!--        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },-->
+<!--        body: JSON.stringify(dados)-->
+<!--      });-->
+<!--      if (res.ok) {-->
+<!--        modalEdicao.hide();-->
+<!--        carregarUsuarios();-->
+<!--      } else {-->
+<!--        alert('Erro ao salvar. Tente novamente.');-->
+<!--      }-->
+<!--    });-->
+
+<!--    // CONFIRMAR DELETE (modal customizado)-->
+<!--    function confirmarDelete(id, nome) {-->
+<!--      idParaExcluir = id;-->
+<!--      document.getElementById('confirmNome').textContent = nome;-->
+<!--      modalDelete.show();-->
+<!--    }-->
+
+<!--    document.getElementById('btnConfirmDel').addEventListener('click', async () => {-->
+<!--      if (!idParaExcluir) return;-->
+<!--      await fetch(`/usuarios/${idParaExcluir}`, {-->
+<!--        method: 'DELETE',-->
+<!--        headers: { 'Authorization': 'Bearer ' + token }-->
+<!--      });-->
+<!--      idParaExcluir = null;-->
+<!--      modalDelete.hide();-->
+<!--      carregarUsuarios();-->
+<!--    });-->
+
+<!--    // LOGOUT-->
+<!--    function logout() {-->
+<!--      localStorage.clear();-->
+<!--      window.location.replace('/login');-->
+<!--    }-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM HUB | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) {
+          window.location.replace('/login');
+        } else {
+          try {
+            const decoded = jwt_decode(token);
+            if (decoded.role !== 'ROLE_ADMIN' && decoded.role !== 'ADMIN') {
+              alert('Acesso negado!');
+              window.location.replace('/login');
+            }
+          } catch(e) {
+            window.location.replace('/login');
+          }
+        }
+    </script>
+
+    <style>
+        :root {
+          --flame: #ff4d00;
+          --gold: #ffd000;
+          --steel: #c0c8d8;
+          --void: #04040a;
+          --surface: rgba(255,255,255,0.04);
+          --border: rgba(255,255,255,0.08);
+          --success: #22c55e;
+          --danger: #ef4444;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+          font-family: 'DM Sans', sans-serif;
+          background: var(--void);
+          color: white;
+          min-height: 100vh;
+          overflow-x: hidden;
+          cursor: none;
+        }
+
+        body::before {
+          content: '';
+          position: fixed; inset: 0;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+          opacity: 0.025; pointer-events: none; z-index: 9998;
+        }
+
+        .bg-grid {
+          position: fixed; inset: 0; pointer-events: none; z-index: 0;
+          background-image:
+            linear-gradient(rgba(255,77,0,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,77,0,0.03) 1px, transparent 1px);
+          background-size: 60px 60px;
+        }
+
+        .bg-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }
+        .bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,77,0,0.06), transparent 70%); top: -150px; right: -150px; }
+        .bg-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,208,0,0.04), transparent 70%); bottom: -100px; left: -100px; animation-delay: -6s; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(18px,-22px)} }
+
+        .cursor { position: fixed; width: 12px; height: 12px; background: var(--flame); border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: exclusion; transition: transform 0.1s; }
+        .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid rgba(255,77,0,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transition: width 0.3s, height 0.3s; }
+
+        nav {
+          position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+          padding: 20px 60px;
+          display: flex; align-items: center; justify-content: space-between;
+          background: rgba(4,4,10,0.9); backdrop-filter: blur(20px);
+          border-bottom: 1px solid var(--border);
+        }
+        .nav-left { display: flex; align-items: center; gap: 16px; }
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: white; text-decoration: none; }
+        .logo span { color: var(--flame); }
+        .nav-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--flame); border: 1px solid rgba(255,77,0,0.3); padding: 4px 10px; border-radius: 2px; font-weight: 500; }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .nav-admin-name { font-size: 0.75rem; font-weight: 500; color: var(--steel); letter-spacing: 0.05em; }
+        .btn-logout { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); padding: 9px 22px; border: 1px solid var(--border); border-radius: 2px; background: transparent; cursor: pointer; transition: border-color 0.3s, color 0.3s; }
+        .btn-logout:hover { border-color: rgba(255,77,0,0.5); color: white; }
+
+        main { padding: 110px 60px 80px; position: relative; z-index: 1; }
+
+        .page-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 50px; flex-wrap: wrap; gap: 24px; }
+        .page-tag { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--flame); margin-bottom: 10px; font-weight: 500; }
+        .page-tag::before { content: ''; width: 20px; height: 1px; background: var(--flame); }
+        .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.88; letter-spacing: 0.02em; }
+        .page-title span { background: linear-gradient(135deg, var(--flame), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .header-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .btn-add-user {
+          display: inline-flex; align-items: center; gap: 8px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+          color: white; border: none; cursor: pointer; padding: 13px 26px;
+          background: linear-gradient(135deg, var(--flame), #ff8c00); border-radius: 3px;
+          text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn-add-user:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255,77,0,0.4); color: white; }
+        .btn-toggle-users {
+          display: inline-flex; align-items: center; gap: 8px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--steel); border: 1px solid var(--border); cursor: pointer; padding: 13px 26px;
+          background: transparent; border-radius: 3px; transition: border-color 0.3s, color 0.3s, transform 0.3s;
+        }
+        .btn-toggle-users:hover { border-color: rgba(255,77,0,0.4); color: white; transform: translateY(-2px); }
+        .btn-toggle-users.active { border-color: rgba(255,77,0,0.5); color: var(--flame); }
+
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px; position: relative; overflow: hidden; transition: border-color 0.3s; }
+        .stat-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, var(--flame), transparent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .stat-card:hover { border-color: rgba(255,77,0,0.2); }
+        .stat-card:hover::before { transform: scaleX(1); }
+        .stat-icon { font-size: 1rem; color: var(--flame); margin-bottom: 14px; }
+        .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; background: linear-gradient(135deg, white, rgba(255,255,255,0.5)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+        .stat-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--steel); }
+
+        .s-divider { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .s-divider-tag { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--flame); font-weight: 500; white-space: nowrap; }
+        .s-divider-line { flex: 1; height: 1px; background: var(--border); }
+
+        .mgmt-panel { display: none; }
+        .mgmt-panel.open { display: block; }
+
+        .search-bar {
+          display: flex; align-items: center; gap: 12px;
+          background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+          padding: 12px 18px; margin-bottom: 24px; max-width: 440px;
+        }
+        .search-bar i { color: rgba(255,255,255,0.25); font-size: 0.85rem; flex-shrink: 0; }
+        .search-bar input { background: transparent; border: none; outline: none; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; flex: 1; }
+        .search-bar input::placeholder { color: rgba(255,255,255,0.2); }
+
+        .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        thead tr { border-bottom: 1px solid var(--border); background: rgba(255,77,0,0.04); }
+        thead th { padding: 16px 20px; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--steel); font-weight: 500; }
+        tbody tr { border-bottom: 1px solid rgba(255,255,255,0.03); transition: background 0.2s; }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: rgba(255,77,0,0.03); }
+        tbody td { padding: 16px 20px; font-size: 0.85rem; font-weight: 300; color: var(--steel); vertical-align: middle; }
+        .td-id { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; }
+        .td-name { font-weight: 500; color: white; }
+        .td-email { font-size: 0.8rem; }
+
+        .tipo-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; font-weight: 500; }
+        .tipo-ALUNO { color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); background: rgba(96,165,250,0.05); }
+        .tipo-PERSONAL { color: var(--gold); border: 1px solid rgba(255,208,0,0.2); background: rgba(255,208,0,0.05); }
+        .tipo-ADMIN { color: var(--flame); border: 1px solid rgba(255,77,0,0.2); background: rgba(255,77,0,0.05); }
+
+        .actions-cell { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+        .btn-edit { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--steel); cursor: pointer; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, color 0.3s, background 0.3s; }
+        .btn-edit:hover { border-color: rgba(255,208,0,0.5); color: var(--gold); background: rgba(255,208,0,0.06); }
+        .btn-del { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--steel); cursor: pointer; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; transition: border-color 0.3s, color 0.3s, background 0.3s; }
+        .btn-del:hover { border-color: rgba(239,68,68,0.5); color: var(--danger); background: rgba(239,68,68,0.06); }
+
+        .table-empty { padding: 60px 30px; text-align: center; }
+        .table-empty i { font-size: 2rem; color: rgba(255,255,255,0.1); display: block; margin-bottom: 12px; }
+        .table-empty p { font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.3); }
+
+        .pagination-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+        .pagination-info { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+        .pagination-btns { display: flex; gap: 6px; }
+        .page-btn { min-width: 32px; height: 32px; border-radius: 2px; border: 1px solid var(--border); background: transparent; color: var(--steel); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; padding: 0 10px; transition: border-color 0.3s, color 0.3s, background 0.3s; }
+        .page-btn:hover { border-color: rgba(255,77,0,0.4); color: white; }
+        .page-btn.active { border-color: var(--flame); background: rgba(255,77,0,0.1); color: var(--flame); }
+
+        /* MODAIS */
+        .modal-content { background: rgba(4,4,10,0.97) !important; backdrop-filter: blur(30px) !important; border: 1px solid var(--border) !important; border-radius: 4px !important; color: white; }
+        .modal-header-custom { padding: 28px 32px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+        .modal-title-custom { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 12px; }
+        .modal-title-custom i { color: var(--flame); font-size: 1.3rem; }
+        .modal-title-custom .accent { background: linear-gradient(135deg, var(--flame), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--steel); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: border-color 0.3s, color 0.3s; }
+        .modal-close:hover { border-color: var(--flame); color: white; }
+
+        .modal-body-pad { padding: 0 32px 32px; }
+        .f-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .f-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+        .f-group { margin-bottom: 18px; }
+        .f-label { display: block; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 8px; font-weight: 500; }
+        .f-input { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; color: white; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.3s, box-shadow 0.3s; }
+        .f-input::placeholder { color: rgba(255,255,255,0.2); }
+        .f-input:focus { border-color: rgba(255,77,0,0.4); box-shadow: 0 0 0 3px rgba(255,77,0,0.06); }
+        textarea.f-input { resize: vertical; min-height: 80px; }
+
+        .modal-section-label {
+          font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+          color: var(--flame); display: flex; align-items: center; gap: 8px;
+          margin: 22px 0 16px;
+        }
+        .modal-section-label::before { content: ''; width: 16px; height: 1px; background: var(--flame); }
+
+        /* Foto do usuário no modal */
+        .edit-photo-wrap {
+          display: flex; align-items: center; gap: 20px;
+          background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+          padding: 16px 20px; margin-bottom: 20px;
+        }
+        .edit-avatar-preview {
+          width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+          border: 2px solid rgba(255,77,0,0.3);
+        }
+        .edit-photo-info { flex: 1; }
+        .edit-photo-name { font-size: 0.88rem; font-weight: 500; color: white; margin-bottom: 4px; }
+        .edit-photo-tipo { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); margin-bottom: 10px; }
+        .btn-change-foto {
+          display: inline-flex; align-items: center; gap: 6px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.68rem; font-weight: 500;
+          letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--flame); border: 1px solid rgba(255,77,0,0.3); border-radius: 2px;
+          background: transparent; cursor: pointer; padding: 6px 14px;
+          transition: background 0.3s, color 0.3s;
+        }
+        .btn-change-foto:hover { background: rgba(255,77,0,0.1); color: white; }
+
+        /* Campo senha com toggle */
+        .f-input-wrap { position: relative; }
+        .f-eye {
+          position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+          background: none; border: none; color: rgba(255,255,255,0.25); cursor: pointer;
+          font-size: 0.82rem; padding: 4px; transition: color 0.3s;
+        }
+        .f-eye:hover { color: var(--flame); }
+        .f-input-with-eye { padding-right: 40px; }
+
+        /* Campos específicos por tipo */
+        .aluno-fields    { display: none; }
+        .personal-fields { display: none; }
+        .aluno-fields.show    { display: block; }
+        .personal-fields.show { display: block; }
+
+        .btn-submit { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: white; border: none; cursor: pointer; padding: 15px; background: linear-gradient(135deg, var(--flame), #ff8c00); border-radius: 3px; transition: transform 0.3s, box-shadow 0.3s; margin-top: 8px; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,77,0,0.4); }
+
+        .confirm-wrap { padding: 0 32px 32px; text-align: center; }
+        .confirm-icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--danger); margin: 0 auto 20px; }
+        .confirm-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 8px; }
+        .confirm-sub { font-size: 0.85rem; font-weight: 300; color: var(--steel); margin-bottom: 28px; line-height: 1.6; }
+        .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-cancel-del { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); border: 1px solid var(--border); border-radius: 2px; background: transparent; cursor: pointer; padding: 14px; transition: border-color 0.3s, color 0.3s; }
+        .btn-cancel-del:hover { border-color: rgba(255,255,255,0.2); color: white; }
+        .btn-confirm-del { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: white; border: none; border-radius: 2px; background: linear-gradient(135deg, #dc2626, #ef4444); cursor: pointer; padding: 14px; transition: transform 0.3s, box-shadow 0.3s; }
+        .btn-confirm-del:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(239,68,68,0.3); }
+
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+        .reveal-d4 { transition-delay: 0.4s; }
+        .hidden { display: none !important; }
+
+        @media (max-width: 1024px) {
+          nav { padding: 16px 24px; }
+          main { padding: 90px 24px 60px; }
+          .stats-row { grid-template-columns: repeat(2, 1fr); }
+          .f-row-2, .f-row-3 { grid-template-columns: 1fr; }
+          .confirm-actions { grid-template-columns: 1fr; }
+          .edit-photo-wrap { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<nav>
+    <div class="nav-left">
+        <a href="#" class="logo">GYM <span>HUB</span></a>
+        <span class="nav-badge">Admin</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-admin-name" id="navAdminNome">ADMIN</span>
+        <button class="btn-logout" onclick="logout()">Sair <i class="fas fa-arrow-right-from-bracket" style="font-size:0.7rem;margin-left:4px"></i></button>
+    </div>
+</nav>
+
+<main>
+    <div class="page-header reveal">
+        <div>
+            <div class="page-tag">Controle Total</div>
+            <h1 class="page-title">PAINEL <span>ADMIN</span></h1>
+        </div>
+        <div class="header-actions">
+            <a href="/usuarios/novo" class="btn-add-user"><i class="fas fa-user-plus"></i> Adicionar Usuário</a>
+            <button class="btn-toggle-users" id="btnToggle" onclick="toggleGerenciamento()"><i class="fas fa-users"></i> Gerenciar Usuários</button>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card reveal reveal-d1"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-val" id="statTotal">—</div><div class="stat-label">Total de Usuários</div></div>
+        <div class="stat-card reveal reveal-d2"><div class="stat-icon"><i class="fas fa-person-running"></i></div><div class="stat-val" id="statAlunos">—</div><div class="stat-label">Alunos</div></div>
+        <div class="stat-card reveal reveal-d3"><div class="stat-icon"><i class="fas fa-dumbbell"></i></div><div class="stat-val" id="statPersonal">—</div><div class="stat-label">Personais</div></div>
+        <div class="stat-card reveal reveal-d4"><div class="stat-icon"><i class="fas fa-shield-halved"></i></div><div class="stat-val" id="statAdmins">—</div><div class="stat-label">Admins</div></div>
+    </div>
+
+    <div id="secaoGerenciamento" class="mgmt-panel">
+        <div class="s-divider reveal"><div class="s-divider-tag">Gestão de Usuários</div><div class="s-divider-line"></div></div>
+        <div class="search-bar">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="filtroBusca" placeholder="Buscar por nome ou ID..." onkeyup="filtrarEResetar()">
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Tipo</th><th style="text-align:right">Ações</th></tr></thead>
+                <tbody id="tabelaUsuarios">
+                <tr><td colspan="5"><div class="table-empty"><i class="fas fa-hourglass-half"></i><p>Carregando usuários...</p></div></td></tr>
+                </tbody>
+            </table>
+            <div class="pagination-row" id="paginationRow" style="display:none">
+                <div class="pagination-info" id="paginacaoInfo"></div>
+                <div class="pagination-btns" id="paginacaoContainer"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ======================== MODAL EDIÇÃO ======================== -->
+<div class="modal fade" id="modalEdicao" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom"><i class="fas fa-pen"></i>Editar <span class="accent">Usuário</span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body-pad">
+                <form id="formEdicao">
+                    <input type="hidden" id="editId">
+                    <input type="hidden" id="editTipo">
+                    <!-- foto atual em base64 — atualizada ao trocar arquivo -->
+                    <input type="hidden" id="editFotoBase64">
+
+                    <!-- FOTO + NOME/TIPO do usuário -->
+                    <div class="edit-photo-wrap">
+                        <img id="editAvatarPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="edit-avatar-preview" alt="Foto">
+                        <div class="edit-photo-info">
+                            <div class="edit-photo-name" id="editPhotoNomeBadge">—</div>
+                            <div class="edit-photo-tipo" id="editPhotoTipoBadge">—</div>
+                            <label for="editFotoInput" class="btn-change-foto"><i class="fas fa-camera"></i> Alterar Foto</label>
+                            <input type="file" id="editFotoInput" accept="image/*" style="display:none" onchange="previewFotoEdit(this)">
+                        </div>
+                    </div>
+
+                    <!-- DADOS DE ACESSO — todos os tipos -->
+                    <div class="modal-section-label">Dados de Acesso</div>
+                    <div class="f-row-2" style="margin-bottom:0">
+                        <div class="f-group">
+                            <label class="f-label">Nome Completo</label>
+                            <input type="text" id="editNome" class="f-input" placeholder="Nome" required>
+                        </div>
+                        <div class="f-group">
+                            <label class="f-label">E-mail</label>
+                            <input type="email" id="editEmail" class="f-input" placeholder="email@exemplo.com" required>
+                        </div>
+                    </div>
+
+                    <!-- Celular — todos os tipos -->
+                    <div class="f-row-2" style="margin-bottom:0">
+                        <div class="f-group">
+                            <label class="f-label">Celular</label>
+                            <input type="text" id="editCelular" class="f-input" placeholder="(81) 99999-9999">
+                        </div>
+                        <div class="f-group">
+                            <label class="f-label">
+                                Senha Atual
+                                <span style="font-size:0.58rem;color:rgba(255,255,255,0.3);margin-left:6px;letter-spacing:0.06em;text-transform:none">— branco = não alterar</span>
+                            </label>
+                            <div class="f-input-wrap">
+                                <input type="password" id="editSenha" class="f-input f-input-with-eye" placeholder="••••••••">
+                                <button type="button" class="f-eye" onclick="toggleSenhaEdit()"><i class="fas fa-eye" id="eyeEditIcon"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== CAMPOS EXCLUSIVOS DE ALUNO ===== -->
+                    <div class="aluno-fields" id="alunoFields">
+                        <div class="modal-section-label">Biometria & Nascimento</div>
+                        <div class="f-row-3" style="margin-bottom:0">
+                            <div class="f-group">
+                                <label class="f-label">Data de Nascimento</label>
+                                <input type="date" id="editDataNascimento" class="f-input">
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label">Peso (kg)</label>
+                                <input type="number" id="editPeso" class="f-input" placeholder="Ex: 75" step="0.1">
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label">Altura (m)</label>
+                                <input type="number" id="editAltura" class="f-input" placeholder="Ex: 1.78" step="0.01">
+                            </div>
+                        </div>
+                        <div class="modal-section-label">Saúde</div>
+                        <div class="f-group">
+                            <label class="f-label">Condições de Saúde / Observações</label>
+                            <textarea id="editCondicoesSaude" class="f-input" rows="3" placeholder="Ex: Hipertensão, lesão no joelho, restrição de carga..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- ===== CAMPOS EXCLUSIVOS DE PERSONAL ===== -->
+                    <div class="personal-fields" id="personalFields">
+                        <div class="modal-section-label">Biometria & Nascimento</div>
+                        <div class="f-row-3" style="margin-bottom:0">
+                            <div class="f-group">
+                                <label class="f-label">Data de Nascimento</label>
+                                <input type="date" id="editDataNascimentoP" class="f-input">
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label">Peso (kg)</label>
+                                <input type="number" id="editPesoP" class="f-input" placeholder="Ex: 75" step="0.1">
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label">Altura (m)</label>
+                                <input type="number" id="editAlturaP" class="f-input" placeholder="Ex: 1.78" step="0.01">
+                            </div>
+                        </div>
+                        <div class="modal-section-label">Registro Profissional</div>
+                        <div class="f-group" style="max-width:360px">
+                            <label class="f-label">CREF</label>
+                            <input type="text" id="editCref" class="f-input" placeholder="Ex: 012345-G/PE">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit"><i class="fas fa-check" style="margin-right:8px"></i>Salvar Alterações</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CONFIRMAR DELETE -->
+<div class="modal fade" id="modalDelete" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:420px">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <div class="modal-title-custom"><i class="fas fa-trash" style="color:var(--danger)"></i>Confirmar <span style="background:linear-gradient(135deg,#ef4444,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Exclusão</span></div>
+                <button class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="confirm-wrap">
+                <div class="confirm-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="confirm-title">TEM CERTEZA?</div>
+                <p class="confirm-sub">Você está prestes a excluir o usuário <strong id="confirmNome" style="color:white"></strong>. Esta ação não pode ser desfeita.</p>
+                <div class="confirm-actions">
+                    <button class="btn-cancel-del" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="btn-confirm-del" id="btnConfirmDel"><i class="fas fa-trash" style="margin-right:6px"></i>Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx-6+'px'; cursor.style.top=my-6+'px'; });
+    (function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx-20+'px'; ring.style.top=ry-20+'px'; requestAnimationFrame(animRing); })();
+    document.querySelectorAll('a,button,input,textarea').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2)'; ring.style.width='60px'; ring.style.height='60px'; });
+      el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)'; ring.style.width='40px'; ring.style.height='40px'; });
+    });
+
+    // REVEAL
+    const revObs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.06});
+    document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));
+
+    // AUTH
+    try {
+      const dec = jwt_decode(token);
+      document.getElementById('navAdminNome').textContent = (dec.sub || 'ADMIN').split('@')[0].toUpperCase();
+    } catch(e) {}
+
+    // STATE
+    let usuariosLocal = [];
+    let usuariosFiltrados = [];
+    let paginaAtual = 1;
+    const itensPorPagina = 10;
+    let idParaExcluir = null;
+    const FOTO_DEFAULT = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+
+    const modalEdicao = new bootstrap.Modal(document.getElementById('modalEdicao'));
+    const modalDelete = new bootstrap.Modal(document.getElementById('modalDelete'));
+
+    // TOGGLE PAINEL
+    function toggleGerenciamento() {
+      const s = document.getElementById('secaoGerenciamento');
+      const btn = document.getElementById('btnToggle');
+      const isOpen = s.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+      if (isOpen) carregarUsuarios();
+    }
+
+    // CARREGAR USUÁRIOS
+    async function carregarUsuarios() {
+      try {
+        const resp = await fetch('/usuarios', { headers: { 'Authorization': 'Bearer ' + token } });
+        usuariosLocal = await resp.json();
+        usuariosFiltrados = [...usuariosLocal];
+        paginaAtual = 1;
+        atualizarStats();
+        renderizarTabela();
+      } catch(e) {
+        document.getElementById('tabelaUsuarios').innerHTML = '<tr><td colspan="5"><div class="table-empty"><i class="fas fa-circle-exclamation"></i><p>Erro ao carregar usuários.</p></div></td></tr>';
+      }
+    }
+
+    // STATS
+    function atualizarStats() {
+      document.getElementById('statTotal').textContent   = usuariosLocal.length;
+      document.getElementById('statAlunos').textContent  = usuariosLocal.filter(u => u.tipo === 'ALUNO').length;
+      document.getElementById('statPersonal').textContent= usuariosLocal.filter(u => u.tipo === 'PERSONAL').length;
+      document.getElementById('statAdmins').textContent  = usuariosLocal.filter(u => u.tipo === 'ADMIN').length;
+    }
+
+    // RENDERIZAR TABELA
+    function renderizarTabela() {
+      const tbody = document.getElementById('tabelaUsuarios');
+      tbody.innerHTML = '';
+      const inicio = (paginaAtual - 1) * itensPorPagina;
+      const slice  = usuariosFiltrados.slice(inicio, inicio + itensPorPagina);
+      if (slice.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5"><div class="table-empty"><i class="fas fa-users-slash"></i><p>Nenhum usuário encontrado.</p></div></td></tr>';
+        document.getElementById('paginationRow').style.display = 'none';
+        return;
+      }
+      slice.forEach(u => {
+        tbody.innerHTML += `
+          <tr>
+            <td><span class="td-id">#${u.id}</span></td>
+            <td><span class="td-name">${u.nome}</span></td>
+            <td><span class="td-email">${u.email}</span></td>
+            <td><span class="tipo-badge tipo-${u.tipo}">${u.tipo}</span></td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn-edit" onclick="abrirModalEdicao(${u.id})" title="Editar"><i class="fas fa-pen"></i></button>
+                <button class="btn-del"  onclick="confirmarDelete(${u.id}, '${u.nome.replace(/'/g,"\\'")}')" title="Excluir"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>`;
+      });
+      renderizarPaginacao();
+      document.getElementById('paginationRow').style.display = 'flex';
+    }
+
+    // PAGINAÇÃO
+    function renderizarPaginacao() {
+      const total = Math.ceil(usuariosFiltrados.length / itensPorPagina);
+      const container = document.getElementById('paginacaoContainer');
+      const info = document.getElementById('paginacaoInfo');
+      const inicio = (paginaAtual - 1) * itensPorPagina + 1;
+      const fim    = Math.min(paginaAtual * itensPorPagina, usuariosFiltrados.length);
+      info.textContent = `Mostrando ${inicio}–${fim} de ${usuariosFiltrados.length}`;
+      container.innerHTML = '';
+      container.innerHTML += `<button class="page-btn" onclick="mudarPagina(${paginaAtual-1})" ${paginaAtual===1?'disabled style="opacity:0.3;cursor:not-allowed"':''}><i class="fas fa-chevron-left" style="font-size:0.65rem"></i></button>`;
+      for (let i=1; i<=total; i++) container.innerHTML += `<button class="page-btn ${paginaAtual===i?'active':''}" onclick="mudarPagina(${i})">${i}</button>`;
+      container.innerHTML += `<button class="page-btn" onclick="mudarPagina(${paginaAtual+1})" ${paginaAtual===total?'disabled style="opacity:0.3;cursor:not-allowed"':''}><i class="fas fa-chevron-right" style="font-size:0.65rem"></i></button>`;
+    }
+
+    function mudarPagina(n) {
+      const total = Math.ceil(usuariosFiltrados.length / itensPorPagina);
+      if (n < 1 || n > total) return;
+      paginaAtual = n;
+      renderizarTabela();
+    }
+
+    // FILTRO
+    function filtrarEResetar() {
+      const termo = document.getElementById('filtroBusca').value.toLowerCase();
+      usuariosFiltrados = usuariosLocal.filter(u =>
+        u.nome.toLowerCase().includes(termo) || u.id.toString().includes(termo)
+      );
+      paginaAtual = 1;
+      renderizarTabela();
+    }
+
+    // TOGGLE SENHA
+    function toggleSenhaEdit() {
+      const input = document.getElementById('editSenha');
+      const icon  = document.getElementById('eyeEditIcon');
+      if (input.type === 'password') { input.type = 'text';     icon.classList.replace('fa-eye','fa-eye-slash'); }
+      else                           { input.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye'); }
+    }
+
+    // PREVIEW DE FOTO (ao selecionar arquivo)
+    function previewFotoEdit(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          document.getElementById('editAvatarPreview').src = e.target.result;
+          document.getElementById('editFotoBase64').value  = e.target.result; // salva base64
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // MODAL EDIÇÃO — abre com todos os dados do usuário carregados
+    async function abrirModalEdicao(id) {
+      const u = usuariosLocal.find(user => user.id === id);
+      if (!u) return;
+
+      // Reset campos base
+      document.getElementById('editId').value    = u.id;
+      document.getElementById('editTipo').value  = u.tipo;
+      document.getElementById('editNome').value  = u.nome  || '';
+      document.getElementById('editEmail').value = u.email || '';
+      document.getElementById('editSenha').value        = '';
+      document.getElementById('editSenha').type         = 'password';
+      document.getElementById('eyeEditIcon').className  = 'fas fa-eye';
+      document.getElementById('editCelular').value      = '';
+      document.getElementById('editFotoBase64').value   = '';
+      document.getElementById('editFotoInput').value    = '';
+
+      // Reset avatar preview e badge
+      document.getElementById('editAvatarPreview').src     = FOTO_DEFAULT;
+      document.getElementById('editPhotoNomeBadge').textContent = u.nome || '—';
+      document.getElementById('editPhotoTipoBadge').textContent = u.tipo || '—';
+
+      // Oculta blocos de tipo
+      document.getElementById('alunoFields').classList.remove('show');
+      document.getElementById('personalFields').classList.remove('show');
+
+      // Busca detalhes completos via GET /usuarios/{id}
+      try {
+        const resp = await fetch(`/usuarios/${id}`, { headers: { 'Authorization': 'Bearer ' + token } });
+        const d = await resp.json();
+
+        // Foto
+        const foto = d.fotoPerfil || FOTO_DEFAULT;
+        document.getElementById('editAvatarPreview').src   = foto;
+        document.getElementById('editFotoBase64').value    = d.fotoPerfil || '';
+
+        // Dados comuns
+        document.getElementById('editNome').value   = d.nome   || '';
+        document.getElementById('editEmail').value  = d.email  || '';
+        document.getElementById('editCelular').value= d.celular || '';
+        document.getElementById('editSenha').value  = d.senha  || '';
+        document.getElementById('editPhotoNomeBadge').textContent = d.nome || '—';
+
+        if (u.tipo === 'ALUNO') {
+          document.getElementById('alunoFields').classList.add('show');
+          document.getElementById('editDataNascimento').value = d.dataNascimento  || '';
+          document.getElementById('editPeso').value           = d.peso            || '';
+          document.getElementById('editAltura').value         = d.altura          || '';
+          document.getElementById('editCondicoesSaude').value = d.condicoesSaude  || '';
+
+        } else if (u.tipo === 'PERSONAL') {
+          document.getElementById('personalFields').classList.add('show');
+          document.getElementById('editDataNascimentoP').value = d.dataNascimento || '';
+          document.getElementById('editPesoP').value           = d.peso           || '';
+          document.getElementById('editAlturaP').value         = d.altura         || '';
+          document.getElementById('editCref').value            = d.cref           || '';
+        }
+        // ADMIN — apenas dados de acesso + celular + senha
+
+      } catch(err) {
+        // Fallback: usa cache local
+        document.getElementById('editCelular').value = u.celular || '';
+        document.getElementById('editSenha').value   = '';
+        const foto = u.fotoPerfil || FOTO_DEFAULT;
+        document.getElementById('editAvatarPreview').src = foto;
+        document.getElementById('editFotoBase64').value  = u.fotoPerfil || '';
+
+        if (u.tipo === 'ALUNO') {
+          document.getElementById('alunoFields').classList.add('show');
+          document.getElementById('editDataNascimento').value = u.dataNascimento  || '';
+          document.getElementById('editPeso').value           = u.peso            || '';
+          document.getElementById('editAltura').value         = u.altura          || '';
+          document.getElementById('editCondicoesSaude').value = u.condicoesSaude  || '';
+
+        } else if (u.tipo === 'PERSONAL') {
+          document.getElementById('personalFields').classList.add('show');
+          document.getElementById('editDataNascimentoP').value = u.dataNascimento || '';
+          document.getElementById('editPesoP').value           = u.peso           || '';
+          document.getElementById('editAlturaP').value         = u.altura         || '';
+          document.getElementById('editCref').value            = u.cref           || '';
+        }
+      }
+
+      modalEdicao.show();
+    }
+
+    // SUBMIT EDIÇÃO — inclui foto e celular no payload
+    document.getElementById('formEdicao').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id       = document.getElementById('editId').value;
+      const tipo     = document.getElementById('editTipo').value;
+      const senhaVal = document.getElementById('editSenha').value.trim();
+      const fotoVal  = document.getElementById('editFotoBase64').value;
+
+      const dados = {
+        nome:       document.getElementById('editNome').value,
+        email:      document.getElementById('editEmail').value,
+        celular:    document.getElementById('editCelular').value || null,
+        tipo:       tipo,
+        fotoPerfil: fotoVal || null,   // sempre envia a foto (nova ou a original)
+      };
+
+      if (senhaVal) dados.senha = senhaVal;
+
+      if (tipo === 'ALUNO') {
+        dados.dataNascimento = document.getElementById('editDataNascimento').value || null;
+        dados.peso           = document.getElementById('editPeso').value           || null;
+        dados.altura         = document.getElementById('editAltura').value         || null;
+        dados.condicoesSaude = document.getElementById('editCondicoesSaude').value || null;
+
+      } else if (tipo === 'PERSONAL') {
+        dados.dataNascimento = document.getElementById('editDataNascimentoP').value || null;
+        dados.peso           = document.getElementById('editPesoP').value           || null;
+        dados.altura         = document.getElementById('editAlturaP').value         || null;
+        dados.cref           = document.getElementById('editCref').value            || null;
+      }
+
+      const res = await fetch(`/usuarios/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify(dados)
+      });
+
+      if (res.ok) {
+        modalEdicao.hide();
+        carregarUsuarios();
+      } else {
+        alert('Erro ao salvar. Tente novamente.');
+      }
+    });
+
+    // CONFIRMAR DELETE
+    function confirmarDelete(id, nome) {
+      idParaExcluir = id;
+      document.getElementById('confirmNome').textContent = nome;
+      modalDelete.show();
+    }
+
+    document.getElementById('btnConfirmDel').addEventListener('click', async () => {
+      if (!idParaExcluir) return;
+      await fetch(`/usuarios/${idParaExcluir}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } });
+      idParaExcluir = null;
+      modalDelete.hide();
+      carregarUsuarios();
+    });
+
+    // LOGOUT
+    function logout() { localStorage.clear(); window.location.replace('/login'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM HUB | Novo Cadastro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) {
+          window.location.href = '/login';
+        } else {
+          try {
+            const decoded = jwt_decode(token);
+            if (decoded.role !== 'ROLE_ADMIN' && decoded.role !== 'ADMIN') {
+              alert('Acesso negado! Área restrita.');
+              window.location.href = '/login';
+            }
+          } catch(e) {
+            window.location.href = '/login';
+          }
+        }
+    </script>
+
+    <style>
+        :root {
+          --flame: #ff4d00;
+          --gold: #ffd000;
+          --steel: #c0c8d8;
+          --void: #04040a;
+          --surface: rgba(255,255,255,0.04);
+          --border: rgba(255,255,255,0.08);
+          --success: #22c55e;
+          --danger: #ef4444;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+          font-family: 'DM Sans', sans-serif;
+          background: var(--void);
+          color: white;
+          min-height: 100vh;
+          overflow-x: hidden;
+          cursor: none;
+        }
+
+        /* NOISE */
+        body::before {
+          content: '';
+          position: fixed; inset: 0;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+          opacity: 0.025; pointer-events: none; z-index: 9998;
+        }
+
+        /* BG GRID */
+        .bg-grid {
+          position: fixed; inset: 0; pointer-events: none; z-index: 0;
+          background-image:
+            linear-gradient(rgba(255,77,0,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,77,0,0.03) 1px, transparent 1px);
+          background-size: 60px 60px;
+        }
+
+        /* ORBS */
+        .bg-orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }
+        .bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,77,0,0.07), transparent 70%); top: -150px; right: -150px; }
+        .bg-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,208,0,0.04), transparent 70%); bottom: -100px; left: -100px; animation-delay: -6s; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(18px,-22px)} }
+
+        /* CURSOR */
+        .cursor { position: fixed; width: 12px; height: 12px; background: var(--flame); border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: exclusion; transition: transform 0.1s; }
+        .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid rgba(255,77,0,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transition: width 0.3s, height 0.3s; }
+
+        /* NAV */
+        nav {
+          position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+          padding: 20px 60px;
+          display: flex; align-items: center; justify-content: space-between;
+          background: rgba(4,4,10,0.9); backdrop-filter: blur(20px);
+          border-bottom: 1px solid var(--border);
+        }
+        .nav-left { display: flex; align-items: center; gap: 16px; }
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: white; text-decoration: none; }
+        .logo span { color: var(--flame); }
+        .nav-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--flame); border: 1px solid rgba(255,77,0,0.3); padding: 4px 10px; border-radius: 2px; font-weight: 500; }
+        .btn-nav-back {
+          display: inline-flex; align-items: center; gap: 8px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--steel); text-decoration: none; padding: 9px 22px;
+          border: 1px solid var(--border); border-radius: 2px; background: transparent;
+          transition: border-color 0.3s, color 0.3s;
+        }
+        .btn-nav-back i { font-size: 0.7rem; transition: transform 0.3s; }
+        .btn-nav-back:hover { border-color: var(--flame); color: white; }
+        .btn-nav-back:hover i { transform: translateX(-4px); }
+
+        /* MAIN */
+        main { padding: 110px 60px 80px; position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+
+        /* PAGE HEADER */
+        .page-header { margin-bottom: 48px; }
+        .page-tag { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--flame); margin-bottom: 10px; font-weight: 500; }
+        .page-tag::before { content: ''; width: 20px; height: 1px; background: var(--flame); }
+        .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 5rem); line-height: 0.88; letter-spacing: 0.02em; margin-bottom: 12px; }
+        .page-title span { background: linear-gradient(135deg, var(--flame), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .page-sub { font-size: 0.88rem; font-weight: 300; color: var(--steel); }
+
+        /* TIPO SWITCHER */
+        .tipo-switcher {
+          display: flex; gap: 0; margin-bottom: 36px;
+          border: 1px solid var(--border); border-radius: 3px; overflow: hidden;
+          width: fit-content;
+        }
+        .tipo-btn {
+          font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+          color: var(--steel); border: none; background: transparent; cursor: pointer;
+          padding: 11px 28px; position: relative; transition: color 0.3s;
+        }
+        .tipo-btn + .tipo-btn { border-left: 1px solid var(--border); }
+        .tipo-btn.active { color: white; background: rgba(255,77,0,0.1); }
+        .tipo-btn.active::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--flame), var(--gold)); }
+        .tipo-btn:hover:not(.active) { color: rgba(255,255,255,0.7); }
+
+        /* FORM PANEL */
+        .form-panel {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 4px;
+          overflow: hidden;
+        }
+
+        /* FORM SECTIONS */
+        .form-section { padding: 32px 36px; border-bottom: 1px solid var(--border); }
+        .form-section:last-child { border-bottom: none; }
+        .form-section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+        .form-section-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,77,0,0.08); border: 1px solid rgba(255,77,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--flame); flex-shrink: 0; }
+        .form-section-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; color: white; }
+        .form-section-line { flex: 1; height: 1px; background: var(--border); }
+
+        /* GRID */
+        .f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .f-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+        .f-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+
+        /* INPUTS */
+        .f-group { display: flex; flex-direction: column; gap: 8px; }
+        .f-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); font-weight: 500; }
+        .f-input-wrap { position: relative; }
+        .f-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 0.78rem; color: rgba(255,255,255,0.2); pointer-events: none; transition: color 0.3s; }
+        .f-input, .f-select {
+          width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 2px;
+          color: white; padding: 12px 14px 12px 38px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+          outline: none; transition: border-color 0.3s, box-shadow 0.3s, background 0.3s; -webkit-appearance: none;
+        }
+        .f-input.no-icon, .f-select.no-icon { padding-left: 14px; }
+        .f-input::placeholder { color: rgba(255,255,255,0.18); }
+        .f-input:focus, .f-select:focus { border-color: rgba(255,77,0,0.45); box-shadow: 0 0 0 3px rgba(255,77,0,0.06); background: rgba(255,255,255,0.05); }
+        .f-group:focus-within .f-icon { color: var(--flame); }
+        .f-select option { background: #0b0b18; color: white; }
+        textarea.f-input { resize: vertical; min-height: 80px; padding-top: 12px; line-height: 1.6; }
+
+        /* TOGGLE SENHA */
+        .f-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.25); cursor: pointer; font-size: 0.82rem; transition: color 0.3s; padding: 4px; }
+        .f-eye:hover { color: var(--flame); }
+
+        /* UNDERLINE ANIM */
+        .f-underline { position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: linear-gradient(90deg, var(--flame), var(--gold)); transition: width 0.4s ease; border-radius: 0 0 2px 2px; }
+        .f-group:focus-within .f-underline { width: 100%; }
+
+        /* CONDITIONAL FIELD */
+        .field-hidden { display: none; }
+
+        /* FEEDBACK */
+        .feedback-box {
+          display: none; align-items: center; gap: 12px;
+          padding: 14px 20px; border-radius: 3px; margin-bottom: 24px;
+          font-size: 0.85rem; font-weight: 300;
+        }
+        .feedback-box.show { display: flex; }
+        .feedback-box i { font-size: 1rem; flex-shrink: 0; }
+        .feedback-success { background: rgba(34,197,94,0.07); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+        .feedback-success i { color: var(--success); }
+        .feedback-error { background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+        .feedback-error i { color: var(--danger); }
+
+        /* FORM FOOTER */
+        .form-footer { padding: 28px 36px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); }
+        .btn-submit {
+          display: inline-flex; align-items: center; gap: 9px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+          color: white; border: none; cursor: pointer; padding: 15px 36px;
+          background: linear-gradient(135deg, var(--flame), #ff8c00); border-radius: 3px;
+          transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,77,0,0.4); }
+        .btn-submit.loading { pointer-events: none; opacity: 0.8; }
+        .btn-submit .btn-text { display: flex; align-items: center; gap: 9px; }
+        .btn-submit .btn-spinner { display: none; align-items: center; gap: 8px; }
+        .btn-submit.loading .btn-text { display: none; }
+        .btn-submit.loading .btn-spinner { display: flex; }
+        @keyframes spin { to{transform:rotate(360deg)} }
+        .fa-spinner { animation: spin 0.8s linear infinite; }
+
+        .btn-voltar {
+          display: inline-flex; align-items: center; gap: 8px;
+          font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--steel); text-decoration: none; padding: 14px 28px;
+          border: 1px solid var(--border); border-radius: 3px;
+          transition: border-color 0.3s, color 0.3s, transform 0.3s;
+        }
+        .btn-voltar i { font-size: 0.7rem; transition: transform 0.3s; }
+        .btn-voltar:hover { border-color: rgba(255,77,0,0.3); color: white; transform: translateY(-2px); }
+        .btn-voltar:hover i { transform: translateX(-4px); }
+
+        /* REVEAL */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+
+        @media (max-width: 900px) {
+          nav { padding: 16px 24px; }
+          main { padding: 90px 20px 60px; }
+          .f-grid-2, .f-grid-3, .f-grid-4 { grid-template-columns: 1fr; }
+          .form-section { padding: 24px 20px; }
+          .form-footer { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-left">
+        <a href="/admin/dashboard" class="logo">GYM <span>HUB</span></a>
+        <span class="nav-badge">Admin</span>
+    </div>
+    <a href="/admin/dashboard" class="btn-nav-back"><i class="fas fa-arrow-left"></i> Voltar ao Painel</a>
+</nav>
+
+<main>
+
+    <!-- HEADER -->
+    <div class="page-header reveal">
+        <div class="page-tag">Gestão de Usuários</div>
+        <h1 class="page-title">NOVO <span>CADASTRO</span></h1>
+        <p class="page-sub">Preencha os dados abaixo para matricular alunos ou instrutores na plataforma.</p>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="feedback-box feedback-success" id="msgSuccess">
+        <i class="fas fa-circle-check"></i>
+        <span id="msgSuccessText">Usuário cadastrado com sucesso!</span>
+    </div>
+    <div class="feedback-box feedback-error" id="msgError">
+        <i class="fas fa-circle-exclamation"></i>
+        <span id="msgErrorText">Erro ao cadastrar. Tente novamente.</span>
+    </div>
+
+    <!-- TIPO SWITCHER -->
+    <div class="tipo-switcher reveal reveal-d1">
+        <button class="tipo-btn active" id="btnAluno" onclick="setTipo('ALUNO')">
+            <i class="fas fa-person-running" style="margin-right:7px"></i>Aluno
+        </button>
+        <button class="tipo-btn" id="btnPersonal" onclick="setTipo('PERSONAL')">
+            <i class="fas fa-dumbbell" style="margin-right:7px"></i>Personal Trainer
+        </button>
+    </div>
+
+    <!-- FORM PANEL -->
+    <div class="form-panel reveal reveal-d2">
+        <form id="formCadastro">
+            <input type="hidden" id="tipo" value="ALUNO">
+
+            <!-- SEÇÃO 1: CONTA -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-icon"><i class="fas fa-key"></i></div>
+                    <div class="form-section-title">Dados de Acesso</div>
+                    <div class="form-section-line"></div>
+                </div>
+                <div class="f-grid-2" style="margin-bottom:16px">
+                    <div class="f-group">
+                        <label class="f-label">Nome Completo</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-user f-icon"></i>
+                            <input type="text" id="nome" class="f-input" placeholder="Nome completo" required>
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                    <div class="f-group">
+                        <label class="f-label">E-mail</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-envelope f-icon"></i>
+                            <input type="email" id="email" class="f-input" placeholder="email@exemplo.com" required>
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-grid-2">
+                    <div class="f-group">
+                        <label class="f-label">Senha Inicial</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-lock f-icon"></i>
+                            <input type="password" id="senha" class="f-input" placeholder="Mínimo 8 caracteres" required minlength="8">
+                            <button type="button" class="f-eye" onclick="toggleSenha()" id="eyeBtn"><i class="fas fa-eye" id="eyeIcon"></i></button>
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                    <div class="f-group">
+                        <label class="f-label">Celular</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-phone f-icon"></i>
+                            <input type="text" id="celular" class="f-input" placeholder="(81) 99999-9999">
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: BIOMETRIA -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <div class="form-section-title">Biometria & Nascimento</div>
+                    <div class="form-section-line"></div>
+                </div>
+                <div class="f-grid-4">
+                    <div class="f-group">
+                        <label class="f-label">Data de Nascimento</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-calendar f-icon"></i>
+                            <input type="date" id="dataNascimento" class="f-input">
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                    <div class="f-group">
+                        <label class="f-label">Peso (kg)</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-weight-hanging f-icon"></i>
+                            <input type="number" id="peso" class="f-input" placeholder="Ex: 80.5" step="0.1">
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                    <div class="f-group">
+                        <label class="f-label">Altura (m)</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-arrows-up-down f-icon"></i>
+                            <input type="number" id="altura" class="f-input" placeholder="Ex: 1.78" step="0.01">
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                    <div class="f-group">
+                        <!-- placeholder para manter grid -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: INFO EXTRA (condicional) -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <div class="form-section-icon"><i class="fas fa-notes-medical" id="sectionExtraIcon"></i></div>
+                    <div class="form-section-title" id="sectionExtraTitle">Saúde & Observações</div>
+                    <div class="form-section-line"></div>
+                </div>
+
+                <!-- ALUNO: condições saúde -->
+                <div id="divCondicoes">
+                    <div class="f-group">
+                        <label class="f-label">Condições de Saúde / Observações</label>
+                        <div class="f-input-wrap">
+                            <textarea id="condicoesSaude" class="f-input no-icon" placeholder="Ex: Hipertensão, lesão no joelho, restrição de carga..." rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSONAL: CREF -->
+                <div id="divCref" class="field-hidden">
+                    <div class="f-group" style="max-width:360px">
+                        <label class="f-label">CREF — Registro Profissional</label>
+                        <div class="f-input-wrap">
+                            <i class="fas fa-id-badge f-icon"></i>
+                            <input type="text" id="cref" class="f-input" placeholder="Ex: 012345-G/PE">
+                            <div class="f-underline"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="form-footer">
+                <a href="/admin/dashboard" class="btn-voltar"><i class="fas fa-arrow-left"></i> Voltar</a>
+                <button type="submit" class="btn-submit" id="btnSubmit">
+                    <span class="btn-text"><i class="fas fa-user-plus"></i> Finalizar Matrícula</span>
+                    <span class="btn-spinner"><i class="fas fa-spinner"></i> Cadastrando...</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+
+<script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{
+      mx=e.clientX;my=e.clientY;
+      cursor.style.left=mx-6+'px';cursor.style.top=my-6+'px';
+    });
+    (function animRing(){
+      rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+      ring.style.left=rx-20+'px';ring.style.top=ry-20+'px';
+      requestAnimationFrame(animRing);
+    })();
+    document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2)';ring.style.width='60px';ring.style.height='60px';});
+      el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.width='40px';ring.style.height='40px';});
+    });
+
+    // REVEAL
+    const revObs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+    },{threshold:0.06});
+    document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));
+
+    // TIPO SWITCH
+    function setTipo(tipo) {
+      document.getElementById('tipo').value = tipo;
+
+      document.getElementById('btnAluno').classList.toggle('active', tipo === 'ALUNO');
+      document.getElementById('btnPersonal').classList.toggle('active', tipo === 'PERSONAL');
+
+      const divCond = document.getElementById('divCondicoes');
+      const divCref = document.getElementById('divCref');
+      const icon = document.getElementById('sectionExtraIcon');
+      const title = document.getElementById('sectionExtraTitle');
+
+      if (tipo === 'PERSONAL') {
+        divCond.classList.add('field-hidden');
+        divCref.classList.remove('field-hidden');
+        icon.className = 'fas fa-id-badge';
+        title.textContent = 'Registro Profissional';
+      } else {
+        divCond.classList.remove('field-hidden');
+        divCref.classList.add('field-hidden');
+        icon.className = 'fas fa-notes-medical';
+        title.textContent = 'Saúde & Observações';
+      }
+    }
+
+    // TOGGLE SENHA
+    function toggleSenha() {
+      const input = document.getElementById('senha');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    // FEEDBACK
+    function showFeedback(type, text) {
+      document.getElementById('msgSuccess').classList.remove('show');
+      document.getElementById('msgError').classList.remove('show');
+      if (type === 'success') {
+        document.getElementById('msgSuccessText').textContent = text;
+        document.getElementById('msgSuccess').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById('msgErrorText').textContent = text;
+        document.getElementById('msgError').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // SUBMIT
+    document.getElementById('formCadastro').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      btn.classList.add('loading');
+
+      const dados = {
+        nome: document.getElementById('nome').value,
+        email: document.getElementById('email').value,
+        senha: document.getElementById('senha').value,
+        tipo: document.getElementById('tipo').value,
+        dataNascimento: document.getElementById('dataNascimento').value || null,
+        peso: parseFloat(document.getElementById('peso').value) || null,
+        altura: parseFloat(document.getElementById('altura').value) || null,
+        celular: document.getElementById('celular').value,
+        condicoesSaude: document.getElementById('condicoesSaude').value,
+        cref: document.getElementById('cref').value
+      };
+
+      try {
+        const response = await fetch('/usuarios', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify(dados)
+        });
+
+        btn.classList.remove('loading');
+
+        if (response.ok) {
+          showFeedback('success', 'Usuário cadastrado com sucesso! A conta já está disponível para acesso.');
+          document.getElementById('formCadastro').reset();
+          setTipo('ALUNO');
+        } else {
+          const erro = await response.json();
+          showFeedback('error', 'Erro: ' + (erro.message || 'E-mail já cadastrado ou dados inválidos.'));
+        }
+      } catch(err) {
+        btn.classList.remove('loading');
+        showFeedback('error', 'Erro ao conectar com o servidor. Verifique sua conexão.');
+      }
+    });
+</script>
+</body>
+</html>

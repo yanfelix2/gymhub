@@ -1,0 +1,575 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM HUB | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+
+    <style>
+        :root {
+          --flame: #ff4d00;
+          --gold: #ffd000;
+          --steel: #c0c8d8;
+          --void: #04040a;
+          --surface: rgba(255,255,255,0.04);
+          --border: rgba(255,255,255,0.08);
+          --glow-flame: 0 0 60px rgba(255,77,0,0.4);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+
+        body {
+          font-family: 'DM Sans', sans-serif;
+          background: var(--void);
+          color: white;
+          display: flex;
+          align-items: stretch;
+          overflow: hidden;
+          cursor: none;
+        }
+
+        /* NOISE */
+        body::before {
+          content: '';
+          position: fixed; inset: 0;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+          opacity: 0.025; pointer-events: none; z-index: 9998;
+        }
+
+        /* CURSOR */
+        .cursor { position: fixed; width: 12px; height: 12px; background: var(--flame); border-radius: 50%; pointer-events: none; z-index: 99999; mix-blend-mode: exclusion; transition: transform 0.1s; }
+        .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid rgba(255,77,0,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transition: width 0.3s, height 0.3s; }
+
+        /* ======================== SPLIT LAYOUT */
+        .split-left {
+          flex: 1;
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 60px;
+        }
+
+        .split-right {
+          width: 480px;
+          flex-shrink: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 60px 56px;
+          position: relative;
+          background: rgba(4,4,10,0.7);
+          border-left: 1px solid var(--border);
+          backdrop-filter: blur(20px);
+          z-index: 10;
+        }
+
+        /* ======================== LEFT SIDE */
+        /* Background image */
+        .left-bg {
+          position: absolute; inset: 0;
+          background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070') no-repeat center;
+          background-size: cover;
+          transition: transform 8s ease;
+        }
+        .left-bg.zoomed { transform: scale(1.06); }
+
+        /* Dark overlays */
+        .left-overlay {
+          position: absolute; inset: 0;
+          background: linear-gradient(135deg, rgba(4,4,10,0.85) 0%, rgba(4,4,10,0.4) 60%, rgba(255,77,0,0.04) 100%);
+        }
+        .left-overlay-bottom {
+          position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+          background: linear-gradient(to top, rgba(4,4,10,0.95), transparent);
+        }
+
+        /* Grid */
+        .left-grid {
+          position: absolute; inset: 0;
+          background-image:
+            linear-gradient(rgba(255,77,0,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,77,0,0.05) 1px, transparent 1px);
+          background-size: 60px 60px;
+        }
+
+        /* Orbs */
+        .l-orb {
+          position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+          animation: orbFloat 10s ease-in-out infinite;
+        }
+        .l-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,77,0,0.15), transparent 70%); top: -100px; right: -60px; }
+        .l-orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,208,0,0.08), transparent 70%); bottom: 100px; right: 100px; animation-delay: -5s; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0);} 50%{transform:translate(20px,-25px);} }
+
+        /* Ring decoration */
+        .l-ring-wrap {
+          position: absolute;
+          top: 50%; right: 80px;
+          transform: translateY(-50%);
+          width: 420px; height: 420px;
+          opacity: 0.35;
+        }
+        .l-ring {
+          position: absolute; inset: 0; border-radius: 50%; border: 1px dashed;
+          animation: ringRotate linear infinite;
+        }
+        .l-ring-1 { border-color: rgba(255,77,0,0.4); animation-duration: 20s; }
+        .l-ring-2 { inset: 40px; border-color: rgba(255,208,0,0.3); animation-duration: 30s; animation-direction: reverse; }
+        .l-ring-3 { inset: 90px; border-color: rgba(255,77,0,0.5); animation-duration: 15s; }
+        .l-ring-dot { position: absolute; border-radius: 50%; top: -4px; left: 50%; transform: translateX(-50%); }
+        .l-ring-1 .l-ring-dot { width: 8px; height: 8px; background: var(--flame); box-shadow: 0 0 12px var(--flame); }
+        .l-ring-2 .l-ring-dot { width: 6px; height: 6px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+        .l-ring-3 .l-ring-dot { width: 5px; height: 5px; background: rgba(255,77,0,0.8); }
+        @keyframes ringRotate { from{transform:rotate(0);} to{transform:rotate(360deg);} }
+
+        /* Left content */
+        .left-content { position: relative; z-index: 5; }
+        .l-tag {
+          display: inline-flex; align-items: center; gap: 8px;
+          font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+          color: var(--flame); margin-bottom: 16px; font-weight: 500;
+        }
+        .l-tag::before { content: ''; width: 24px; height: 1px; background: var(--flame); }
+        .l-title {
+          font-family: 'Bebas Neue', sans-serif;
+          font-size: clamp(3.5rem, 6vw, 6.5rem);
+          line-height: 0.88;
+          margin-bottom: 20px;
+        }
+        .l-title .outline {
+          -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+          -webkit-text-fill-color: transparent;
+          display: block;
+        }
+        .l-title .fire {
+          background: linear-gradient(135deg, var(--flame), var(--gold));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          display: block;
+        }
+        .l-desc {
+          font-size: 0.9rem; font-weight: 300; color: var(--steel);
+          line-height: 1.7; max-width: 380px; margin-bottom: 36px;
+        }
+
+        /* Stats row */
+        .l-stats { display: flex; gap: 32px; }
+        .l-stat { display: flex; flex-direction: column; gap: 2px; }
+        .l-stat-val {
+          font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1;
+          background: linear-gradient(135deg, white, rgba(255,255,255,0.5));
+          -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .l-stat-val span { background: linear-gradient(135deg, var(--flame), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .l-stat-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--steel); }
+
+        /* ======================== RIGHT SIDE (FORM) */
+        .right-noise {
+          position: absolute; inset: 0; pointer-events: none; z-index: 0;
+          background: linear-gradient(180deg, rgba(255,77,0,0.02) 0%, transparent 60%);
+        }
+
+        .form-wrap { position: relative; z-index: 5; }
+
+        /* Logo */
+        .r-logo {
+          font-family: 'Syncopate', sans-serif;
+          font-size: 1rem; letter-spacing: 0.12em;
+          color: white; text-decoration: none;
+          display: block; margin-bottom: 52px;
+        }
+        .r-logo span { color: var(--flame); }
+
+        .r-heading { margin-bottom: 36px; }
+        .r-tag {
+          display: flex; align-items: center; gap: 8px;
+          font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+          color: var(--flame); margin-bottom: 10px; font-weight: 500;
+        }
+        .r-tag::before { content: ''; width: 18px; height: 1px; background: var(--flame); }
+        .r-title {
+          font-family: 'Bebas Neue', sans-serif;
+          font-size: 3rem; line-height: 0.9; letter-spacing: 0.02em;
+          margin-bottom: 8px;
+        }
+        .r-sub { font-size: 0.82rem; font-weight: 300; color: var(--steel); }
+
+        /* ERROR */
+        .error-box {
+          display: none;
+          background: rgba(255,77,0,0.07);
+          border: 1px solid rgba(255,77,0,0.3);
+          border-radius: 2px;
+          padding: 12px 16px;
+          font-size: 0.82rem;
+          color: #ff8c72;
+          margin-bottom: 24px;
+          align-items: center;
+          gap: 10px;
+        }
+        .error-box.show { display: flex; }
+        .error-box i { color: var(--flame); font-size: 0.9rem; flex-shrink: 0; }
+
+        /* INPUTS */
+        .f-group {
+          margin-bottom: 18px;
+          position: relative;
+        }
+        .f-label {
+          display: block;
+          font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+          color: var(--steel); margin-bottom: 8px; font-weight: 500;
+        }
+        .f-input-wrap { position: relative; }
+        .f-icon {
+          position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+          font-size: 0.8rem; color: rgba(255,255,255,0.25);
+          transition: color 0.3s; pointer-events: none;
+        }
+        .f-input {
+          width: 100%;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 2px;
+          color: white;
+          padding: 13px 16px 13px 42px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.88rem;
+          outline: none;
+          transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+        .f-input::placeholder { color: rgba(255,255,255,0.2); }
+        .f-input:focus { border-color: rgba(255,77,0,0.5); box-shadow: 0 0 0 3px rgba(255,77,0,0.07); background: rgba(255,255,255,0.06); }
+        .f-input:focus + .f-icon-after,
+        .f-group:focus-within .f-icon { color: var(--flame); }
+
+        /* Underline animado */
+        .f-underline {
+          position: absolute; bottom: 0; left: 0;
+          width: 0; height: 1px;
+          background: linear-gradient(90deg, var(--flame), var(--gold));
+          transition: width 0.4s ease;
+        }
+        .f-group:focus-within .f-underline { width: 100%; }
+
+        /* Toggle senha */
+        .f-toggle {
+          position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+          cursor: pointer; color: rgba(255,255,255,0.25); font-size: 0.82rem;
+          transition: color 0.3s; background: none; border: none; padding: 4px;
+        }
+        .f-toggle:hover { color: var(--flame); }
+
+        /* BTN LOGIN */
+        .btn-login {
+          width: 100%;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+          color: white; border: none; cursor: pointer;
+          padding: 15px;
+          background: linear-gradient(135deg, var(--flame), #ff8c00);
+          border-radius: 3px;
+          margin-top: 8px;
+          position: relative; overflow: hidden;
+          transition: transform 0.3s, box-shadow 0.3s;
+          display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-login::before {
+          content: '';
+          position: absolute; inset: 0;
+          background: linear-gradient(135deg, #ff8c00, var(--gold));
+          opacity: 0; transition: opacity 0.4s;
+        }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 16px 50px rgba(255,77,0,0.45); }
+        .btn-login:hover::before { opacity: 1; }
+        .btn-login span, .btn-login i { position: relative; z-index: 1; }
+        .btn-login.loading { pointer-events: none; opacity: 0.8; }
+
+        /* Spinner */
+        .btn-spinner { display: none; }
+        .btn-login.loading .btn-text { display: none; }
+        .btn-login.loading .btn-spinner { display: block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .fa-spinner { animation: spin 0.8s linear infinite; }
+
+        /* Divider */
+        .r-divider {
+          display: flex; align-items: center; gap: 14px;
+          margin: 28px 0;
+        }
+        .r-divider-line { flex: 1; height: 1px; background: var(--border); }
+        .r-divider-text { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+
+        /* Back link */
+        .r-back {
+          display: flex; align-items: center; gap: 8px;
+          font-size: 0.78rem; font-weight: 300; color: var(--steel);
+          text-decoration: none; justify-content: center;
+          transition: color 0.3s;
+        }
+        .r-back i { font-size: 0.7rem; transition: transform 0.3s; }
+        .r-back:hover { color: white; }
+        .r-back:hover i { transform: translateX(-4px); }
+
+        /* Security badge */
+        .security-badge {
+          display: flex; align-items: center; gap: 8px; justify-content: center;
+          margin-top: 24px;
+          font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+          color: rgba(255,255,255,0.2);
+        }
+        .security-badge i { color: rgba(255,77,0,0.4); font-size: 0.7rem; }
+
+        /* Entrada animada */
+        @keyframes slideIn {
+          from { opacity: 0; transform: translateX(30px); }
+          to   { opacity: 1; transform: translateX(0); }
+        }
+        .form-wrap { animation: slideIn 0.7s ease both; }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .left-content { animation: fadeUp 0.9s ease both 0.2s; }
+        .l-stats { animation: fadeUp 0.9s ease both 0.4s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+          body { flex-direction: column; overflow: auto; }
+          .split-left { min-height: 45vh; padding: 40px 30px; }
+          .l-ring-wrap { display: none; }
+          .split-right { width: 100%; padding: 40px 30px; border-left: none; border-top: 1px solid var(--border); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ======================== LEFT SIDE -->
+<div class="split-left">
+    <div class="left-bg" id="leftBg"></div>
+    <div class="left-overlay"></div>
+    <div class="left-overlay-bottom"></div>
+    <div class="left-grid"></div>
+    <div class="l-orb l-orb-1"></div>
+    <div class="l-orb l-orb-2"></div>
+
+    <!-- RING DECORATION -->
+    <div class="l-ring-wrap">
+        <div class="l-ring l-ring-1"><div class="l-ring-dot"></div></div>
+        <div class="l-ring l-ring-2"><div class="l-ring-dot"></div></div>
+        <div class="l-ring l-ring-3"><div class="l-ring-dot"></div></div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="left-content">
+        <div class="l-tag">Elite Fitness Studio</div>
+        <h1 class="l-title">
+            <span class="outline">FORGE</span>
+            <span class="outline">YOUR</span>
+            <span class="fire">LEGEND</span>
+        </h1>
+        <p class="l-desc">
+            Transforme seu corpo e sua mente. Estrutura de alto nível, treinadores especialistas e tecnologia a favor do seu resultado.
+        </p>
+        <div class="l-stats">
+            <div class="l-stat">
+                <div class="l-stat-val">2.5<span>K+</span></div>
+                <div class="l-stat-label">Alunos Ativos</div>
+            </div>
+            <div class="l-stat">
+                <div class="l-stat-val">15<span>+</span></div>
+                <div class="l-stat-label">Anos de Elite</div>
+            </div>
+            <div class="l-stat">
+                <div class="l-stat-val">98<span>%</span></div>
+                <div class="l-stat-label">Satisfação</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== RIGHT SIDE (FORM) -->
+<div class="split-right">
+    <div class="right-noise"></div>
+
+    <div class="form-wrap">
+
+        <a href="/" class="r-logo">GYM <span>HUB</span></a>
+
+        <div class="r-heading">
+            <div class="r-tag">Área do Membro</div>
+            <div class="r-title">ACESSE<br>SUA CONTA</div>
+            <p class="r-sub">Insira suas credenciais para continuar</p>
+        </div>
+
+        <!-- ERROR -->
+        <div class="error-box" id="errorMessage">
+            <i class="fas fa-circle-exclamation"></i>
+            <span id="errorText">E-mail ou senha inválidos!</span>
+        </div>
+
+        <form id="loginForm">
+
+            <!-- EMAIL -->
+            <div class="f-group">
+                <label class="f-label" for="email">E-mail</label>
+                <div class="f-input-wrap">
+                    <i class="fas fa-envelope f-icon"></i>
+                    <input type="email" id="email" class="f-input" placeholder="seu@email.com" required>
+                    <div class="f-underline"></div>
+                </div>
+            </div>
+
+            <!-- SENHA -->
+            <div class="f-group">
+                <label class="f-label" for="password">Senha</label>
+                <div class="f-input-wrap">
+                    <i class="fas fa-lock f-icon"></i>
+                    <input type="password" id="password" class="f-input" placeholder="••••••••" required>
+                    <button type="button" class="f-toggle" onclick="togglePassword()" id="toggleBtn">
+                        <i class="fas fa-eye" id="eyeIcon"></i>
+                    </button>
+                    <div class="f-underline"></div>
+                </div>
+            </div>
+
+            <!-- BTN -->
+            <button type="submit" class="btn-login" id="btnLogin">
+                <span class="btn-text"><i class="fas fa-bolt"></i> Entrar</span>
+                <span class="btn-spinner"><i class="fas fa-spinner"></i> Autenticando...</span>
+            </button>
+
+        </form>
+
+        <div class="r-divider">
+            <div class="r-divider-line"></div>
+            <div class="r-divider-text">ou</div>
+            <div class="r-divider-line"></div>
+        </div>
+
+        <a href="/" class="r-back">
+            <i class="fas fa-arrow-left"></i> Voltar para a Home
+        </a>
+
+        <div class="security-badge">
+            <i class="fas fa-shield-halved"></i>
+            Conexão segura e criptografada
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // ===================== CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 6 + 'px';
+      cursor.style.top = my - 6 + 'px';
+    });
+    (function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx - 20 + 'px';
+      ring.style.top = ry - 20 + 'px';
+      requestAnimationFrame(animRing);
+    })();
+    document.querySelectorAll('a, button, input').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; ring.style.width = '60px'; ring.style.height = '60px'; });
+      el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.width = '40px'; ring.style.height = '40px'; });
+    });
+
+    // ===================== BG ZOOM
+    setTimeout(() => document.getElementById('leftBg').classList.add('zoomed'), 100);
+
+    // ===================== PARALLAX
+    document.addEventListener('mousemove', e => {
+      const xP = (e.clientX / window.innerWidth - 0.5) * 12;
+      const yP = (e.clientY / window.innerHeight - 0.5) * 12;
+      document.getElementById('leftBg').style.transform = `scale(1.06) translate(${xP}px, ${yP}px)`;
+    });
+
+    // ===================== TOGGLE SENHA
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    // ===================== LOGIN
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const senha = document.getElementById('password').value;
+      const errorDiv = document.getElementById('errorMessage');
+      const errorText = document.getElementById('errorText');
+      const btn = document.getElementById('btnLogin');
+
+      errorDiv.classList.remove('show');
+      btn.classList.add('loading');
+
+      try {
+        const response = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, senha })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          localStorage.setItem('token', data.token);
+
+          const decoded = jwt_decode(data.token);
+          const role = decoded.role;
+
+          if (role === 'ROLE_ADMIN' || role === 'ADMIN') {
+            window.location.href = '/admin/dashboard';
+          } else if (role === 'ROLE_ALUNO' || role === 'ALUNO') {
+            window.location.href = '/dashboard-aluno';
+          } else if (role === 'ROLE_PERSONAL' || role === 'PERSONAL') {
+            window.location.href = '/dashboard-personal';
+          } else {
+            window.location.href = '/';
+          }
+        } else {
+          btn.classList.remove('loading');
+          errorText.textContent = 'E-mail ou senha inválidos!';
+          errorDiv.classList.add('show');
+          // Shake no card
+          document.querySelector('.split-right').style.animation = 'none';
+          setTimeout(() => document.querySelector('.split-right').style.animation = '', 10);
+        }
+      } catch (err) {
+        btn.classList.remove('loading');
+        errorText.textContent = 'Erro ao conectar com o servidor.';
+        errorDiv.classList.add('show');
+      }
+    });
+</script>
+
+</body>
+</html>
+
